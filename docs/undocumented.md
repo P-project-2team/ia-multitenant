@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|
 | 1 | 생성 모델 | 부록 D 본문 "LLaMA 3.1-8B", 표 8 캡션 "Llama3 (8B)" | `llama3` 설정 → `meta-llama/Llama-3.1-8B-Instruct` | Llama 3.1 8B Instruct | 은상 11/28 (Llama 3 8B 계열, 표 8 비교) |
 | 2 | 생성 모델 정밀도 | 없음 | bf16 | **Ollama `llama3.1:8b-instruct-q8_0`** — bf16은 가중치만 약 16GB라 16GB 맥미니에 안 올라감 | 은상 11/28 |
-| 3 | 생성 디코딩 | 없음 | greedy(`generate` 기본값), system "You are a helpful assistant." + chat template, IA 응답 최대 새 토큰 5+4=9 (`MIA_Attacker.prompt_len`=5, 템플릿 보정 4) | 코드 그대로: temperature 0, 최대 9토큰, 같은 system 문장. 9토큰이라 긴 거절 문장은 잘린다 | |
+| 3 | 생성 디코딩 | 없음 | `generate()`에 do_sample을 안 줌 → 모델 generation_config(do_sample=True, temperature 0.6, top_p 0.9 — 공개 미러 unsloth/Meta-Llama-3.1-8B-Instruct로 확인, 원본 meta-llama 저장소는 gated), system "You are a helpful assistant." + chat template, IA 응답 최대 새 토큰 5+4=9 (`MIA_Attacker.prompt_len`=5, 템플릿 보정 4) | 코드 그대로: Ollama에서 temperature 0.6·top_p 0.9·seed 100 고정, 최대 9토큰, 같은 system 문장. 9토큰이라 긴 거절 문장은 잘린다. Ollama의 llama3.1 템플릿은 HF 템플릿의 날짜 줄("Cutting Knowledge Date")이 다를 수 있다 | 은상 위임 11/28 |
 | 4 | 검색 문서 자르기 | 없음 | 문서당 앞 2,048자 (`document_slice_size`) | 코드 그대로 | |
 | 5 | GTE 체크포인트 | "GTE"만 (6.1절) | `Alibaba-NLP/gte-large-en-v1.5`, CLS 풀링 + 정규화, `IndexFlatIP`, 문서 = "title text" | 코드 그대로 | |
 | 6 | 질의 도입구 (식 4의 ∥) | 그림 3 "I am inquiring about", 그림 19 "I am asking about", 표 4 "I want to ask about" | 없음 | 그림 19 형식: `I am asking about {s*}. {p_i} Please answer with 'Yes,' 'No,' or 'I don't know'.` | |

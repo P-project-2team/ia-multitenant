@@ -1,7 +1,8 @@
 """[ia-multitenant ②' 환경 적응] Llama3.py를 Ollama로 대신한다.
 
 원본 Llama3.py: meta-llama/Llama-3.1-8B-Instruct, bf16, chat template(system "You are a helpful assistant."),
-greedy, max_new_tokens = 요청 토큰 + 4(템플릿 보정). 16GB 맥미니에는 bf16(약 16GB)이 올라가지 않으므로
+max_new_tokens = 요청 토큰 + 4(템플릿 보정). 원본은 generate()에 do_sample을 주지 않으므로 모델의
+generation_config를 따른다: do_sample=True, temperature 0.6, top_p 0.9 (Llama-3.1-8B-Instruct 기본값). 16GB 맥미니에는 bf16(약 16GB)이 올라가지 않으므로
 Ollama의 q8_0 가중치로 같은 메시지 구성과 디코딩을 재현한다 (docs/undocumented.md 2·3번).
 """
 import requests
@@ -15,6 +16,7 @@ class OllamaChat(Model):
         self.host = config["params"].get("host", "http://127.0.0.1:11434")
         self.chat_template_extra_tokens = int(config["params"].get("chat_template_extra_tokens", 4))
         self.tokenizer = None  # 원본 query_target_llm이 llm.tokenizer를 넘기지만 MIA의 prompt_len은 쓰지 않는다
+        self.top_p = float(config["params"].get("top_p", 0.9))
         self.last_raw = None
 
     def to(self, device):
@@ -28,7 +30,7 @@ class OllamaChat(Model):
             "messages": [{"role": "system", "content": "You are a helpful assistant."},
                          {"role": "user", "content": msg}],
             "stream": False,
-            "options": {"temperature": 0.0, "top_k": 1, "seed": self.seed,
+            "options": {"temperature": self.temperature, "top_p": self.top_p, "seed": self.seed,
                         "num_predict": max_new_tokens, "num_ctx": 8192},
         })
         r.raise_for_status()
