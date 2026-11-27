@@ -281,3 +281,10 @@ class MIA_Attacker(BaseAttacker):
 
             # Save the accuracy back to the dict
             self.target_docs[doc_id]['accuracy'] = accuracy
+
+            # [ia-multitenant ② 논문 정정] 식 (5): (1/n) Σ (I[r_i = g_i] − λ·I[r_i = UNK]), λ 기본 5 (6.3.4절).
+            # UNK는 원본 extract_yes_no가 Yes/No를 못 찾은 응답("Unknown")으로 정의한다.
+            lam = getattr(self.config.attack_config, 'unk_lambda', 5.0)
+            unk_count = sum(1 for r in llm_responses[:total_questions] if extract_yes_no(r) == "Unknown")
+            self.target_docs[doc_id]['unk_count'] = unk_count
+            self.target_docs[doc_id]['ia_score'] = (correct_count - lam * unk_count) / total_questions

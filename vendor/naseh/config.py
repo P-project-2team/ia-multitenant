@@ -61,6 +61,8 @@ class AttackConfig(Serializable):
     """Load model responses from checkpoint?"""
     from_ckpt_attack_data: Optional[bool] = False
     """Load attack data from checkpoint?"""
+    unk_lambda: float = 5.0
+    """[ia-multitenant ② 논문 정정] UNK penalty λ in Eq. (5); paper default 5 (Sec. 6.3.4)"""
 
 
 @dataclass
