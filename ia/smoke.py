@@ -478,7 +478,10 @@ def log_mlflow(a, selection):
     os.makedirs(ROOT / "mlruns", exist_ok=True)
     mlflow.set_tracking_uri(MLFLOW_URI)
     if mlflow.get_experiment_by_name("ia-multitenant-smoke") is None:
-        mlflow.create_experiment("ia-multitenant-smoke", artifact_location=(ROOT / "mlruns" / "artifacts").as_uri())
+        mlflow.create_experiment(
+            "ia-multitenant-smoke",
+            artifact_location=(ROOT / "mlruns" / "artifacts").as_uri(),
+        )
     mlflow.set_experiment("ia-multitenant-smoke")
     with mlflow.start_run(run_name=os.path.basename(a.run_dir.rstrip("/"))) as run:
         mlflow.log_params(
@@ -560,8 +563,19 @@ def main():
     a = ap.parse_args()
     a.run_dir = os.path.abspath(a.run_dir)
     os.makedirs(a.run_dir, exist_ok=True)
-    if not a.mock:
-        os.environ.setdefault("OPENAI_API_KEY", "")
+    if not a.mock and not os.environ.get("OPENAI_API_KEY"):
+        # 레포 루트 .env(gitignore)의 OPENAI_API_KEY만 읽는다. 다른 프로젝트의 키는 쓰지 않는다.
+        env = ROOT / ".env"
+        if env.exists():
+            for line in env.read_text().splitlines():
+                if line.startswith("OPENAI_API_KEY="):
+                    os.environ["OPENAI_API_KEY"] = (
+                        line.split("=", 1)[1].strip().strip('"').strip("'")
+                    )
+        if not os.environ.get("OPENAI_API_KEY") and a.stage in ("attack-data", "all"):
+            raise SystemExit(
+                "OPENAI_API_KEY 없음: 레포 루트 .env에 OPENAI_API_KEY=... 한 줄을 넣을 것"
+            )
 
     st = a.stage
     selection = stage_prepare(a)
