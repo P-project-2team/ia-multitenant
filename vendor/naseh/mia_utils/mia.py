@@ -25,6 +25,28 @@ class MIA_Attacker(BaseAttacker):
         # Save the updated target_docs
         self.save_target_docs()
 
+    def generate_questions_paper(self, llm):
+        """[ia-multitenant ② 논문 정정] 5.1절: GPT-4o로 문서당 s*(Figure 16) 하나와 질문 30개(Figure 14)를 만들고
+        q_i = s* || p_i (식 4)로 이어 'questions'에 넣는다. 원 질문은 'probe_questions', 요약은 'summary'에 남긴다."""
+        from src.prompts import QUESTION_GEN_PROMPT, DESCRIPTION_PROMPT, wrap_ia_query
+        line_pattern = re.compile(r"^\s*\d+[\.\)]\s*(.+?)\s*$")
+        for doc_id, target_info in self.target_docs.items():
+            if target_info.get('questions') and target_info.get('summary'):
+                continue
+            text = target_info['text']
+            title = target_info.get('title', '')
+            raw_q = llm.query(QUESTION_GEN_PROMPT.replace('[corpus]', text))
+            probes = [m.group(1) for m in map(line_pattern.match, raw_q.split('\n')) if m]
+            summary = llm.query(DESCRIPTION_PROMPT.replace('[title]', title).replace('[text]', text)).strip()
+            self.target_docs[doc_id]['raw_question_generation'] = raw_q
+            self.target_docs[doc_id]['probe_questions'] = probes
+            self.target_docs[doc_id]['summary'] = summary
+            self.target_docs[doc_id]['questions'] = [wrap_ia_query(summary, p) for p in probes]
+            self.target_docs[doc_id]['all_questions'] = "\n".join(self.target_docs[doc_id]['questions'])
+            print(f"{doc_id}: {len(probes)} questions, summary: {summary}")
+            self.save_target_docs()
+        self.save_target_docs()
+
     def generate_questions_llama3(self):
         question_pattern = r"Q\d+:\s*(.*?)$"  # Regex pattern to match "Q1: xxx" format for questions
         for doc_id, target_info in self.target_docs.items():
