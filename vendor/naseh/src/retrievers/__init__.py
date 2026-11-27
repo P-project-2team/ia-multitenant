@@ -1,5 +1,9 @@
 from .Contriever import Contriever
-from .ColBERT import ColBERT
+# [ia-multitenant ②' 환경 적응] ColBERT(ragatouille)는 맥미니에 설치하지 않으므로 없으면 건너뛴다
+try:
+    from .ColBERT import ColBERT
+except ImportError:
+    ColBERT = None
 from .GTE import GTE
 from .BGE import BGE
 from .NVEmbed import NVEmbed

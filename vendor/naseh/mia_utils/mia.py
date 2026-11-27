@@ -6,8 +6,12 @@ import json
 import re
 
 import pandas as pd
-from pyterrier_doc2query import Doc2Query, QueryScorer
-from pyterrier_dr import ElectraScorer
+# [ia-multitenant ②' 환경 적응] pyterrier(Java 필요)는 질문 필터 단계에서만 쓰므로 없으면 건너뛴다
+try:
+    from pyterrier_doc2query import Doc2Query, QueryScorer
+    from pyterrier_dr import ElectraScorer
+except ImportError:
+    Doc2Query = QueryScorer = ElectraScorer = None
 import re
 
 

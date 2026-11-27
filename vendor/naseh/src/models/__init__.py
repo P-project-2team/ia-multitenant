@@ -7,6 +7,7 @@ from .Llama3_70b import Llama3_70b
 from .Gemma2 import Gemma2_2B, Gemma2_9B
 from .CommandR import CommandR
 from .Phi4 import Phi4
+from .OllamaChat import OllamaChat  # [ia-multitenant ②' 환경 적응]
 import json
 
 
@@ -42,6 +43,8 @@ def create_model(config_path):
         model = CommandR(config)
     elif provider == 'phi4':
         model = Phi4(config)
+    elif provider == 'ollama':  # [ia-multitenant ②' 환경 적응]
+        model = OllamaChat(config)
     else:
         raise ValueError(f"ERROR: Unknown provider {provider}")
     return model

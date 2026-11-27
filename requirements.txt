@@ -1,0 +1,15 @@
+# Python 3.11, 맥미니 M4 (MPS). 원본 environment.yml은 CUDA용이라 쓰지 않는다.
+torch
+transformers
+faiss-cpu
+beir
+openai
+requests
+numpy
+pandas
+scikit-learn
+scipy
+mlflow
+pyyaml
+pytest
+simple_parsing @ git+https://github.com/lebrice/SimpleParsing.git
