@@ -1,0 +1,19 @@
+# 논문 부록 D·표 8 설정 (질의 재작성 없음). 원본 configs/nfcorpus.yml과 다른 값은 주석에 근거.
+attack_config:
+  attack_method: mia
+  M: 20            # 스모크 테스트 규모 (논문은 멤버·비멤버 각 1,000 — 6.1절)
+  N: 30            # 문서당 질문 30개 (6.1절, 6.3.1절). 원본 설정은 15
+  top_k: 30        # 필터 없이 30개 모두 사용. 원본 설정은 4 (Electra 필터)
+  seed: 12
+  unk_lambda: 5.0  # 6.3.4절
+  name: debug
+  from_ckpt: false
+llm_config:
+  model_name: llama3                        # Llama-3.1-8B-Instruct (부록 D 본문, 원본 Llama3.py)
+  shadow_model_name: gpt-4o-mini            # 6.1절 섀도 모델. 설정 파일: configs/models/shadow_gpt4o_mini.json
+rag_config:
+  eval_dataset: nfcorpus
+  retriever: gte   # 6.1절·부록 D (원본 nfcorpus 설정은 colbert)
+  retrieve_k: 3    # 6.1절
+  query_rewrite: false   # 부록 D 'vanilla RAG'
+  split: test
