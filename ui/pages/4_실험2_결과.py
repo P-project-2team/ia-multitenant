@@ -60,7 +60,7 @@ def exp2_view():
             },
         )
 
-    if stage == "2-0":
+    if stage in ("2-0", "2-0r"):
         md = api("GET", f"/exp2/runs/{stage}/{run_id}/summary.md").text
         i, j = md.find("## 2-0 통과 판정"), md.find("## other 응답 원문")
         if i >= 0:
