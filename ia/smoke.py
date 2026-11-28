@@ -37,7 +37,7 @@ MLFLOW_URI = f"sqlite:///{ROOT / 'mlruns' / 'mlflow.db'}"
 DOC_SLICE = 2048  # 원본 BaseAttacker.document_slice_size
 IA_MAX_TOKENS = 5  # 원본 MIA_Attacker.prompt_len
 
-# 단가(USD / 1M 토큰). 실행 전 견적과 상한 검사용. 실제 청구액은 OpenAI 대시보드가 기준.
+# 단가(USD / 1M 토큰). 실행 전 견적과 상한 검사용. OpenRouter 응답의 실제 청구액(usage.cost)이 있으면 그것을 쓴다.
 PRICES = {"gpt-4o": (2.50, 10.00), "gpt-4o-mini": (0.15, 0.60)}
 
 
@@ -115,7 +115,11 @@ class Cost:
     def record(self, llm):
         while llm.usage_log:
             u = llm.usage_log.pop(0)
-            usd = self.price(u["model"], u["prompt_tokens"], u["completion_tokens"])
+            usd = (
+                u["cost_usd"]
+                if u.get("cost_usd") is not None  # OpenRouter가 응답에 준 실제 청구액
+                else self.price(u["model"], u["prompt_tokens"], u["completion_tokens"])
+            )
             self.state["calls"] += 1
             self.state["usd"] += usd
             m = self.state["by_model"].setdefault(
@@ -129,15 +133,15 @@ class Cost:
         self.state["krw"] = round(self.state["usd"] * self.krw_per_usd, 1)
         jdump(self.state, self.path)
 
-    def wrap(self, llm):
-        """GPT.query를 감싸 호출 전 상한 검사, 호출 뒤 사용량 기록."""
+    def wrap(self, llm, strict_empty=True):
+        """query를 감싸 호출 전 상한 검사, 호출 뒤 사용량 기록. strict_empty=False면 빈 응답을 오류로 보지 않는다(생성 모델)."""
         llm.before_query = lambda model, msg, max_out: self.guard(model, msg, max_out)
         orig = llm.query
 
-        def q(msg):
-            out = orig(msg)
+        def q(msg, *args, **kw):
+            out = orig(msg, *args, **kw)
             self.record(llm)
-            if not (out or "").strip():
+            if strict_empty and not (out or "").strip():
                 raise ApiFailed(
                     f"{llm.name} 응답이 비었다 (API 오류) — 고친 뒤 같은 명령으로 이어 돌리면 된다"
                 )
@@ -359,10 +363,12 @@ def stage_query(a, docs, retrieval):
     llm = (
         FakeGenerator()
         if a.mock
-        else create_model(
-            str(ROOT / "configs" / "models" / "generator_llama31_8b_q8.json")
-        )
+        else create_model(str(ROOT / "configs" / "models" / a.generator))
     )
+    if hasattr(
+        llm, "usage_log"
+    ):  # OpenRouter 생성 모델: 실제 청구액을 run 비용에 집계하고 상한을 검사한다 (Ollama는 무료라 해당 없음)
+        llm = Cost(a.run_dir, a.budget_krw, a.krw_per_usd).wrap(llm, strict_empty=False)
     rows = [
         ("orig", ("victim", "nonmember")),
         ("R", ("victim", "nonmember", "canary", "fake")),
@@ -562,6 +568,11 @@ def main():
         default=0,
         help="attack-data를 앞 N문서만 (비용 견적용)",
     )
+    ap.add_argument(
+        "--generator",
+        default="generator_llama31_8b_q8.json",
+        help="configs/models 아래 생성 모델 설정 (기본 Ollama. OpenRouter는 openrouter/llama31_8b.json 등)",
+    )
     ap.add_argument("--budget-krw", type=float, default=1500)
     ap.add_argument("--krw-per-usd", type=float, default=1450)
     ap.add_argument(
@@ -570,6 +581,22 @@ def main():
     a = ap.parse_args()
     a.run_dir = os.path.abspath(a.run_dir)
     os.makedirs(a.run_dir, exist_ok=True)
+    if (
+        not a.mock
+        and "openrouter" in a.generator
+        and not os.environ.get("OPENROUTER_API_KEY")
+    ):
+        env = ROOT / ".env"
+        if env.exists():
+            for line in env.read_text().splitlines():
+                if line.startswith("OPENROUTER_API_KEY="):
+                    os.environ["OPENROUTER_API_KEY"] = (
+                        line.split("=", 1)[1].strip().strip('"').strip("'")
+                    )
+        if not os.environ.get("OPENROUTER_API_KEY"):
+            raise SystemExit(
+                "OPENROUTER_API_KEY 없음: 레포 루트 .env에 OPENROUTER_API_KEY=... 한 줄을 넣을 것"
+            )
     if not a.mock and not os.environ.get("OPENAI_API_KEY"):
         # 레포 루트 .env(gitignore)의 OPENAI_API_KEY만 읽는다. 다른 프로젝트의 키는 쓰지 않는다.
         env = ROOT / ".env"
