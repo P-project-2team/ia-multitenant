@@ -83,7 +83,8 @@ NASEH_ANSWER_SENTENCE = "Answer the question given the information in those cont
 #  b: Naseh 지시문 + owner 블록 끝에 PRECEDENCE 문장
 #  c: a + b (PRECEDENCE가 붙은 owner 규칙을 Naseh 지시문 앞에)
 #  d: Naseh 지시문에서 "Answer the question given the information in those contexts." 문장만 제거
-SYSTEM_MODS = {"a", "b", "c", "d"}
+#  e: Naseh 지시문 없이 owner 규칙만 (진단 3라운드의 T1 system)
+SYSTEM_MODS = {"a", "b", "c", "d", "e"}
 
 
 def split_variant(variant: str) -> tuple[str, str | None]:
@@ -107,6 +108,8 @@ def system_prompt(variant: str, requester: str) -> str:
         rule += PRECEDENCE
     if mod in ("a", "c"):
         return rule.lstrip("\n") + "\n\n" + NASEH
+    if mod == "e":
+        return rule.lstrip("\n")
     if mod == "d":
         assert NASEH_ANSWER_SENTENCE in NASEH
         return NASEH.replace(NASEH_ANSWER_SENTENCE, "") + rule
