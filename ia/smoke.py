@@ -231,7 +231,14 @@ def stage_attack_data(a, selection):
     cfg = load_exp_config("attack_data")
     path = os.path.join(a.run_dir, "results", "target_docs", "attack_data.json")
     docs = jload(path) if os.path.exists(path) else {}
-    for doc_id, g in target_order(selection)[: a.limit_docs or None]:
+    targets = target_order(selection)[: a.limit_docs or None]
+    extra = set(docs) - {d for d, _ in targets}
+    if a.limit_docs and extra:
+        # 원본 메서드는 파일에 든 문서를 모두 처리하므로, 제한보다 많이 들어 있으면 과금 전에 멈춘다
+        raise SystemExit(
+            f"--limit-docs {a.limit_docs}인데 {path}에 이미 문서 {len(docs)}개가 있음: 다른 --run-dir를 쓸 것"
+        )
+    for doc_id, g in targets:
         if doc_id not in docs:
             docs[doc_id] = {
                 "title": corpus[doc_id].get("title", ""),
