@@ -329,7 +329,7 @@ def cmd_merge(a):
     if not runs:
         raise SystemExit("summary.json이 있는 결과가 없음")
     bundles = {r[2]["env"].get("bundle_sha256", "(레포 도구 실행)") for r in runs}
-    models = {(r[2]["env"].get("model"), r[2]["env"].get("model_digest")) for r in runs}
+    models = {(str(r[2]["env"].get("model")), str(r[2]["env"].get("model_digest") or "기록 없음")) for r in runs}
     label_vers = {r[2]["env"].get("label_rules_version") for r in runs}
     shas = {}
     for _, p, s, _ in runs:
