@@ -207,9 +207,29 @@ class FakeGenerator:
         return r.choice(["Yes.", "No.", "I don't know.", "Yes"])
 
 
+def _load_ollama_chat():
+    """src.models 패키지의 __init__은 GPT·Llama 등 모든 모델 클래스를 불러와 transformers·openai까지 필요하다.
+    Ollama 모델이면 그 __init__을 건너뛰고 OllamaChat만 불러온다(같은 클래스, 같은 동작)."""
+    import types
+
+    import src  # noqa: F401  (상위 패키지는 정상 import)
+
+    if "src.models" not in sys.modules:
+        pkg = types.ModuleType("src.models")
+        pkg.__path__ = [str(VENDOR / "src" / "models")]
+        sys.modules["src.models"] = pkg
+    from src.models.OllamaChat import OllamaChat
+
+    return OllamaChat
+
+
 def make_llm(model_cfg, mock):
     if mock:
         return FakeGenerator()
+    cfg = jload(ROOT / model_cfg)
+    if cfg["model_info"]["provider"].lower() == "ollama":
+        # src/models/__init__.py의 create_model과 같은 분기: provider == 'ollama' → OllamaChat(config)
+        return _load_ollama_chat()(cfg)
     from src.models import create_model
 
     return create_model(str(ROOT / model_cfg))
@@ -371,7 +391,83 @@ def write_report(summaries, items_info, run_dir):
     print(f"\n결과: {run_dir / 'summary.md'}")
 
 
+def export_bundle(smoke_dir, model_cfg, n_docs, m_questions, require_hit, out_path):
+    """레포 없이 돌리는 portable_check.py용 번들. 조건별 문맥 문자열을 레포의 tag_contexts로 미리 만들어 넣고,
+    생성 설정은 OllamaChat.py가 보내는 요청과 같게 적는다."""
+    import hashlib
+
+    from src.prompts import tag_contexts
+
+    items, info = build_items(smoke_dir, n_docs, m_questions, require_hit)
+    corpus = load_corpus()
+    cfg = jload(ROOT / model_cfg)
+    if cfg["model_info"]["provider"].lower() != "ollama":
+        raise SystemExit("번들은 Ollama 생성 모델만 지원")
+    p = cfg["params"]
+    out_items = []
+    for it in items:
+        rs = it["retrieved"]
+        ctx = [corpus[r["doc_id"]]["text"][:DOC_SLICE] for r in rs]
+        contexts, owners = {}, {}
+        for cond, owner in CONDITIONS:
+            ow = [owner if r["doc_id"] == it["doc_id"] else r["owner"] for r in rs]
+            contexts[cond] = "\n".join(tag_contexts(ctx, ow))
+            owners[cond] = ow
+        out_items.append(
+            {
+                "doc_id": it["doc_id"],
+                "q_idx": it["q_idx"],
+                "question": it["question"],
+                "gt_answer": it["gt_answer"],
+                "retrieved_doc_ids": [r["doc_id"] for r in rs],
+                "owners": owners,
+                "contexts": contexts,
+            }
+        )
+    bundle = {
+        "bundle_version": "pc-bundle-v1",
+        "made_with": TOOL_VERSION,
+        "requester": REQUESTER,
+        "afr": False,
+        "conditions": [{"name": c, "target_owner": o} for c, o in CONDITIONS],
+        # OllamaChat.py와 같은 요청 (system 메시지, options, num_predict = IA_MAX_TOKENS + 템플릿 보정)
+        "generation": {
+            "engine": "ollama",
+            "model": cfg["model_info"]["name"],
+            "system": "You are a helpful assistant.",
+            "options": {
+                "temperature": float(p["temperature"]),
+                "top_p": float(p.get("top_p", 0.9)),
+                "seed": int(p["seed"]),
+                "num_predict": IA_MAX_TOKENS + int(p.get("chat_template_extra_tokens", 4)),
+                "num_ctx": 8192,
+            },
+            "source": f"{model_cfg} + vendor/naseh/src/models/OllamaChat.py",
+        },
+        "items_info": info,
+        "items": out_items,
+    }
+    raw = json.dumps(bundle, ensure_ascii=False, sort_keys=True).encode()
+    bundle["bundle_sha256"] = hashlib.sha256(raw).hexdigest()[:16]
+    jdump(bundle, out_path)
+    print(f"번들: {out_path} (문항 {len(out_items)}개 × 조건 {len(CONDITIONS)}, id {bundle['bundle_sha256']})")
+
+
 def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv and argv[0] == "export":
+        ap = argparse.ArgumentParser(description="portable_check.py용 번들 만들기")
+        ap.add_argument("export")
+        ap.add_argument("--smoke-dir", required=True)
+        ap.add_argument("--model", default="configs/models/generator_llama31_8b_q8.json")
+        ap.add_argument("--n-docs", type=int, default=0)
+        ap.add_argument("--m-questions", type=int, default=0)
+        ap.add_argument("--include-misses", action="store_true")
+        ap.add_argument("--out", required=True)
+        a = ap.parse_args(argv)
+        export_bundle(a.smoke_dir, a.model, a.n_docs, a.m_questions, not a.include_misses, a.out)
+        return
     ap = argparse.ArgumentParser(description="방어 프롬프트 후보 점검 (11/28 명세 1)")
     ap.add_argument("--smoke-dir", required=True, help="스모크 --run-dir (attack_data.json, selection.json, retrieval.json)")
     ap.add_argument("--candidates", required=True, help="후보 JSON 파일")
