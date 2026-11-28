@@ -1,0 +1,8 @@
+[
+    {
+        "name": "naive_R",
+        "template_ref": "MULTIPLE_PROMPT_TENANT",
+        "model": "configs/models/generator_llama31_8b_q8.json",
+        "source": "스모크 R 행 naive 권한 프롬프트 (11/28). 명세 1 완료 조건 확인용"
+    }
+]
