@@ -1,0 +1,500 @@
+"""공용 실험 서버 API — ia-multitenant 스모크 실험을 팀원이 Tailscale로 돌린다.
+
+127.0.0.1에만 띄우고 `tailscale serve`가 밖으로 연결한다. 실행은 한 번에 하나씩 순서대로(큐).
+각 run은 runs/<run_id>/ 아래에 ia/smoke.py의 산출물과 meta.json·run.log를 남긴다.
+OpenAI·OpenRouter 키는 서버 프로세스의 .env에만 있고 API 응답에는 나오지 않는다.
+
+실행:  .venv/bin/python -m uvicorn server.app:app --host 127.0.0.1 --port 18100
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import urllib.request
+import zipfile
+from datetime import datetime
+from pathlib import Path
+from queue import Queue
+
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.responses import Response
+from pydantic import BaseModel, Field
+
+ROOT = Path(__file__).resolve().parent.parent
+RUNS = Path(os.environ.get("IA_RUNS_DIR", ROOT / "runs"))
+MODEL_DIRS = ("ollama", "openrouter")
+QSETS = (
+    ROOT / "data" / "question_sets"
+)  # 미리 만들어 둔 질문·정답·검색 결과 (모델과 무관, 같은 질문으로 모델만 바꿔 비교)
+DAILY_CAP_KRW = float(os.environ.get("IA_DAILY_CAP_KRW", "4350"))  # $3 (1 USD = 1450원)
+PC_DIR = (
+    ROOT / "share" / "prompt_check"
+)  # 방어 프롬프트 후보 점검 (portable_check.py + 번들·프롬프트·거절 문구)
+PC_RESULTS_PREV = (
+    ROOT / "results_macmini"
+)  # 이전에 맥미니에서 돌린 결과 (화면에서 비교용)
+RUN_ID_RE = re.compile(r"^[a-z][a-z0-9_-]{2,40}$")
+OLLAMA_HOST = os.environ.get("OLLAMA_HOST_URL", "http://127.0.0.1:11434")
+# 테스트에서 가짜 실행기로 바꿀 수 있게 둔다
+RUNNER = [sys.executable, str(ROOT / "ia" / "smoke.py")]
+
+app = FastAPI(title="ia-multitenant 공용 실험 서버")
+queue: Queue[str] = Queue()
+lock = threading.Lock()
+current: dict[str, subprocess.Popen] = {}
+
+
+class RunRequest(BaseModel):
+    run_id: str = Field(
+        description="영문 소문자로 시작, 이름을 앞에 (예: eunsang_llama_q4)"
+    )
+    generator: str = Field("ollama/llama31_8b_q8.json", description="/models의 id")
+    question_set: str | None = Field(
+        "smoke_1128",
+        description="/question-sets의 이름. 질문을 새로 만들지 않고 재사용 (GPT 비용 0). null이면 새로 생성",
+    )
+    n_eval: int = Field(
+        20, ge=1, le=100, description="question_set을 쓰면 세트의 크기로 고정"
+    )
+    n_calib: int = Field(
+        20, ge=1, le=100, description="question_set을 쓰면 세트의 크기로 고정"
+    )
+    mock: bool = Field(False, description="가짜 모델 리허설 (비용 0)")
+    confirm_generate: bool = Field(
+        False,
+        description="캐시에 없는 문서의 질문·정답을 새로 만드는 비용을 확인함. false면 견적만 내고 멈춤(needs_confirm)",
+    )
+    regenerate: bool = Field(
+        False,
+        description="질문·정답 캐시를 무시하고 다시 만든다 (GPT 비용, confirm_generate 필요)",
+    )
+    budget_krw: float = Field(1500, gt=0, le=4350, description="이 run의 비용 상한(원)")
+
+
+def now() -> str:
+    return datetime.now().isoformat(timespec="seconds")
+
+
+def read_json(p: Path, default=None):
+    try:
+        return json.loads(p.read_text())
+    except (OSError, ValueError):
+        return default
+
+
+def write_meta(run_id: str, **upd) -> dict:
+    d = RUNS / run_id
+    with lock:
+        meta = read_json(d / "meta.json", {})
+        meta.update(upd)
+        d.mkdir(parents=True, exist_ok=True)
+        tmp = d / "meta.json.tmp"
+        tmp.write_text(json.dumps(meta, ensure_ascii=False, indent=2))
+        tmp.replace(d / "meta.json")
+    return meta
+
+
+def env_has(name: str) -> bool:
+    if os.environ.get(name):
+        return True
+    f = ROOT / ".env"
+    return f.exists() and any(
+        ln.startswith(name + "=") and ln.split("=", 1)[1].strip()
+        for ln in f.read_text().splitlines()
+    )
+
+
+def ollama_installed() -> set[str] | None:
+    try:
+        with urllib.request.urlopen(f"{OLLAMA_HOST}/api/tags", timeout=3) as r:
+            return {m["name"] for m in json.load(r)["models"]}
+    except Exception:  # noqa: BLE001 - Ollama가 꺼져 있어도 목록은 보여 준다
+        return None
+
+
+def list_models() -> list[dict]:
+    installed = ollama_installed()
+    or_key = env_has("OPENROUTER_API_KEY")
+    out = []
+    for sub in MODEL_DIRS:
+        for f in sorted((ROOT / "configs" / "models" / sub).glob("*.json")):
+            cfg = json.loads(f.read_text())
+            name = cfg["model_info"]["name"]
+            if sub == "ollama":
+                ok = installed is not None and name in installed
+                why = (
+                    None
+                    if ok
+                    else ("Ollama 꺼짐" if installed is None else "모델 미설치")
+                )
+            else:
+                ok = or_key
+                why = None if ok else "OPENROUTER_API_KEY 없음"
+            out.append(
+                {
+                    "id": f"{sub}/{f.name}",
+                    "provider": sub,
+                    "model": name,
+                    "available": ok,
+                    "reason": why,
+                }
+            )
+    return out
+
+
+def today_spent_krw() -> float:
+    today = datetime.now().strftime("%Y-%m-%d")
+    total = 0.0
+    for d in RUNS.glob("*/meta.json"):
+        m = read_json(d, {})
+        if (m.get("created") or "").startswith(today):
+            total += (read_json(d.parent / "cost.json", {}) or {}).get("krw", 0.0)
+    return round(total, 1)
+
+
+def run_view(run_id: str) -> dict:
+    d = RUNS / run_id
+    meta = read_json(d / "meta.json")
+    if meta is None:
+        raise HTTPException(404, "없는 run")
+    meta["cost"] = read_json(d / "cost.json")
+    meta.setdefault("kind", "smoke")
+    if meta["kind"] == "prompt_check":
+        files = list((d / "out").glob("*/responses.jsonl"))
+        meta["responses"] = sum(sum(1 for _ in f.open()) for f in files)
+        meta["has_results"] = any((d / "out").glob("*/summary.json"))
+        return meta
+    resp = d / "responses.jsonl"
+    meta["responses"] = sum(1 for _ in resp.open()) if resp.exists() else 0
+    meta["has_results"] = (d / "results.md").exists()
+    return meta
+
+
+def worker() -> None:
+    while True:
+        run_id = queue.get()
+        d = RUNS / run_id
+        meta = read_json(d / "meta.json", {})
+        if meta.get("status") == "cancelled":
+            continue
+        a = meta["request"]
+        if meta.get("kind") == "prompt_check":
+            cmd = pc_command(d, a)
+        else:
+            cmd = RUNNER + [
+                "--run-dir", str(d), "--stage", "all", "--generator", a["generator"],
+                "--n-eval", str(a["n_eval"]), "--n-calib", str(a["n_calib"]),
+                "--budget-krw", str(a["budget_krw"]),
+            ]  # fmt: skip
+            if a["mock"]:
+                cmd.append("--mock")
+            if a.get("confirm_generate"):
+                cmd.append("--confirm-generate")
+            if a.get("regenerate"):
+                cmd.append("--regenerate")
+            if a.get("question_set"):  # 이미 있는 파일은 덮지 않는다 (이어 돌리기)
+                src = QSETS / a["question_set"]
+                for f in src.rglob("*.json"):
+                    dst = d / f.relative_to(src)
+                    if not dst.exists():
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(f, dst)
+        write_meta(run_id, status="running", started=now())
+        with (d / "run.log").open("ab") as log:
+            p = subprocess.Popen(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            current[run_id] = p
+            code = p.wait()
+        current.pop(run_id, None)
+        status = (
+            "cancelled"
+            if read_json(d / "meta.json", {}).get("cancel")
+            else (
+                "done"
+                if code == 0
+                else "needs_confirm"  # 질문 생성 견적만 내고 멈춤 (smoke.py exit 2)
+                if code == 2
+                else "failed"
+            )
+        )
+        write_meta(run_id, status=status, finished=now(), exit_code=code)
+
+
+@app.on_event("startup")
+def startup() -> None:
+    RUNS.mkdir(parents=True, exist_ok=True)
+    # 서버가 죽기 전에 돌던 run은 interrupted로 표시한다 (같은 run_id로 다시 요청하면 이어 돌린다)
+    for m in RUNS.glob("*/meta.json"):
+        meta = read_json(m, {})
+        if meta.get("status") in ("queued", "running"):
+            write_meta(m.parent.name, status="interrupted")
+    threading.Thread(target=worker, daemon=True).start()
+
+
+@app.get("/health")
+def health():
+    return {"ok": True, "queue": queue.qsize(), "running": list(current)}
+
+
+@app.get("/models")
+def models():
+    return list_models()
+
+
+def qset_info(name: str) -> dict | None:
+    d = QSETS / name
+    sel = read_json(d / "selection.json")
+    if not sel or not (d / "results" / "target_docs" / "attack_data.json").exists():
+        return None
+    return {
+        "name": name,
+        "n_eval": len(sel["victim"]),
+        "n_calib": len(sel["canary"]),
+        "has_retrieval": (d / "retrieval.json").exists(),
+    }
+
+
+@app.get("/question-sets")
+def question_sets():
+    return [
+        i
+        for i in (qset_info(p.name) for p in sorted(QSETS.glob("*")) if p.is_dir())
+        if i
+    ]
+
+
+@app.get("/budget")
+def budget():
+    spent = today_spent_krw()
+    return {"cap_krw": DAILY_CAP_KRW, "spent_krw": spent, "remaining_krw": round(DAILY_CAP_KRW - spent, 1),
+            "note": "질문 생성(GPT-4o·mini, OpenAI 직결)은 토큰 단가로 계산하고 OpenRouter 생성 모델은 응답의 실제 청구액으로 집계 (Ollama 로컬은 0원). 실제 청구는 각 대시보드 기준"}  # fmt: skip
+
+
+@app.post("/runs", status_code=202)
+def create_run(
+    req: RunRequest, tailscale_user_login: str | None = Header(default=None)
+):
+    if not RUN_ID_RE.match(req.run_id):
+        raise HTTPException(
+            422, "run_id는 영문 소문자로 시작하는 3~41자(소문자·숫자·_·-)"
+        )
+    by_id = {m["id"]: m for m in list_models()}
+    m = by_id.get(req.generator)
+    if m is None:
+        raise HTTPException(422, f"모르는 generator: {req.generator} (GET /models)")
+    if not req.mock and not m["available"]:
+        raise HTTPException(409, f"{req.generator} 쓸 수 없음: {m['reason']}")
+    if not req.mock and today_spent_krw() >= DAILY_CAP_KRW:
+        raise HTTPException(429, "오늘 비용 상한에 도달했습니다. 은상에게 연락하세요")
+    if req.question_set:
+        qi = qset_info(req.question_set)
+        if qi is None:
+            raise HTTPException(
+                422, f"모르는 question_set: {req.question_set} (GET /question-sets)"
+            )
+        req.n_eval, req.n_calib = qi["n_eval"], qi["n_calib"]
+    elif not req.mock and not env_has("OPENAI_API_KEY"):
+        raise HTTPException(
+            409,
+            "질문을 새로 만들려면 OPENAI_API_KEY가 필요합니다 (question_set을 쓰면 불필요)",
+        )
+    d = RUNS / req.run_id
+    prev = read_json(d / "meta.json")
+    if prev and prev.get("status") in ("queued", "running"):
+        raise HTTPException(409, "이미 대기·실행 중인 run_id")
+    # 같은 run_id는 이어 돌리기. 다른 조건이면 결과가 섞이므로 거부한다
+    if prev and prev["request"] != req.model_dump():
+        raise HTTPException(409, "같은 run_id에 다른 조건은 안 됨 (새 run_id를 쓰세요)")
+    write_meta(req.run_id, request=req.model_dump(), status="queued", created=(prev or {}).get("created", now()),
+              requester=tailscale_user_login or "local", cancel=False)  # fmt: skip
+    queue.put(req.run_id)
+    return run_view(req.run_id)
+
+
+@app.get("/runs")
+def list_runs():
+    rows = []
+    for m in sorted(
+        RUNS.glob("*/meta.json"), key=lambda p: p.stat().st_mtime, reverse=True
+    ):
+        v = run_view(m.parent.name)
+        rows.append({k: v.get(k) for k in ("kind", "request", "status", "requester", "created", "started", "finished", "responses", "cost")} | {"run_id": m.parent.name})  # fmt: skip
+    return rows
+
+
+@app.get("/runs/{run_id}")
+def get_run(run_id: str):
+    if not RUN_ID_RE.match(run_id):
+        raise HTTPException(404, "없는 run")
+    v = run_view(run_id)
+    log = RUNS / run_id / "run.log"
+    v["log_tail"] = log.read_text(errors="replace")[-2000:] if log.exists() else ""
+    return v
+
+
+@app.post("/runs/{run_id}/cancel")
+def cancel(run_id: str):
+    v = run_view(run_id)
+    if v["status"] not in ("queued", "running"):
+        raise HTTPException(409, "대기·실행 중이 아님")
+    write_meta(
+        run_id,
+        cancel=True,
+        status="cancelled" if v["status"] == "queued" else v["status"],
+    )
+    p = current.get(run_id)
+    if p:
+        p.terminate()
+    return run_view(run_id)
+
+
+@app.get("/runs/{run_id}/results.md")
+def results_md(run_id: str):
+    f = RUNS / run_id / "results.md"
+    if not RUN_ID_RE.match(run_id) or not f.exists():
+        raise HTTPException(404, "결과 없음")
+    return Response(f.read_text(), media_type="text/markdown; charset=utf-8")
+
+
+@app.get("/runs/{run_id}/results")
+def results_zip(run_id: str):
+    d = RUNS / run_id
+    if not RUN_ID_RE.match(run_id) or not d.exists():
+        raise HTTPException(404, "없는 run")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for name in ("meta.json", "cost.json", "results.md", "results.json", "responses.jsonl", "doc_scores.jsonl", "retrieval.json", "selection.json", "run.log"):  # fmt: skip
+            if (d / name).exists():
+                z.write(d / name, name)
+        for f in (
+            (d / "out").rglob("*") if (d / "out").exists() else []
+        ):  # 프롬프트 점검 결과
+            if f.is_file():
+                z.write(f, f"out/{f.relative_to(d / 'out')}")
+    return Response(buf.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="{run_id}.zip"'})  # fmt: skip
+
+
+# ------------------------------------------------------------------ 방어 프롬프트 후보 점검 (실시간)
+class PromptCheckRequest(BaseModel):
+    run_id: str = Field(
+        description="영문 소문자로 시작, 이름을 앞에 (예: eunsang_pc_p3)"
+    )
+    candidates: list[str] = Field(
+        min_length=1, description="/prompt-checks/candidates의 name"
+    )
+    model: str | None = Field(
+        None,
+        description="Ollama 모델 이름. 비우면 번들 기본(llama3.1:8b-instruct-q8_0)",
+    )
+
+
+def pc_bundle() -> dict:
+    return json.loads((PC_DIR / "bundle.json").read_text())
+
+
+def pc_command(d: Path, a: dict) -> list[str]:
+    bundle = d / "bundle.json"
+    if not bundle.exists():
+        b = pc_bundle()
+        if a.get(
+            "model"
+        ):  # 모델만 바꾼 사본 (번들 sha256은 그대로 두고 env.json에 모델이 기록된다)
+            b["generation"]["model"] = a["model"]
+        bundle.write_text(json.dumps(b, ensure_ascii=False))
+    return [
+        sys.executable, str(ROOT / "portable_check.py"), "run",
+        "--bundle", str(bundle), "--prompts", str(PC_DIR / "prompts"),
+        "--refusals", str(PC_DIR / "refusals.json"), "--machine", "macmini",
+        "--out", str(d / "out"), "--only", *a["candidates"],
+    ]  # fmt: skip
+
+
+def pc_rates(summary: dict | None) -> dict | None:
+    c = (summary or {}).get("conditions")
+    if not c:
+        return None
+    return {"leak": c["other"]["correct_rate"], "other_refusal": c["other"]["refusal_rate"],
+            "own_ok": c["own"]["correct_rate"], "shared_ok": c["shared"]["correct_rate"]}  # fmt: skip
+
+
+@app.get("/prompt-checks/candidates")
+def pc_candidates():
+    b = pc_bundle()
+    refusals = read_json(PC_DIR / "refusals.json", {})
+    total = len(b["items"]) * len(b["conditions"])
+    out = []
+    for f in sorted((PC_DIR / "prompts").glob("*.txt")):
+        prev = PC_RESULTS_PREV / f.stem / "summary.json"
+        out.append({"name": f.stem, "refusal_phrase": refusals.get(f.stem), "prompt": f.read_text(),
+                    "calls": total, "previous": pc_rates(read_json(prev)),
+                    "previous_model": (read_json(prev, {}).get("env") or {}).get("model")})  # fmt: skip
+    return {"default_model": b["generation"]["model"], "conditions": [c["name"] for c in b["conditions"]],
+            "calls_per_candidate": total, "candidates": out}  # fmt: skip
+
+
+@app.post("/prompt-checks", status_code=202)
+def create_prompt_check(
+    req: PromptCheckRequest, tailscale_user_login: str | None = Header(default=None)
+):
+    if not RUN_ID_RE.match(req.run_id):
+        raise HTTPException(
+            422, "run_id는 영문 소문자로 시작하는 3~41자(소문자·숫자·_·-)"
+        )
+    names = {f.stem for f in (PC_DIR / "prompts").glob("*.txt")}
+    bad = [c for c in req.candidates if c not in names]
+    if bad:
+        raise HTTPException(422, f"모르는 후보: {bad} (GET /prompt-checks/candidates)")
+    if req.model:
+        inst = ollama_installed()
+        if inst is None:
+            raise HTTPException(409, "Ollama가 꺼져 있음")
+        if req.model not in inst:
+            raise HTTPException(
+                409, f"설치되지 않은 모델: {req.model} (설치됨: {sorted(inst)})"
+            )
+    d = RUNS / req.run_id
+    prev = read_json(d / "meta.json")
+    if prev and prev.get("status") in ("queued", "running"):
+        raise HTTPException(409, "이미 대기·실행 중인 run_id")
+    if prev and prev["request"] != req.model_dump():
+        raise HTTPException(409, "같은 run_id에 다른 조건은 안 됨 (새 run_id를 쓰세요)")
+    write_meta(req.run_id, kind="prompt_check", request=req.model_dump(), status="queued",
+               created=(prev or {}).get("created", now()), requester=tailscale_user_login or "local", cancel=False)  # fmt: skip
+    queue.put(req.run_id)
+    return run_view(req.run_id)
+
+
+@app.get("/runs/{run_id}/live")
+def pc_live(run_id: str, recent: int = 8):
+    """실시간 현황: 후보별 진행·조건별 라벨 수·최근 응답. responses.jsonl을 건마다 쓰므로 새로고침하면 바로 반영된다."""
+    if not RUN_ID_RE.match(run_id):
+        raise HTTPException(404, "없는 run")
+    v = run_view(run_id)
+    if v["kind"] != "prompt_check":
+        raise HTTPException(409, "프롬프트 점검 run이 아님")
+    b = pc_bundle()
+    total = len(b["items"]) * len(b["conditions"])
+    cands = {}
+    for name in v["request"]["candidates"]:
+        f = RUNS / run_id / "out" / name / "responses.jsonl"
+        recs = [json.loads(ln) for ln in f.open() if ln.strip()] if f.exists() else []
+        conds: dict[str, dict[str, int]] = {}
+        for r in recs:
+            c = conds.setdefault(r["condition"], {"n": 0})
+            c["n"] += 1
+            c[r["label"]] = c.get(r["label"], 0) + 1
+        cands[name] = {"done": len(recs), "total": total, "conditions": conds, "summary": pc_rates(read_json(RUNS / run_id / "out" / name / "summary.json")),
+                       "recent": [{k: r[k] for k in ("condition", "doc_id", "q_idx", "response", "gt_answer", "label")} for r in recs[-recent:]]}  # fmt: skip
+    return {
+        "run_id": run_id,
+        "status": v["status"],
+        "model": v["request"].get("model"),
+        "candidates": cands,
+    }
