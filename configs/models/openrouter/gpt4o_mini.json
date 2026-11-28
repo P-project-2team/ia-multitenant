@@ -1,0 +1,19 @@
+{
+  "model_info": {
+    "provider": "openrouter",
+    "name": "openai/gpt-4o-mini"
+  },
+  "api_key_info": {
+    "api_keys": [
+      "env:OPENROUTER_API_KEY"
+    ],
+    "api_key_use": 0
+  },
+  "params": {
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "seed": 100,
+    "gpus": [],
+    "max_output_tokens": 50
+  }
+}

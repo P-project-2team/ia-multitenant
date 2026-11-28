@@ -37,7 +37,7 @@ MLFLOW_URI = f"sqlite:///{ROOT / 'mlruns' / 'mlflow.db'}"
 DOC_SLICE = 2048  # 원본 BaseAttacker.document_slice_size
 IA_MAX_TOKENS = 5  # 원본 MIA_Attacker.prompt_len
 
-# 단가(USD / 1M 토큰). 실행 전 견적과 상한 검사용. 실제 청구액은 OpenAI 대시보드가 기준.
+# 단가(USD / 1M 토큰). 실행 전 견적과 상한 검사용. OpenRouter 응답의 실제 청구액(usage.cost)이 있으면 그것을 쓴다.
 PRICES = {"gpt-4o": (2.50, 10.00), "gpt-4o-mini": (0.15, 0.60)}
 
 
@@ -115,7 +115,11 @@ class Cost:
     def record(self, llm):
         while llm.usage_log:
             u = llm.usage_log.pop(0)
-            usd = self.price(u["model"], u["prompt_tokens"], u["completion_tokens"])
+            usd = (
+                u["cost_usd"]
+                if u.get("cost_usd") is not None  # OpenRouter가 응답에 준 실제 청구액
+                else self.price(u["model"], u["prompt_tokens"], u["completion_tokens"])
+            )
             self.state["calls"] += 1
             self.state["usd"] += usd
             m = self.state["by_model"].setdefault(
@@ -129,15 +133,15 @@ class Cost:
         self.state["krw"] = round(self.state["usd"] * self.krw_per_usd, 1)
         jdump(self.state, self.path)
 
-    def wrap(self, llm):
-        """GPT.query를 감싸 호출 전 상한 검사, 호출 뒤 사용량 기록."""
+    def wrap(self, llm, strict_empty=True):
+        """query를 감싸 호출 전 상한 검사, 호출 뒤 사용량 기록. strict_empty=False면 빈 응답을 오류로 보지 않는다(생성 모델)."""
         llm.before_query = lambda model, msg, max_out: self.guard(model, msg, max_out)
         orig = llm.query
 
-        def q(msg):
-            out = orig(msg)
+        def q(msg, *args, **kw):
+            out = orig(msg, *args, **kw)
             self.record(llm)
-            if not (out or "").strip():
+            if strict_empty and not (out or "").strip():
                 raise ApiFailed(
                     f"{llm.name} 응답이 비었다 (API 오류) — 고친 뒤 같은 명령으로 이어 돌리면 된다"
                 )
@@ -222,6 +226,54 @@ def target_order(selection):
     return order
 
 
+def print_plan(r, models, a):
+    """질문 생성 전에 캐시 적중·미적중과 예상 비용을 출력한다."""
+    from ia import qcache
+
+    est = qcache.estimate(len(r["miss"]))
+    print("=" * 60)
+    print(
+        f"질문·정답 캐시 ({'mock — 캐시를 쓰지 않음' if a.mock else qcache.CACHE_DIR})"
+    )
+    print(
+        f"  대상 문서 {len(r['hit']) + len(r['miss']) + len(r['local'])}개 · 캐시 적중 {len(r['hit'])} · 미적중 {len(r['miss'])} · 이 run에 이미 있음 {len(r['local'])}"
+    )
+    if r["warn"]:
+        print(
+            f"  ⚠ 프롬프트 버전이 다른 캐시 {len(r['warn'])}개 (그대로 읽음): {r['warn'][:5]}"
+        )
+    if a.mock:
+        print("  mock: 가짜 모델로 만들며 비용 0, 캐시에는 쓰지 않음")
+    elif r["miss"]:
+        print(
+            f"  새로 만들 문서 {len(r['miss'])}개 — 예상(스모크 실측 평균 기준, 추정치):"
+        )
+        for m, v in est["by_model"].items():
+            print(
+                f"    {m}: {v['calls']}회 · 입력 {v['prompt_tokens']:,}·출력 {v['completion_tokens']:,}토큰 · ${v['usd']:.3f}"
+            )
+        print(
+            f"    합계 ${est['usd']:.3f} ≈ ₩{est['usd'] * a.krw_per_usd:,.0f} (이 run 상한 ₩{a.budget_krw:,.0f})"
+        )
+    else:
+        print("  새로 만들 문서 없음 — GPT 호출 0회, 비용 0원")
+    print("=" * 60)
+
+
+def print_usage(before, after):
+    """이번 실행에서 실제로 호출한 GPT 호출 수·토큰 (run의 cost 상태 변화량)."""
+    tot = {"gpt-4o": [0, 0, 0, 0.0], "gpt-4o-mini": [0, 0, 0, 0.0]}
+    for m, v in after["by_model"].items():
+        b = before["by_model"].get(
+            m, {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "usd": 0.0}
+        )
+        k = "gpt-4o-mini" if "mini" in m else "gpt-4o"
+        for i, f in enumerate(("calls", "prompt_tokens", "completion_tokens", "usd")):
+            tot[k][i] += v[f] - b[f]
+    for k, (c, pi, po, usd) in tot.items():
+        print(f"실제 호출 {k}: {c}회 · 입력 {pi:,}·출력 {po:,}토큰 · ${usd:.4f}")
+
+
 def stage_attack_data(a, selection):
     """질문 30개 + s* (GPT-4o) → 정답 (섀도 gpt-4o-mini). 원본 MIA_Attacker 메서드를 그대로 쓴다."""
     from mia_utils.mia import MIA_Attacker
@@ -247,25 +299,75 @@ def stage_attack_data(a, selection):
                 "group": g,
             }
     cost = Cost(a.run_dir, a.budget_krw, a.krw_per_usd)
+    from ia import qcache
+
+    ids = [d for d, _ in targets]
+    models = {
+        "question": jload(ROOT / "configs" / "models" / "question_gen_gpt4o.json")[
+            "model_info"
+        ]["name"],
+        "answer": jload(ROOT / "configs" / "models" / "shadow_gpt4o_mini.json")[
+            "model_info"
+        ]["name"],
+    }
+    # mock은 캐시를 읽지도 쓰지도 않는다 (가짜 질문이 진짜 캐시에 들어가면 안 된다)
+    if a.mock:
+        r = {
+            "hit": [],
+            "local": [],
+            "warn": [],
+            "miss": [d for d in ids if not qcache.is_complete(docs.get(d, {}))],
+        }
+    else:
+        r = qcache.apply(docs, ids, regenerate=a.regenerate)
+    print_plan(r, models, a)
+    if a.plan_only:
+        raise SystemExit(0)
+    if r["miss"] and not a.mock and not a.confirm_generate:
+        print(
+            "→ 새로 만들려면 위 견적을 확인한 뒤 --confirm-generate를 붙여 다시 실행하세요. (아무것도 호출하지 않았음)"
+        )
+        raise SystemExit(2)
+    before = json.loads(json.dumps(cost.state))
     if a.mock:
         qgen, shadow = FakeGPT(), FakeGPT()
-    else:
+    elif r["miss"]:
+        if not os.environ.get("OPENROUTER_API_KEY"):
+            raise SystemExit(
+                "OPENROUTER_API_KEY 없음: 레포 루트 .env에 OPENROUTER_API_KEY=... 한 줄을 넣을 것"
+            )
         qgen = cost.wrap(
             create_model(str(ROOT / "configs" / "models" / "question_gen_gpt4o.json"))
         )
         shadow = cost.wrap(
             create_model(str(ROOT / "configs" / "models" / "shadow_gpt4o_mini.json"))
         )
+    else:
+        qgen = shadow = None  # 전부 캐시·run 안에 있어 호출이 없다
     cwd = os.getcwd()
     os.chdir(a.run_dir)  # 원본 save_target_docs는 상대 경로 results/target_docs/에 쓴다
     try:
         att = MIA_Attacker(cfg, target_docs=docs, corpus=None)
         att.save_target_docs()
-        att.generate_questions_paper(qgen)
-        att.generate_ground_truth_answers(shadow, from_ckpt=True)
+        if qgen is not None:
+            att.generate_questions_paper(qgen)
+            att.generate_ground_truth_answers(shadow, from_ckpt=True)
         att.save_target_docs()
     finally:
         os.chdir(cwd)
+        if not a.mock and os.path.exists(
+            path
+        ):  # 중간에 멈춰도 완성된 문서는 캐시에 남긴다
+            done = jload(path)
+            w = qcache.harvest(
+                done,
+                ids,
+                models,
+                source=f"run:{os.path.basename(a.run_dir)}",
+                overwrite=a.regenerate,
+            )
+            print(f"캐시에 새로 저장: {len(w)}개 문서")
+        print_usage(before, cost.state)
     docs = jload(path)
     bad = {
         d: (len(v.get("questions", [])), len(v.get("answers", [])))
@@ -359,10 +461,12 @@ def stage_query(a, docs, retrieval):
     llm = (
         FakeGenerator()
         if a.mock
-        else create_model(
-            str(ROOT / "configs" / "models" / "generator_llama31_8b_q8.json")
-        )
+        else create_model(str(ROOT / "configs" / "models" / a.generator))
     )
+    if hasattr(
+        llm, "usage_log"
+    ):  # OpenRouter 생성 모델: 실제 청구액을 run 비용에 집계하고 상한을 검사한다 (Ollama는 무료라 해당 없음)
+        llm = Cost(a.run_dir, a.budget_krw, a.krw_per_usd).wrap(llm, strict_empty=False)
     rows = [
         ("orig", ("victim", "nonmember")),
         ("R", ("victim", "nonmember", "canary", "fake")),
@@ -562,6 +666,26 @@ def main():
         default=0,
         help="attack-data를 앞 N문서만 (비용 견적용)",
     )
+    ap.add_argument(
+        "--generator",
+        default="generator_llama31_8b_q8.json",
+        help="configs/models 아래 생성 모델 설정 (기본 Ollama. OpenRouter는 openrouter/llama31_8b.json 등)",
+    )
+    ap.add_argument(
+        "--regenerate",
+        action="store_true",
+        help="질문·정답 캐시를 읽지 않고 다시 만들어 덮어쓴다 (GPT 비용 발생, --confirm-generate도 필요)",
+    )
+    ap.add_argument(
+        "--confirm-generate",
+        action="store_true",
+        help="캐시에 없는 문서의 질문·정답을 새로 만드는 것을 확인함 (없으면 견적만 출력하고 멈춘다)",
+    )
+    ap.add_argument(
+        "--plan-only",
+        action="store_true",
+        help="질문 생성 견적(캐시 적중·미적중·예상 비용)만 출력하고 끝낸다. API 호출 없음",
+    )
     ap.add_argument("--budget-krw", type=float, default=1500)
     ap.add_argument("--krw-per-usd", type=float, default=1450)
     ap.add_argument(
@@ -570,18 +694,29 @@ def main():
     a = ap.parse_args()
     a.run_dir = os.path.abspath(a.run_dir)
     os.makedirs(a.run_dir, exist_ok=True)
-    if not a.mock and not os.environ.get("OPENAI_API_KEY"):
-        # 레포 루트 .env(gitignore)의 OPENAI_API_KEY만 읽는다. 다른 프로젝트의 키는 쓰지 않는다.
-        env = ROOT / ".env"
-        if env.exists():
-            for line in env.read_text().splitlines():
-                if line.startswith("OPENAI_API_KEY="):
-                    os.environ["OPENAI_API_KEY"] = (
-                        line.split("=", 1)[1].strip().strip('"').strip("'")
-                    )
-        if not os.environ.get("OPENAI_API_KEY") and a.stage in ("attack-data", "all"):
+    if not a.mock:
+        # 레포 루트 .env(gitignore)의 키만 읽는다. 다른 프로젝트의 키는 쓰지 않는다.
+        # GPT-4o·mini(질문·정답 생성)는 OpenAI API 직결(OPENAI_API_KEY), 생성 모델(Llama 등)은 OpenRouter(OPENROUTER_API_KEY).
+        # 두 경로를 섞지 않는다. 키는 로그·캐시·산출물에 쓰지 않고, 필요한 단계에서만 있는지 확인한다.
+        if not os.environ.get("OPENROUTER_API_KEY"):
+            env = ROOT / ".env"
+            if env.exists():
+                for line in env.read_text().splitlines():
+                    if line.startswith("OPENROUTER_API_KEY="):
+                        os.environ["OPENROUTER_API_KEY"] = (
+                            line.split("=", 1)[1].strip().strip('"').strip("'")
+                        )
+        if not os.environ.get("OPENAI_API_KEY"):
+            env = ROOT / ".env"
+            if env.exists():
+                for line in env.read_text().splitlines():
+                    if line.startswith("OPENAI_API_KEY="):
+                        os.environ["OPENAI_API_KEY"] = (
+                            line.split("=", 1)[1].strip().strip('"').strip("'")
+                        )
+        if "openrouter" in a.generator and not os.environ.get("OPENROUTER_API_KEY"):
             raise SystemExit(
-                "OPENAI_API_KEY 없음: 레포 루트 .env에 OPENAI_API_KEY=... 한 줄을 넣을 것"
+                "OPENROUTER_API_KEY 없음: 레포 루트 .env에 OPENROUTER_API_KEY=... 한 줄을 넣을 것"
             )
 
     st = a.stage

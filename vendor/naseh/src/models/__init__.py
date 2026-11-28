@@ -8,6 +8,7 @@ from .Gemma2 import Gemma2_2B, Gemma2_9B
 from .CommandR import CommandR
 from .Phi4 import Phi4
 from .OllamaChat import OllamaChat  # [ia-multitenant ②' 환경 적응]
+from .OpenRouterChat import OpenRouterChat  # [ia-multitenant ②' 환경 적응]
 import json
 
 
@@ -45,6 +46,8 @@ def create_model(config_path):
         model = Phi4(config)
     elif provider == 'ollama':  # [ia-multitenant ②' 환경 적응]
         model = OllamaChat(config)
+    elif provider == 'openrouter':  # [ia-multitenant ②' 환경 적응]
+        model = OpenRouterChat(config)
     else:
         raise ValueError(f"ERROR: Unknown provider {provider}")
     return model
