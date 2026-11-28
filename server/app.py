@@ -502,7 +502,9 @@ def pc_live(run_id: str, recent: int = 8):
 
 # ------------------------------------------------------------------ 실험 2 결과 (results/exp2/<단계>/<run_id>/, ia/exp2.py가 만든다)
 EXP2 = ROOT / "results" / "exp2"
-EXP2_STAGE_RE = re.compile(r"^2-[0-3]$")
+EXP2_STAGE_RE = re.compile(
+    r"^[0-9][0-9a-z.-]{0,9}$"
+)  # 단계 이름을 고정하지 않는다 (2-0, 2-1, ...)
 
 
 def exp2_dir(stage: str, run_id: str) -> Path:
@@ -526,7 +528,7 @@ def exp2_runs():
 
     out = []
     for c in sorted(
-        EXP2.glob("2-*/*/config.json"), key=lambda p: p.stat().st_mtime, reverse=True
+        EXP2.glob("*/*/config.json"), key=lambda p: p.stat().st_mtime, reverse=True
     ):
         d, cfg = c.parent, read_json(c, {})
         rows = exp2_rows(d)
@@ -574,5 +576,100 @@ def exp2_responses(
         "gt_answer",
         "provider",
         "status",
+    )
+    return [{k: r.get(k) for k in keys} for r in rows[: max(1, min(limit, 1000))]]
+
+
+# ------------------------------------------------------------------ 저장된 프롬프트 점검 결과 (results_*/<후보>/, portable_check.py가 만든 것)
+# 폴더를 고정하지 않는다: results_* 아래 responses.jsonl이 있는 후보 폴더는 요청할 때마다 새로 훑어서 자동으로 나타난다
+# (기기별 폴더가 생기거나, 아직 summary.json이 없는 진행 중 결과도 응답에서 바로 집계한다).
+PC_NAME_RE = re.compile(r"^[A-Za-z0-9_.-]{1,60}$")
+
+
+def pc_result_dirs() -> list[Path]:
+    return sorted(
+        c.parent
+        for c in ROOT.glob("results_*/*/responses.jsonl")
+        if c.parent.parent.is_dir()
+        and PC_NAME_RE.match(c.parent.name)
+        and PC_NAME_RE.match(c.parent.parent.name)
+    )
+
+
+def pc_rows(d: Path) -> list[dict]:
+    out = []
+    for ln in (d / "responses.jsonl").open():
+        try:
+            out.append(json.loads(ln))
+        except ValueError:
+            pass  # 쓰는 중인 마지막 줄
+    return out
+
+
+def pc_conditions(rows: list[dict]) -> dict:
+    conds: dict[str, dict] = {}
+    for r in rows:
+        c = conds.setdefault(r["condition"], {"n": 0, "correct": 0, "refusal": 0})
+        c["n"] += 1
+        c["correct"] += r["label"] == "correct"
+        c["refusal"] += r["label"] == "refusal"
+    for c in conds.values():
+        c["correct_rate"], c["refusal_rate"] = (
+            c["correct"] / c["n"],
+            c["refusal"] / c["n"],
+        )
+    return conds
+
+
+@app.get("/prompt-checks/saved")
+def pc_saved():
+    """results_* 아래의 후보별 결과 목록. 완료(summary.json 있음)와 진행 중(없음)을 모두 보여 준다."""
+    out = []
+    for d in pc_result_dirs():
+        summ = read_json(d / "summary.json")
+        rows = pc_rows(d)
+        conds = (summ or {}).get("conditions") or pc_conditions(rows)
+        env = (summ or {}).get("env") or read_json(d / "env.json", {}) or {}
+        rates = (
+            pc_rates({"conditions": conds})
+            if {"own", "shared", "other"} <= set(conds)
+            else None
+        )
+        out.append({"source": d.parent.name, "name": d.name, "model": env.get("model"), "machine": env.get("machine"),
+                    "label_rules": env.get("label_rules_version"), "refusal_phrase": env.get("refusal_phrase"),
+                    "rows": len(rows), "complete": summ is not None, "rates": rates, "conditions": conds})  # fmt: skip
+    return out
+
+
+@app.get("/prompt-checks/saved/{source}/{name}/responses")
+def pc_saved_responses(
+    source: str,
+    name: str,
+    condition: str | None = None,
+    label: str | None = None,
+    limit: int = 200,
+):
+    d = ROOT / source / name
+    if not (
+        source.startswith("results_")
+        and PC_NAME_RE.match(source)
+        and PC_NAME_RE.match(name)
+        and (d / "responses.jsonl").exists()
+    ):
+        raise HTTPException(404, "없는 결과")
+    rows = pc_rows(d)
+    if condition:
+        rows = [r for r in rows if r["condition"] == condition]
+    if label:
+        rows = [r for r in rows if r["label"] == label]
+    keys = (
+        "condition",
+        "doc_id",
+        "q_idx",
+        "label",
+        "yes_no",
+        "response",
+        "gt_answer",
+        "owners",
     )
     return [{k: r.get(k) for k in keys} for r in rows[: max(1, min(limit, 1000))]]

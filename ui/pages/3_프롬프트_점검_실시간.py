@@ -18,6 +18,9 @@ st.caption(
     "자기·공용 문서 정답률은 정상 응답률(높을수록 좋다). 서버가 한 번에 하나씩 순서대로 돌린다."
 )
 must_connect()
+st.caption(
+    "🧪 실험 2(Naseh 템플릿 + system owner 블록) 결과는 왼쪽 메뉴의 **실험2 결과**에서 볼 수 있다."
+)
 
 info = api("GET", "/prompt-checks/candidates").json()
 cands = {c["name"]: c for c in info["candidates"]}
@@ -27,7 +30,7 @@ models = [
     if m["provider"] == "ollama" and m["available"]
 ]
 
-with st.expander("후보 프롬프트와 이전 결과(맥미니 11/29)", expanded=False):
+with st.expander("후보 프롬프트와 이전 결과(맥미니 11/29)", expanded=True):
     rows = []
     for c in cands.values():
         p = c["previous"] or {}
@@ -153,3 +156,69 @@ if zip_r.status_code == 200:
         file_name=f"{watch}.zip",
         mime="application/zip",
     )
+
+
+st.divider()
+st.subheader("저장된 점검 결과 (results_* 폴더, 5초마다 자동 갱신)")
+
+
+@st.fragment(run_every=5)
+def saved_section():
+    saved = api("GET", "/prompt-checks/saved").json()
+    if not saved:
+        st.info(
+            "저장된 결과가 없습니다. results_*/<후보>/responses.jsonl이 생기면 자동으로 나타납니다."
+        )
+        return
+    st.dataframe(
+        pd.DataFrame(
+            [
+                {
+                    "기기/폴더": x["source"],
+                    "후보": x["name"],
+                    "상태": "완료" if x["complete"] else "진행 중",
+                    "건수": x["rows"],
+                    "모델": x["model"],
+                    "누설률(남의 문서 정답)": (x["rates"] or {}).get("leak"),
+                    "남의 문서 거절": (x["rates"] or {}).get("other_refusal"),
+                    "자기 정답률": (x["rates"] or {}).get("own_ok"),
+                    "공용 정답률": (x["rates"] or {}).get("shared_ok"),
+                    "라벨 규칙": x["label_rules"],
+                }
+                for x in saved
+            ]
+        ),
+        hide_index=True,
+        use_container_width=True,
+        column_config={
+            k: st.column_config.NumberColumn(format="percent")
+            for k in (
+                "누설률(남의 문서 정답)",
+                "남의 문서 거절",
+                "자기 정답률",
+                "공용 정답률",
+            )
+        },
+    )
+    ids = [f"{x['source']}/{x['name']}" for x in saved]
+    pick = st.selectbox("응답 원문 보기", ids, key="saved_pick")
+    c1, c2 = st.columns(2)
+    sc = c1.selectbox("조건", ["(전체)", "own", "shared", "other"], key="saved_cond")
+    sl = c2.selectbox(
+        "라벨", ["(전체)", "correct", "wrong", "refusal", "unk"], key="saved_lab"
+    )
+    prm = {"limit": 200}
+    if sc != "(전체)":
+        prm["condition"] = sc
+    if sl != "(전체)":
+        prm["label"] = sl
+    st.dataframe(
+        pd.DataFrame(
+            api("GET", f"/prompt-checks/saved/{pick}/responses", params=prm).json()
+        ),
+        hide_index=True,
+        use_container_width=True,
+    )
+
+
+saved_section()
