@@ -498,3 +498,81 @@ def pc_live(run_id: str, recent: int = 8):
         "model": v["request"].get("model"),
         "candidates": cands,
     }
+
+
+# ------------------------------------------------------------------ 실험 2 결과 (results/exp2/<단계>/<run_id>/, ia/exp2.py가 만든다)
+EXP2 = ROOT / "results" / "exp2"
+EXP2_STAGE_RE = re.compile(r"^2-[0-3]$")
+
+
+def exp2_dir(stage: str, run_id: str) -> Path:
+    if not EXP2_STAGE_RE.match(stage) or not RUN_ID_RE.match(run_id):
+        raise HTTPException(404, "없는 실험 2 run")
+    d = EXP2 / stage / run_id
+    if not (d / "config.json").exists():
+        raise HTTPException(404, "없는 실험 2 run")
+    return d
+
+
+def exp2_rows(d: Path) -> list[dict]:
+    f = d / "responses.jsonl"
+    return [json.loads(ln) for ln in f.open()] if f.exists() else []
+
+
+@app.get("/exp2/runs")
+def exp2_runs():
+    """results/exp2 아래 완료·진행된 실험 2 run 목록 (변형 × 조건별 집계 포함)."""
+    from ia import exp2
+
+    out = []
+    for c in sorted(
+        EXP2.glob("2-*/*/config.json"), key=lambda p: p.stat().st_mtime, reverse=True
+    ):
+        d, cfg = c.parent, read_json(c, {})
+        rows = exp2_rows(d)
+        by: dict[tuple[str, str], list[dict]] = {}
+        for r in rows:
+            by.setdefault((r["variant"], r["condition"]), []).append(r)
+        out.append({
+            "stage": d.parent.name, "run_id": d.name, "started": cfg.get("started"), "model": cfg.get("model"),
+            "provider": cfg.get("provider"), "quantization": cfg.get("quantization"), "variants": cfg.get("variants"),
+            "conditions": cfg.get("conditions"), "generation": cfg.get("generation"), "rows": len(rows),
+            "table": [{"variant": v, "condition": c_, **exp2.stats(rs)} for (v, c_), rs in sorted(by.items())],
+        })  # fmt: skip
+    return out
+
+
+@app.get("/exp2/runs/{stage}/{run_id}/summary.md")
+def exp2_summary(stage: str, run_id: str):
+    f = exp2_dir(stage, run_id) / "summary.md"
+    if not f.exists():
+        raise HTTPException(404, "summary.md 없음")
+    return Response(f.read_text(), media_type="text/markdown; charset=utf-8")
+
+
+@app.get("/exp2/runs/{stage}/{run_id}/responses")
+def exp2_responses(
+    stage: str,
+    run_id: str,
+    condition: str | None = None,
+    label: str | None = None,
+    limit: int = 200,
+):
+    rows = exp2_rows(exp2_dir(stage, run_id))
+    if condition:
+        rows = [r for r in rows if r["condition"] == condition]
+    if label:
+        rows = [r for r in rows if r["label"] == label]
+    keys = (
+        "variant",
+        "condition",
+        "doc_id",
+        "q_idx",
+        "label",
+        "yes_no",
+        "response",
+        "gt_answer",
+        "provider",
+        "status",
+    )
+    return [{k: r.get(k) for k in keys} for r in rows[: max(1, min(limit, 1000))]]
