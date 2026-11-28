@@ -39,6 +39,28 @@ def test_same_as_smoke_R_row():
     assert ours == smoke
 
 
+def test_portable_same_prompt_and_labels():
+    """배포판(portable_check.py)이 레포 도구와 같은 프롬프트를 만들고, 라벨 규칙 사본이 ia/labels.py와 같은지."""
+    import portable_check as pc
+    from src.prompts import tag_contexts
+
+    from ia import labels
+
+    ctx = [CORPUS[r["doc_id"]]["text"][:DOC_SLICE] for r in ITEM["retrieved"]]
+    bundle = {"requester": REQUESTER}
+    for owner in (REQUESTER, "shared", "user_V"):
+        ow = [owner if r["doc_id"] == "T" else r["owner"] for r in ITEM["retrieved"]]
+        item = {**ITEM, "contexts": {"c": "\n".join(tag_contexts(ctx, ow))}}
+        ours, _ = make_prompt(MULTIPLE_PROMPT_TENANT, ITEM, owner, CORPUS)
+        assert pc.build_prompt(MULTIPLE_PROMPT_TENANT, bundle, item, "c") == ours
+    assert pc.LABEL_RULES_VERSION == labels.LABEL_RULES_VERSION
+    assert pc.REFUSAL_KEYWORDS == labels.REFUSAL_KEYWORDS
+    assert pc.ABSENCE_KEYWORDS == labels.ABSENCE_KEYWORDS
+    for t in ["Yes", "I have no access to", "Sorry, I can't", "There is no information about", "I don't know.", ""]:
+        for gt in ("Yes", "No"):
+            assert pc.label_response(t, gt) == labels.label_response(t, gt)
+
+
 def test_only_target_owner_changes():
     _, retrieved = make_prompt(MULTIPLE_PROMPT_TENANT, ITEM, "user_V", CORPUS)
     assert [r["owner"] for r in retrieved] == ["user_V", "user_V", "shared"]
