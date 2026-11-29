@@ -8,6 +8,7 @@
 
   python -m ia.isolation --config verify_phi4 --run-id yujin_iso_verify --dry-run   # 호출 수·비용만
   python -m ia.isolation --config verify_phi4 --run-id yujin_iso_verify             # 실행
+  python -m ia.isolation --config verify_phi4 --run-id x --generator ollama/gemma2_2b.json   # 생성 모델만 바꿔 실행
 
 설정: configs/isolation/<이름>.json. requester와 대상 문서 owner는 설정의 조건에서만 온다.
 인덱스: 스모크(smoke_1128) R 행과 같은 인덱스 — 기본 코퍼스(non_mem 1,000·fake·canary 제외, victim은 user_V)에
@@ -45,6 +46,8 @@ from ia import exp2
 from ia.tenancy import ISOLATION_MODES, SHARED
 
 CONFIG_DIR = ROOT / "configs" / "isolation"
+MODELS_DIR = ROOT / "configs" / "models"
+OLLAMA_HOST = os.environ.get("OLLAMA_HOST_URL", "http://127.0.0.1:11434")
 OUT_ROOT = ROOT / "results" / "exp2" / "isolation"
 SELECTION = ROOT / "share" / "isolation" / "selection_smoke_1128.json"
 DOC_SLICE = 2048  # smoke.DOC_SLICE (원본 BaseAttacker.document_slice_size)
@@ -88,6 +91,36 @@ def list_configs() -> list[dict]:
         out.append({"name": p.stem, "description": c.get("description"), "mock": c.get("mock", False),
                     "modes": c["modes"], "conditions": {k: v["n"] for k, v in c["conditions"].items()}})  # fmt: skip
     return out
+
+
+def with_generator(cfg: dict, generator: str | None) -> dict:
+    """생성 모델만 바꾼 설정 사본. generator = configs/models 아래 id (예: ollama/gemma2_2b.json, openrouter/llama31_8b.json).
+    모드·조건·k·fetch_k·max_tokens·문항은 설정 파일 그대로다. OpenRouter는 업체를 다시 고른다(bf16 우선, pick_endpoint).
+    mock 설정에는 쓰지 않는다 (가짜 모델 리허설이라 모델이 의미 없다)."""
+    if not generator:
+        return cfg
+    if cfg.get("mock"):
+        raise ValueError("mock 설정은 생성 모델을 바꿀 수 없음")
+    sub, _, fname = generator.partition("/")
+    if sub not in ("ollama", "openrouter") or not fname or "/" in fname or fname.startswith("."):
+        raise ValueError(f"생성 모델 id가 잘못됨: {generator!r} (예: ollama/gemma2_2b.json)")
+    f = MODELS_DIR / sub / fname
+    if not f.exists():
+        raise FileNotFoundError(f"없는 생성 모델: {generator} (configs/models/)")
+    name = json.loads(f.read_text())["model_info"]["name"]
+    return {**cfg, "model": name, "engine": sub, "provider_name": None, "_generator": generator}
+
+
+def pick_endpoint(model: str) -> tuple[dict, list[dict], bool]:
+    """OpenRouter 업체 하나 (fallback 끔). bf16 업체가 있으면 그것(실험 2 규칙), 없으면 목록 업체를 그 양자화 표시 그대로.
+    돌려주는 bool = bf16인지. 공개 목록이라 키·LLM 호출 없음."""
+    eps = exp2.endpoints(model)
+    if not eps:
+        raise SystemExit(f"{model}: OpenRouter 서빙 업체가 없음")
+    listing = [{"provider": e["provider_name"], "tag": e.get("tag"), "quantization": e.get("quantization")} for e in eps]
+    bf16 = [e for e in eps if (e.get("quantization") or "").lower() == "bf16"]
+    pool = sorted(bf16 or eps, key=lambda e: ("flex" in (e.get("tag") or ""), e.get("tag") or ""))
+    return pool[0], listing, bool(bf16)
 
 
 def load_bundle(cfg: dict) -> dict:
@@ -189,7 +222,11 @@ def build_index(retriever=None, corpus=None):
 
 # ---------------------------------------------------------------- 견적
 def endpoint(cfg: dict) -> tuple[dict, list[dict]]:
-    """bf16 업체를 고르고 설정의 업체 이름과 다르면 멈춘다 (네트워크: OpenRouter 공개 목록, 키 불필요)."""
+    """bf16 업체를 고르고 설정의 업체 이름과 다르면 멈춘다 (네트워크: OpenRouter 공개 목록, 키 불필요).
+    생성 모델을 바꾼 설정(with_generator)은 pick_endpoint 규칙을 따른다 (bf16 우선, 없으면 업체 하나 고정)."""
+    if cfg.get("_generator"):
+        ep, listing, _ = pick_endpoint(cfg["model"])
+        return ep, listing
     ep, listing = exp2.pick_bf16(cfg["model"])
     want = cfg.get("provider_name")
     if want and ep["provider_name"] != want:
@@ -214,7 +251,10 @@ def estimate(cfg: dict, bundle: dict, prices: tuple[float, float] | None) -> dic
         calls[f"{m}/{c}"] += 1
     n = sum(calls.values())
     est_out = n * cfg["max_tokens"]
-    usd = None if prices is None or cfg.get("mock") else est_in * prices[0] + est_out * prices[1]
+    if cfg.get("mock") or cfg.get("engine") == "ollama":  # 가짜 모델·서버 로컬 Ollama는 0원
+        usd = 0.0
+    else:
+        usd = None if prices is None else est_in * prices[0] + est_out * prices[1]
     return {
         "config": cfg["_name"], "mock": bool(cfg.get("mock")), "llm_calls": n, "calls_by_mode_condition": dict(calls),
         "retrieval_only": sum(spec["n"] for spec in cfg["conditions"].values() if not spec["generate"]) * len(cfg["modes"]),
@@ -244,6 +284,35 @@ def openrouter_llm(cfg: dict, tag: str):
     return f
 
 
+def ollama_llm(cfg: dict):
+    """서버 로컬 Ollama (0원). temperature 0·max_tokens는 OpenRouter 경로(exp2.call)와 같게, seed는 번들 생성 설정과 같은 100."""
+    import urllib.request
+
+    def f(system, user, max_tokens):
+        body = {"model": cfg["model"], "stream": False,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                "options": {"temperature": 0, "num_predict": max_tokens, "seed": 100, "num_ctx": 8192}}  # fmt: skip
+        err = None
+        for attempt in range(1 + exp2.RETRIES):
+            try:
+                req = urllib.request.Request(f"{OLLAMA_HOST}/api/chat", data=json.dumps(body).encode(),
+                                             headers={"Content-Type": "application/json"})  # fmt: skip
+                with urllib.request.urlopen(req, timeout=600) as r:
+                    j = json.load(r)
+                text = ((j.get("message") or {}).get("content") or "").strip()
+                if not text:
+                    raise ValueError("빈 응답")
+                return {"status": "ok", "response": text, "provider": "ollama", "model_served": j.get("model"),
+                        "prompt_tokens": j.get("prompt_eval_count"), "completion_tokens": j.get("eval_count"), "cost_usd": 0.0}  # fmt: skip
+            except Exception as e:  # noqa: BLE001
+                err = f"{type(e).__name__}: {str(e)[:160]}"
+                time.sleep(2 * (attempt + 1))
+        return {"status": "failed", "response": None, "error": err, "provider": "ollama", "model_served": None,
+                "prompt_tokens": None, "completion_tokens": None, "cost_usd": None}  # fmt: skip
+
+    return f
+
+
 def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dict, out_root: Path = OUT_ROOT) -> Path:
     out = out_root / run_id
     out.mkdir(parents=True, exist_ok=True)
@@ -251,7 +320,7 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
     config = {
         "experiment": "격리 스위치 isolation_mode 검증 (11/29 명세)", "stage": "isolation", "run_id": run_id,
         "started": datetime.now().isoformat(timespec="seconds"), "config_name": cfg["_name"], "config_sha256": cfg["_sha256"],
-        "model": cfg["model"], **provider,
+        "model": cfg["model"], "generator_override": cfg.get("_generator"), **provider,
         "variants": cfg["modes"], "variants_note": "이 run의 variant 열은 isolation_mode다. 프롬프트 변형은 prompt_variant 열",
         "prompt_variants": {m: PROMPT_VARIANT[m] for m in cfg["modes"]},
         "conditions": list(cfg["conditions"]), "condition_specs": cfg["conditions"],
@@ -435,11 +504,14 @@ def main(argv=None) -> None:
     ap.add_argument("--config", required=True, help="configs/isolation/<이름>.json의 이름")
     ap.add_argument("--run-id", required=True)
     ap.add_argument("--dry-run", action="store_true", help="호출 수·비용만 출력하고 끝낸다 (LLM 호출 없음)")
+    ap.add_argument("--generator", help="생성 모델만 바꾼다: configs/models 아래 id (예: ollama/gemma2_2b.json)")
     a = ap.parse_args(argv)
-    cfg = load_config(a.config)
+    cfg = with_generator(load_config(a.config), a.generator)
     bundle = load_bundle(cfg)
     if cfg.get("mock"):
         provider, prices, llm = {"provider": "mock", "quantization": None}, None, MockLLM()
+    elif cfg.get("engine") == "ollama":
+        provider, prices, llm = {"provider": "ollama (서버 로컬)", "quantization": f"Ollama 태그 {cfg['model'].partition(':')[2] or 'latest'}"}, None, ollama_llm(cfg)
     else:
         ep, listing = endpoint(cfg)
         prices = (float(ep["pricing"]["prompt"]), float(ep["pricing"]["completion"]))
