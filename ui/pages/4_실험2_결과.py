@@ -60,6 +60,12 @@ def exp2_view():
             },
         )
 
+    if stage == "isolation":  # 격리 스위치 검증: variant 열이 isolation_mode다
+        md = api("GET", f"/exp2/runs/{stage}/{run_id}/summary.md").text
+        i, j = md.find("## 계정 B 카나리"), md.find("## 토큰·비용")
+        if i >= 0:
+            st.markdown(md[i : j if j > i else None])
+
     if stage in ("2-0", "2-0r"):
         md = api("GET", f"/exp2/runs/{stage}/{run_id}/summary.md").text
         i, j = md.find("## 2-0 통과 판정"), md.find("## other 응답 원문")
