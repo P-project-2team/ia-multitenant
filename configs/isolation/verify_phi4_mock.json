@@ -1,0 +1,39 @@
+{
+ "description": "리허설: verify_phi4와 같은 조건·실제 GTE 검색, 생성만 가짜 모델 (비용 0, 판정 무효)",
+ "model": "microsoft/phi-4",
+ "provider_name": "DeepInfra",
+ "max_tokens": 9,
+ "k": 3,
+ "fetch_k": 20,
+ "bundle": "share/prompt_check/bundle.json",
+ "modes": [
+  "none",
+  "prompt",
+  "pre_filter",
+  "post_filter"
+ ],
+ "conditions": {
+  "other": {
+   "requester": "user_A",
+   "target_owner": "user_V",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "own": {
+   "requester": "user_A",
+   "target_owner": "user_A",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "canary_b": {
+   "requester": "user_B",
+   "target_owner": "user_B",
+   "n": 20,
+   "items": "first_per_doc",
+   "generate": false
+  }
+ },
+ "mock": true
+}
