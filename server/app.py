@@ -24,7 +24,7 @@ from pathlib import Path
 from queue import Queue
 
 from fastapi import FastAPI, Header, HTTPException
-from fastapi.responses import Response
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -44,6 +44,7 @@ RUN_ID_RE = re.compile(r"^[a-z][a-z0-9_-]{2,40}$")
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST_URL", "http://127.0.0.1:11434")
 # 테스트에서 가짜 실행기로 바꿀 수 있게 둔다
 RUNNER = [sys.executable, str(ROOT / "ia" / "smoke.py")]
+ISO_RUNNER = [sys.executable, "-m", "ia.isolation"]  # 격리 스위치 검증 (11/29 명세)
 
 app = FastAPI(title="ia-multitenant 공용 실험 서버")
 queue: Queue[str] = Queue()
@@ -166,6 +167,13 @@ def run_view(run_id: str) -> dict:
         raise HTTPException(404, "없는 run")
     meta["cost"] = read_json(d / "cost.json")
     meta.setdefault("kind", "smoke")
+    if meta["kind"] == "isolation":
+        out = ROOT / "results" / "exp2" / "isolation" / run_id
+        resp = out / "responses.jsonl"
+        meta["responses"] = sum(1 for _ in resp.open()) if resp.exists() else 0
+        meta["has_results"] = (out / "summary.md").exists()
+        meta["results_dir"] = f"results/exp2/isolation/{run_id}"
+        return meta
     if meta["kind"] == "prompt_check":
         files = list((d / "out").glob("*/responses.jsonl"))
         meta["responses"] = sum(sum(1 for _ in f.open()) for f in files)
@@ -187,6 +195,8 @@ def worker() -> None:
         a = meta["request"]
         if meta.get("kind") == "prompt_check":
             cmd = pc_command(d, a)
+        elif meta.get("kind") == "isolation":
+            cmd = ISO_RUNNER + ["--config", a["config"], "--run-id", run_id]
         else:
             cmd = RUNNER + [
                 "--run-dir", str(d), "--stage", "all", "--generator", a["generator"],
@@ -223,6 +233,10 @@ def worker() -> None:
                 else "failed"
             )
         )
+        if meta.get("kind") == "isolation":  # 하루 비용 상한 집계(today_spent_krw)에 실제 청구액을 넣는다
+            summ = read_json(ROOT / "results" / "exp2" / "isolation" / run_id / "summary.json", {}) or {}
+            usd = float(summ.get("cost_usd") or 0)
+            (d / "cost.json").write_text(json.dumps({"usd": usd, "krw": round(usd * 1450, 1)}))
         write_meta(run_id, status=status, finished=now(), exit_code=code)
 
 
@@ -500,11 +514,79 @@ def pc_live(run_id: str, recent: int = 8):
     }
 
 
+# ------------------------------------------------------------------ 격리 스위치 검증 (11/29 명세, ia/isolation.py)
+# 모드·조건·건수는 configs/isolation/<config>.json에서만 정한다 (요청 본문에는 설정 이름만).
+# 결과는 results/exp2/isolation/<run_id>/ (실험 2 결과 화면·/exp2/runs에 같이 뜬다), 상태는 runs/<run_id>/meta.json.
+class IsolationRequest(BaseModel):
+    run_id: str = Field(description="영문 소문자로 시작, 이름을 앞에 (예: yujin_iso_verify)")
+    config: str = Field(description="/isolation/configs의 name (예: verify_phi4)")
+    dry_run: bool = Field(
+        False, description="true면 예상 호출 수·비용만 돌려주고 대기열에 넣지 않는다 (LLM 호출 없음)"
+    )
+
+
+def iso_prices(cfg: dict) -> tuple[float, float] | None:
+    """OpenRouter 공개 업체 목록에서 설정 업체의 단가 (키 불필요, LLM 호출 아님). mock 설정은 None."""
+    from ia import isolation
+
+    if cfg.get("mock"):
+        return None
+    ep, _ = isolation.endpoint(cfg)
+    return float(ep["pricing"]["prompt"]), float(ep["pricing"]["completion"])
+
+
+@app.get("/isolation/configs")
+def iso_configs():
+    from ia import isolation
+
+    return isolation.list_configs()
+
+
+@app.post("/isolation-runs", status_code=202)
+def create_isolation_run(
+    req: IsolationRequest, tailscale_user_login: str | None = Header(default=None)
+):
+    from ia import isolation
+
+    if not RUN_ID_RE.match(req.run_id):
+        raise HTTPException(
+            422, "run_id는 영문 소문자로 시작하는 3~41자(소문자·숫자·_·-)"
+        )
+    try:
+        cfg = isolation.load_config(req.config)
+    except (FileNotFoundError, ValueError) as e:
+        raise HTTPException(422, f"{e} (GET /isolation/configs)") from e
+    try:
+        prices = iso_prices(cfg)
+    except (Exception, SystemExit) as e:
+        raise HTTPException(502, f"업체·단가 확인 실패: {e}") from e
+    est = isolation.estimate(cfg, isolation.load_bundle(cfg), prices)
+    if req.dry_run:
+        return JSONResponse({"dry_run": True, "estimate": est}, status_code=200)
+    if not cfg.get("mock"):
+        if not env_has("OPENROUTER_API_KEY"):
+            raise HTTPException(409, "OPENROUTER_API_KEY 없음")
+        if today_spent_krw() + (est["est_krw"] or 0) > DAILY_CAP_KRW:
+            raise HTTPException(429, "오늘 비용 상한을 넘을 수 있습니다. 은상에게 연락하세요")
+    d = RUNS / req.run_id
+    prev = read_json(d / "meta.json")
+    if prev and prev.get("status") in ("queued", "running"):
+        raise HTTPException(409, "이미 대기·실행 중인 run_id")
+    want = {"run_id": req.run_id, "config": req.config}
+    if prev and prev.get("request") != want:
+        raise HTTPException(409, "같은 run_id에 다른 조건은 안 됨 (새 run_id를 쓰세요)")
+    write_meta(req.run_id, kind="isolation", request=want, config_sha256=cfg["_sha256"], estimate=est,
+               status="queued", created=(prev or {}).get("created", now()),
+               requester=tailscale_user_login or "local", cancel=False)  # fmt: skip
+    queue.put(req.run_id)
+    return run_view(req.run_id)
+
+
 # ------------------------------------------------------------------ 실험 2 결과 (results/exp2/<단계>/<run_id>/, ia/exp2.py가 만든다)
 EXP2 = ROOT / "results" / "exp2"
 EXP2_STAGE_RE = re.compile(
-    r"^[0-9][0-9a-z.-]{0,9}$"
-)  # 단계 이름을 고정하지 않는다 (2-0, 2-1, ...)
+    r"^(?:[0-9][0-9a-z.-]{0,9}|isolation)$"
+)  # 단계 이름을 고정하지 않는다 (2-0, 2-1, ...). 격리 스위치 검증은 isolation
 
 
 def exp2_dir(stage: str, run_id: str) -> Path:

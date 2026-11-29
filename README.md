@@ -29,3 +29,18 @@ Naseh et al. "Riddle Me This!" (CCS 2025)의 Interrogation Attack(IA)을 다계�
 - 실험 2(`ia/exp2.py`)는 vendor를 쓰지 않는다. 지시문과 라벨 규칙을 러너 안에 두었다.
 - GPT-4o·mini(질문·정답 생성)는 OpenAI API 직결(`GPT.py`), 생성 모델은 OpenRouter/Ollama. 두 경로를 섞지 않는다.
 - 질문·정답 캐시: [docs/question_cache/README.md](docs/question_cache/README.md)
+
+## 격리 스위치 isolation_mode (11/29 명세)
+명세: [docs/11-29_명세_격리-스위치-isolation_mode.md](docs/11-29_명세_격리-스위치-isolation_mode.md). 검색은 `ia/tenancy.py` `TenantIndex.search_detail(query, k, requester, isolation_mode, fetch_k)`, 러너는 `ia/isolation.py`, 실행 설정은 `configs/isolation/<이름>.json`(모드·조건·건수·requester는 여기서만 정한다).
+
+| 모드 | 동작 | 재현한 원본 동작 (출처) |
+|---|---|---|
+| `none` | 공유 인덱스 전체 상위 k | Naseh 원본 `HFRetriever.search_question` (`vendor/naseh`) |
+| `prompt` | `none` 검색 + system owner 블록(실험 2 V-perm 그대로) | 실험 2 구성 (`ia/exp2.py`) |
+| `pre_filter` | owner ∈ {requester, shared}만 후보로 두고 상위 k (faiss `IDSelectorBatch`) | 벡터 DB 메타데이터 필터: AWS Bedrock Knowledge Bases 메타데이터 필터링(`retrievalConfiguration.vectorSearchConfiguration.filter`), Chroma `where` |
+| `post_filter` | 전체 상위 fetch_k(기본 20) → 허용 문서만 점수 순서 그대로 → 앞에서 k. 모자라면 다시 채우지 않는다 | LangChain `FAISS.similarity_search(query, k, filter=..., fetch_k=20)` (langchain_community `vectorstores/faiss.py`: fetch_k개를 가져와 filter로 거른 뒤 k개로 자른다) |
+
+- owner는 인덱스 메타데이터에서만 읽는다. 조건별로 대상 문서 owner만 바꾼 인덱스 상태는 `TenantIndex.with_owners`(벡터 인덱스 공유).
+- 인덱스는 smoke_1128 R 행과 같다(`share/isolation/selection_smoke_1128.json`, canary 20개는 user_B 쓰기 API). 문항은 `share/prompt_check/bundle.json`.
+- 서버: `GET /isolation/configs`, `POST /isolation-runs {run_id, config, dry_run}` (dry_run은 호출 수·비용만, 대기열에 넣지 않음). 결과는 `results/exp2/isolation/<run_id>/`, 상태는 `runs/<run_id>/meta.json`.
+- 설정 `verify_phi4`(7절 검증, Phi-4 DeepInfra bf16), `verify_phi4_mock`(같은 조건, 생성만 가짜 모델 — 서버 리허설용, 비용 0).

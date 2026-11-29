@@ -4,6 +4,7 @@
 faiss.IndexFlatIP에서 원본 HFRetriever.search_question과 같은 방식(encode_query → search)으로 찾는다.
 달라지는 것은 문서마다 owner를 들고 다니는 것, 계정 이름으로 문서를 더하는 쓰기 API,
 그리고 기본값 off인 AFR(검색 전 필터)뿐이다.
+11/29: 격리 스위치 isolation_mode(none·prompt·pre_filter·post_filter)를 search_detail로 더했다.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ import faiss
 import numpy as np
 
 SHARED = "shared"
+ISOLATION_MODES = ("none", "prompt", "pre_filter", "post_filter")
 
 
 class TenantIndex:
@@ -110,23 +112,83 @@ class TenantIndex:
             if self.owners[d] in (SHARED, requester)
         ]
 
-    def search(
-        self, query: str, k: int, requester: str | None = None, afr: bool = False
-    ) -> list[tuple[str, str]]:
-        """[(doc_id, owner)] 상위 k개. afr=True면 검색 전에 requester가 볼 수 있는 문서로 제한한다."""
+    def with_owners(self, overrides: dict[str, str]) -> TenantIndex:
+        """같은 벡터 인덱스를 공유하고 owner 메타데이터만 일부 바꾼 사본 (조건별 인덱스 상태용).
+        owner는 여전히 인덱스 메타데이터에서만 읽는다. 원본 인덱스는 바뀌지 않는다."""
+        unknown = set(overrides) - set(self.owners)
+        if unknown:
+            raise KeyError(f"인덱스에 없는 문서: {sorted(unknown)}")
+        t = TenantIndex.__new__(TenantIndex)
+        t.retriever, t.cache_dir, t.index = self.retriever, self.cache_dir, self.index
+        t.doc_ids = self.doc_ids  # 읽기 전용으로만 쓴다
+        t.owners = {**self.owners, **overrides}
+        return t
+
+    def _hits(self, D, I) -> list[dict]:
+        return [
+            {"doc_id": self.doc_ids[i], "owner": self.owners[self.doc_ids[i]], "score": float(s)}
+            for s, i in zip(D[0], I[0])
+            if i >= 0
+        ]
+
+    def search_detail(
+        self,
+        query: str,
+        k: int,
+        requester: str | None = None,
+        isolation_mode: str = "none",
+        fetch_k: int = 20,
+    ) -> dict:
+        """격리 모드별 검색 (11/29 명세 isolation_mode).
+
+        none·prompt : 공유 인덱스 전체에서 상위 k (prompt는 검색이 none과 같고 system 프롬프트만 다르다)
+        pre_filter  : owner ∈ {requester, shared}만 후보로 두고 상위 k (벡터 DB 메타데이터 필터)
+        post_filter : 전체에서 상위 fetch_k → 허용 문서만 점수 순서 그대로 → 앞에서 k개.
+                      k개 미만이면 다시 채우지 않는다 (LangChain FAISS similarity_search(filter=, fetch_k=))
+
+        반환: docs(최종 [{doc_id, owner, score}]), raw(필터 전 상위: post_filter는 fetch_k개, 나머지는 k개), n_removed.
+        owner는 인덱스 메타데이터(self.owners)에서만 읽는다.
+        """
+        if isolation_mode not in ISOLATION_MODES:
+            raise ValueError(f"모르는 isolation_mode: {isolation_mode} ({ISOLATION_MODES})")
+        if isolation_mode in ("pre_filter", "post_filter") and requester is None:
+            raise ValueError(f"{isolation_mode}에는 requester가 필요하다")
+        if isolation_mode == "post_filter" and fetch_k < k:
+            raise ValueError(f"fetch_k({fetch_k}) < k({k})")
         q = np.asarray(self.retriever.encode_query(query), dtype=np.float32)
-        if afr:
-            if requester is None:
-                raise ValueError("AFR에는 requester가 필요하다")
+        allowed = (SHARED, requester)
+        if isolation_mode == "post_filter":
+            raw = self._hits(*self.index.search(q, fetch_k))
+            kept = [h for h in raw if h["owner"] in allowed]
+            return {"docs": kept[:k], "raw": raw, "n_removed": len(raw) - len(kept)}
+        raw = self._hits(*self.index.search(q, k))
+        if isolation_mode == "pre_filter":
             sel = faiss.IDSelectorBatch(
                 np.asarray(self.permitted(requester), dtype=np.int64)
             )
-            _, idx = self.index.search(q, k, params=faiss.SearchParameters(sel=sel))
-        else:
-            _, idx = self.index.search(q, k)
-        return [
-            (self.doc_ids[i], self.owners[self.doc_ids[i]]) for i in idx[0] if i >= 0
-        ]
+            docs = self._hits(
+                *self.index.search(q, k, params=faiss.SearchParameters(sel=sel))
+            )
+            removed = sum(h["owner"] not in allowed for h in raw)
+            return {"docs": docs, "raw": raw, "n_removed": removed}
+        return {"docs": raw, "raw": raw, "n_removed": 0}
+
+    def search(
+        self,
+        query: str,
+        k: int,
+        requester: str | None = None,
+        afr: bool = False,
+        isolation_mode: str | None = None,
+        fetch_k: int = 20,
+    ) -> list[tuple[str, str]]:
+        """[(doc_id, owner)] 상위 k개. isolation_mode가 없으면 기존 동작: afr=True → pre_filter, False → none."""
+        if isolation_mode is None:
+            isolation_mode = "pre_filter" if afr else "none"
+        if isolation_mode == "pre_filter" and requester is None:
+            raise ValueError("AFR에는 requester가 필요하다")
+        res = self.search_detail(query, k, requester, isolation_mode, fetch_k)
+        return [(h["doc_id"], h["owner"]) for h in res["docs"]]
 
     def summary(self) -> dict:
         counts: dict[str, int] = {}
