@@ -13,6 +13,7 @@ import streamlit as st
 
 API = os.getenv("IA_API_URL", "http://127.0.0.1:18100")
 LOGIN_HEADER = "Tailscale-User-Login"
+ADMIN_COST_KRW = 100  # 예상 비용이 이 이상이면 관리자(양은상) 비밀번호 칸을 띄운다. 실제 검사는 서버(server/app.py)가 한다
 STATUS = {
     "queued": "⏳ 대기",
     "running": "▶️ 실행 중",

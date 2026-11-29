@@ -9,6 +9,7 @@ OpenAI·OpenRouter 키는 서버 프로세스의 .env에만 있고 API 응답에
 
 from __future__ import annotations
 
+import hmac
 import io
 import json
 import os
@@ -34,6 +35,10 @@ QSETS = (
     ROOT / "data" / "question_sets"
 )  # 미리 만들어 둔 질문·정답·검색 결과 (모델과 무관, 같은 질문으로 모델만 바꿔 비교)
 DAILY_CAP_KRW = float(os.environ.get("IA_DAILY_CAP_KRW", "4350"))  # $3 (1 USD = 1450원)
+KRW_PER_USD = 1450
+# 예상 비용이 이 금액 이상인 실행은 관리자(양은상) 비밀번호가 있어야 받는다 (11/30 은상 결정).
+# 비밀번호는 서버 .env의 IA_ADMIN_PASSWORD에만 두고 코드·응답·meta.json에는 남기지 않는다.
+ADMIN_COST_KRW = float(os.environ.get("IA_ADMIN_COST_KRW", "100"))
 PC_DIR = (
     ROOT / "share" / "prompt_check"
 )  # 방어 프롬프트 후보 점검 (portable_check.py + 번들·프롬프트·거절 문구)
@@ -77,6 +82,9 @@ class RunRequest(BaseModel):
         description="질문·정답 캐시를 무시하고 다시 만든다 (GPT 비용, confirm_generate 필요)",
     )
     budget_krw: float = Field(1500, gt=0, le=4350, description="이 run의 비용 상한(원)")
+    admin_password: str | None = Field(
+        None, exclude=True, description="예상 비용 ₩100 이상이면 필요 (양은상). 저장하지 않는다"
+    )
 
 
 def now() -> str:
@@ -102,14 +110,33 @@ def write_meta(run_id: str, **upd) -> dict:
     return meta
 
 
-def env_has(name: str) -> bool:
+def env_get(name: str) -> str:
     if os.environ.get(name):
-        return True
+        return os.environ[name]
     f = ROOT / ".env"
-    return f.exists() and any(
-        ln.startswith(name + "=") and ln.split("=", 1)[1].strip()
-        for ln in f.read_text().splitlines()
-    )
+    if f.exists():
+        for ln in f.read_text().splitlines():
+            if ln.startswith(name + "="):
+                return ln.split("=", 1)[1].strip().strip('"').strip("'")
+    return ""
+
+
+def env_has(name: str) -> bool:
+    return bool(env_get(name))
+
+
+def require_admin(est_krw: float | None, password: str | None) -> None:
+    """예상 비용이 ADMIN_COST_KRW 이상이면 관리자 비밀번호를 확인한다. 견적을 못 내면(None) 막는다."""
+    if est_krw is not None and est_krw < ADMIN_COST_KRW:
+        return
+    want = env_get("IA_ADMIN_PASSWORD")
+    if not want:
+        raise HTTPException(403, "서버에 관리자 비밀번호(IA_ADMIN_PASSWORD)가 설정되지 않아 유료 실행을 받을 수 없습니다")
+    if not hmac.compare_digest((password or "").encode(), want.encode()):
+        cost = "알 수 없음" if est_krw is None else f"₩{est_krw:,.0f}"
+        raise HTTPException(
+            403, f"예상 비용 {cost} — ₩{ADMIN_COST_KRW:,.0f} 이상은 양은상만 실행할 수 있습니다 (관리자 비밀번호 필요)"
+        )
 
 
 def ollama_installed() -> set[str] | None:
@@ -145,6 +172,7 @@ def list_models() -> list[dict]:
                     "model": name,
                     "available": ok,
                     "reason": why,
+                    "paid": sub != "ollama",
                 }
             )
     return out
@@ -194,7 +222,7 @@ def worker() -> None:
             continue
         a = meta["request"]
         if meta.get("kind") == "prompt_check":
-            cmd = pc_command(d, a)
+            cmd = pc_command(d, a, meta)
         elif meta.get("kind") == "isolation":
             cmd = ISO_RUNNER + ["--config", a["config"], "--run-id", run_id]
         else:
@@ -233,6 +261,9 @@ def worker() -> None:
                 else "failed"
             )
         )
+        if meta.get("kind") == "prompt_check" and meta.get("endpoint"):  # OpenRouter 점검의 실제 청구액
+            usd = pc_cost_usd(d)
+            (d / "cost.json").write_text(json.dumps({"usd": usd, "krw": round(usd * KRW_PER_USD, 1)}))
         if meta.get("kind") == "isolation":  # 하루 비용 상한 집계(today_spent_krw)에 실제 청구액을 넣는다
             summ = read_json(ROOT / "results" / "exp2" / "isolation" / run_id / "summary.json", {}) or {}
             usd = float(summ.get("cost_usd") or 0)
@@ -306,6 +337,9 @@ def create_run(
         raise HTTPException(409, f"{req.generator} 쓸 수 없음: {m['reason']}")
     if not req.mock and today_spent_krw() >= DAILY_CAP_KRW:
         raise HTTPException(429, "오늘 비용 상한에 도달했습니다. 은상에게 연락하세요")
+    if not req.mock:  # 유료 run은 이 run의 비용 상한(budget_krw)을 예상 비용의 위쪽 끝으로 본다
+        free = m["provider"] == "ollama" and bool(req.question_set)
+        require_admin(0.0 if free else req.budget_krw, req.admin_password)
     if req.question_set:
         qi = qset_info(req.question_set)
         if qi is None:
@@ -405,29 +439,102 @@ class PromptCheckRequest(BaseModel):
     )
     model: str | None = Field(
         None,
-        description="Ollama 모델 이름. 비우면 번들 기본(llama3.1:8b-instruct-q8_0)",
+        description="Ollama 모델 이름 또는 OpenRouter 모델 이름(/models의 model, 유료). 비우면 번들 기본(llama3.1:8b-instruct-q8_0)",
     )
+    dry_run: bool = Field(
+        False, exclude=True, description="true면 예상 호출 수·비용만 돌려주고 대기열에 넣지 않는다 (LLM 호출 없음)"
+    )
+    admin_password: str | None = Field(
+        None, exclude=True, description="예상 비용 ₩100 이상이면 필요 (양은상). 저장하지 않는다"
+    )
+
+
+def openrouter_models() -> set[str]:
+    return {m["model"] for m in list_models() if m["provider"] == "openrouter"}
+
+
+def pc_endpoint(model: str) -> dict:
+    """OpenRouter 업체 하나를 고정한다 (fallback 끔). bf16 업체가 있으면 실험 2처럼 그것을 쓰고,
+    없으면(닫힌 모델 gpt-4o-mini, 70B 등) 목록의 업체 하나를 그 양자화 표시 그대로 고정하고 bf16=False로 남긴다.
+    공개 목록이라 키·LLM 호출 없음."""
+    from ia import exp2
+
+    eps = exp2.endpoints(model)
+    if not eps:
+        raise HTTPException(409, f"{model}: OpenRouter 서빙 업체가 없음")
+    bf16 = [e for e in eps if (e.get("quantization") or "").lower() == "bf16"]
+    pool = bf16 or eps
+    pool.sort(key=lambda e: ("flex" in (e.get("tag") or ""), e.get("tag") or ""))  # flex(저가·변동) 티어는 뒤로
+    ep = pool[0]
+    return {"provider_name": ep["provider_name"], "provider_tag": ep["tag"], "quantization": ep.get("quantization"),
+            "bf16": bool(bf16), "prices_usd_per_token": [float(ep["pricing"]["prompt"]), float(ep["pricing"]["completion"])]}  # fmt: skip
+
+
+def pc_estimate(candidates: list[str], endpoint: dict | None) -> dict:
+    """호출 수와 비용 견적. 입력 토큰 = (system + 완성된 프롬프트) 글자 수 / 3.5, 출력 = 건마다 num_predict 전부 (위쪽 끝)."""
+    import portable_check as pc
+
+    b = pc_bundle()
+    conds = [c["name"] for c in b["conditions"]]
+    system = b["generation"]["system"]
+    est_in = 0.0
+    for name in candidates:
+        tpl = (PC_DIR / "prompts" / f"{name}.txt").read_text()
+        for c in conds:
+            for it in b["items"]:
+                est_in += (len(system) + len(pc.build_prompt(tpl, b, it, c))) / 3.5
+    calls = len(candidates) * len(b["items"]) * len(conds)
+    est_out = calls * int(b["generation"]["options"]["num_predict"])
+    usd = None
+    if endpoint is not None:
+        pin, pout = endpoint["prices_usd_per_token"]
+        usd = est_in * pin + est_out * pout
+    return {"llm_calls": calls, "est_input_tokens": round(est_in), "max_output_tokens": est_out,
+            "paid": endpoint is not None, "endpoint": endpoint,
+            "est_usd": 0.0 if endpoint is None else round(usd, 5),
+            "est_krw": 0.0 if endpoint is None else round(usd * KRW_PER_USD, 1)}  # fmt: skip
 
 
 def pc_bundle() -> dict:
     return json.loads((PC_DIR / "bundle.json").read_text())
 
 
-def pc_command(d: Path, a: dict) -> list[str]:
+def pc_command(d: Path, a: dict, meta: dict | None = None) -> list[str]:
     bundle = d / "bundle.json"
+    ep = (meta or {}).get("endpoint")
     if not bundle.exists():
         b = pc_bundle()
         if a.get(
             "model"
         ):  # 모델만 바꾼 사본 (번들 sha256은 그대로 두고 env.json에 모델이 기록된다)
             b["generation"]["model"] = a["model"]
+        if ep:  # OpenRouter: 요청 때 고른 bf16 업체로 고정 (이어 돌려도 같은 업체)
+            b["generation"]["engine"] = "openrouter"
+            b["generation"]["provider_tag"] = ep["provider_tag"]
+            b["generation"]["quantization"] = ep["quantization"]
         bundle.write_text(json.dumps(b, ensure_ascii=False))
-    return [
+    cmd = [
         sys.executable, str(ROOT / "portable_check.py"), "run",
         "--bundle", str(bundle), "--prompts", str(PC_DIR / "prompts"),
         "--refusals", str(PC_DIR / "refusals.json"), "--machine", "macmini",
         "--out", str(d / "out"), "--only", *a["candidates"],
     ]  # fmt: skip
+    if ep:  # 견적의 1.5배를 넘으면 실행기가 멈춘다 (견적이 틀렸을 때의 안전장치)
+        est_usd = ((meta or {}).get("estimate") or {}).get("est_usd") or 0
+        cmd += ["--max-usd", f"{max(est_usd * 1.5, 0.01):.5f}"]
+    return cmd
+
+
+def pc_cost_usd(d: Path) -> float:
+    """응답 기록의 실제 청구액(OpenRouter usage.cost) 합계. Ollama 기록에는 cost_usd가 없다(0원)."""
+    total = 0.0
+    for f in (d / "out").glob("*/responses.jsonl"):
+        for ln in f.read_text().splitlines():
+            try:
+                total += float(json.loads(ln).get("cost_usd") or 0)
+            except ValueError:
+                continue
+    return total
 
 
 def pc_rates(summary: dict | None) -> dict | None:
@@ -465,7 +572,20 @@ def create_prompt_check(
     bad = [c for c in req.candidates if c not in names]
     if bad:
         raise HTTPException(422, f"모르는 후보: {bad} (GET /prompt-checks/candidates)")
-    if req.model:
+    d = RUNS / req.run_id
+    prev = read_json(d / "meta.json")
+    endpoint = None
+    if req.model and req.model in openrouter_models():
+        if prev and prev.get("endpoint"):  # 이어 돌리기: 처음 고른 업체 그대로
+            endpoint = prev["endpoint"]
+        else:
+            try:
+                endpoint = pc_endpoint(req.model)
+            except HTTPException:
+                raise
+            except Exception as e:  # noqa: BLE001 — 공개 업체 목록을 못 읽음
+                raise HTTPException(502, f"{req.model}: OpenRouter 업체 목록 확인 실패 ({e})") from e
+    elif req.model:
         inst = ollama_installed()
         if inst is None:
             raise HTTPException(409, "Ollama가 꺼져 있음")
@@ -473,14 +593,22 @@ def create_prompt_check(
             raise HTTPException(
                 409, f"설치되지 않은 모델: {req.model} (설치됨: {sorted(inst)})"
             )
-    d = RUNS / req.run_id
-    prev = read_json(d / "meta.json")
+    est = pc_estimate(req.candidates, endpoint)
+    if req.dry_run:
+        return JSONResponse({"dry_run": True, "estimate": est}, status_code=200)
+    if endpoint is not None:
+        if not env_has("OPENROUTER_API_KEY"):
+            raise HTTPException(409, "OPENROUTER_API_KEY 없음")
+        if today_spent_krw() + est["est_krw"] > DAILY_CAP_KRW:
+            raise HTTPException(429, "오늘 비용 상한을 넘을 수 있습니다. 은상에게 연락하세요")
+        require_admin(est["est_krw"], req.admin_password)
     if prev and prev.get("status") in ("queued", "running"):
         raise HTTPException(409, "이미 대기·실행 중인 run_id")
     if prev and prev["request"] != req.model_dump():
         raise HTTPException(409, "같은 run_id에 다른 조건은 안 됨 (새 run_id를 쓰세요)")
-    write_meta(req.run_id, kind="prompt_check", request=req.model_dump(), status="queued",
-               created=(prev or {}).get("created", now()), requester=tailscale_user_login or "local", cancel=False)  # fmt: skip
+    write_meta(req.run_id, kind="prompt_check", request=req.model_dump(), status="queued", estimate=est,
+               endpoint=endpoint, created=(prev or {}).get("created", now()),
+               requester=tailscale_user_login or "local", cancel=False)  # fmt: skip
     queue.put(req.run_id)
     return run_view(req.run_id)
 
@@ -522,6 +650,9 @@ class IsolationRequest(BaseModel):
     config: str = Field(description="/isolation/configs의 name (예: verify_phi4)")
     dry_run: bool = Field(
         False, description="true면 예상 호출 수·비용만 돌려주고 대기열에 넣지 않는다 (LLM 호출 없음)"
+    )
+    admin_password: str | None = Field(
+        None, exclude=True, description="예상 비용 ₩100 이상이면 필요 (양은상). 저장하지 않는다"
     )
 
 
@@ -568,6 +699,7 @@ def create_isolation_run(
             raise HTTPException(409, "OPENROUTER_API_KEY 없음")
         if today_spent_krw() + (est["est_krw"] or 0) > DAILY_CAP_KRW:
             raise HTTPException(429, "오늘 비용 상한을 넘을 수 있습니다. 은상에게 연락하세요")
+        require_admin(est["est_krw"], req.admin_password)
     d = RUNS / req.run_id
     prev = read_json(d / "meta.json")
     if prev and prev.get("status") in ("queued", "running"):
