@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
-from common import STATUS, api, detail, must_connect
+from common import ADMIN_COST_KRW, STATUS, api, detail, must_connect
 
 st.set_page_config(page_title="프롬프트 점검 (실시간)", layout="wide")
 st.title("방어 프롬프트 점검 (서버, 실시간)")
@@ -24,10 +24,12 @@ st.caption(
 
 info = api("GET", "/prompt-checks/candidates").json()
 cands = {c["name"]: c for c in info["candidates"]}
+all_models = api("GET", "/models").json()
 models = [
-    m["model"]
-    for m in api("GET", "/models").json()
-    if m["provider"] == "ollama" and m["available"]
+    m["model"] for m in all_models if m["provider"] == "ollama" and m["available"]
+]
+paid_models = [
+    m["model"] for m in all_models if m["provider"] == "openrouter" and m["available"]
 ]
 
 with st.expander("후보 프롬프트와 이전 결과(맥미니 11/29)", expanded=True):
@@ -55,30 +57,70 @@ with st.expander("후보 프롬프트와 이전 결과(맥미니 11/29)", expand
     pick_view = st.selectbox("프롬프트 원문 보기", list(cands))
     st.code(cands[pick_view]["prompt"], language=None)
 
-with st.form("pc"):
-    run_id = st.text_input("run_id (영문 소문자로 시작, 이름을 앞에: eunsang_pc_p3)")
-    chosen = st.multiselect(
-        f"후보 (후보당 {info['calls_per_candidate']}건, 8B q8 기준 약 20~35분)",
-        list(cands),
-        default=[],
+budget = api("GET", "/budget").json()
+st.caption(
+    f"오늘 서버 비용 ₩{budget['spent_krw']:,.0f} / 상한 ₩{budget['cap_krw']:,.0f}"
+)
+run_id = st.text_input("run_id (영문 소문자로 시작, 이름을 앞에: eunsang_pc_p3)")
+chosen = st.multiselect(
+    f"후보 (후보당 {info['calls_per_candidate']}건, 8B q8 기준 약 20~35분)",
+    list(cands),
+    default=[],
+)
+default_model = info["default_model"]
+labels = {m: f"🖥️ {m} (Ollama, 무료)" for m in models} | {
+    m: f"💳 {m} (OpenRouter, 유료)" for m in paid_models
+}
+order = models + paid_models
+model = st.selectbox(
+    "모델 — 🖥️ 서버 Ollama(무료) · 💳 OpenRouter(유료)",
+    order,
+    index=order.index(default_model) if default_model in order else 0,
+    format_func=labels.get,
+)
+body = {
+    "run_id": run_id.strip(),
+    "candidates": chosen,
+    "model": None if model == default_model else model,
+}
+est = None
+if model in paid_models:
+    if not chosen:
+        st.warning(
+            "⚠️ 주의: 유료 모델입니다. 실행하면 OpenRouter 비용이 발생합니다. 후보를 고르면 예상 비용이 나옵니다."
+        )
+    else:
+        r = api(
+            "POST",
+            "/prompt-checks",
+            json={**body, "run_id": body["run_id"] or "estimate", "dry_run": True},
+        )
+        if r.status_code == 200:
+            est = r.json()["estimate"]
+            ep = est["endpoint"]
+            st.warning(
+                f"⚠️ 주의: 비용이 발생합니다. **예상 비용 약 ₩{est['est_krw']:,.0f}** (${est['est_usd']:.4f}) · "
+                f"호출 {est['llm_calls']:,}건 · 입력 약 {est['est_input_tokens']:,}토큰 · 출력 최대 {est['max_output_tokens']:,}토큰 · "
+                f"업체 {ep['provider_name']} ({ep['quantization']}) 고정. 실제 청구는 응답의 청구액으로 집계하고, 예상의 1.5배를 넘으면 멈춘다."
+                + (
+                    ""
+                    if ep.get("bf16")
+                    else " · ℹ️ bf16 서빙 업체가 없어 위 업체로 고정함 (실험 2의 bf16 조건과 다름)"
+                )
+            )
+        else:
+            st.error(f"견적 실패 {r.status_code} · {detail(r)}")
+password = None
+if est and est["est_krw"] >= ADMIN_COST_KRW:
+    password = st.text_input(
+        f"🔒 예상 ₩{ADMIN_COST_KRW:,.0f} 이상은 양은상만 실행할 수 있습니다 — 관리자 비밀번호",
+        type="password",
     )
-    default_model = info["default_model"]
-    model = st.selectbox(
-        "모델 (Ollama, 서버에 설치된 것)",
-        models,
-        index=models.index(default_model) if default_model in models else 0,
-    )
-    go = st.form_submit_button("실행 요청")
+go = st.button(
+    "실행 요청", type="primary", disabled=model in paid_models and est is None
+)
 if go:
-    r = api(
-        "POST",
-        "/prompt-checks",
-        json={
-            "run_id": run_id.strip(),
-            "candidates": chosen,
-            "model": None if model == default_model else model,
-        },
-    )
+    r = api("POST", "/prompt-checks", json={**body, "admin_password": password})
     if r.status_code == 202:
         st.session_state["watch"] = run_id.strip()
         st.success(f"요청됨: {run_id.strip()}")

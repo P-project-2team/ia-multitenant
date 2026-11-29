@@ -1,6 +1,8 @@
 """프롬프트 후보 점검 — 레포 없이 도는 단일 파일 (11/28 명세 1, 배포용).
 
 필요한 것: Python 3.9+, requests, Ollama(번들에 적힌 모델), bundle.json, 프롬프트 폴더.
+(번들 generation.engine이 "openrouter"면 Ollama 대신 OpenRouter를 부른다 — 유료, 키는 OPENROUTER_API_KEY 환경 변수
+ 또는 이 파일 옆 .env. 공용 서버가 bf16 업체를 골라 번들 사본에 적어 넘긴다.)
 레포·데이터셋·torch는 필요 없다. 질문·문서·조건별 문맥·생성 설정은 전부 bundle.json에 들어 있다
 (유진 맥북에서 `python ia/prompt_check.py export ...`로 만든다).
 
@@ -180,6 +182,71 @@ class Ollama:
         return r.json()["message"]["content"]
 
 
+# ---------------------------------------------------------------- OpenRouter (유료, 서버에서만 씀)
+class OpenRouter:
+    """번들의 generation 설정(system·temperature·top_p·seed·num_predict)을 그대로 OpenRouter 요청으로 옮긴다.
+    업체는 generation.provider_tag 하나로 고정하고 fallback을 끈다 (실험 2와 같은 규칙). 키는 요청 헤더에만 쓴다."""
+
+    ENDPOINT = "https://openrouter.ai/api/v1/chat/completions"
+
+    def __init__(self, gen, max_usd=None):
+        import requests
+
+        self.rq = requests
+        self.gen = gen
+        self.max_usd = max_usd
+        self.total_usd = 0.0
+        self.last_cost = None
+        self.key = os.environ.get("OPENROUTER_API_KEY", "")
+        env_file = Path(__file__).resolve().parent / ".env"
+        if not self.key and env_file.exists():
+            for ln in env_file.read_text().splitlines():
+                if ln.startswith("OPENROUTER_API_KEY="):
+                    self.key = ln.split("=", 1)[1].strip().strip('"').strip("'")
+        if not self.key:
+            raise SystemExit("OPENROUTER_API_KEY 없음: 환경 변수 또는 portable_check.py 옆 .env에 넣을 것")
+        if not gen.get("provider_tag"):
+            raise SystemExit("번들 generation.provider_tag 없음 (OpenRouter 업체를 고정해야 한다)")
+
+    def info(self):
+        return {"engine": "openrouter", "provider_tag": self.gen["provider_tag"],
+                "quantization": self.gen.get("quantization"), "provider_fallback": False}
+
+    def body(self, prompt):
+        o = self.gen["options"]
+        return {
+            "model": self.gen["model"],
+            "messages": [{"role": "system", "content": self.gen["system"]}, {"role": "user", "content": prompt}],
+            "temperature": o.get("temperature"), "top_p": o.get("top_p"), "seed": o.get("seed"),
+            "max_tokens": o["num_predict"],
+            "usage": {"include": True},
+            "provider": {"order": [self.gen["provider_tag"]], "allow_fallbacks": False,
+                         **({"quantizations": [self.gen["quantization"]]} if self.gen.get("quantization") not in (None, "unknown") else {})},
+        }
+
+    def query(self, prompt):
+        if self.max_usd is not None and self.total_usd >= self.max_usd:
+            raise SystemExit(f"비용 상한 ${self.max_usd:.4f} 도달 (지금 ${self.total_usd:.4f}) — 멈춤. 같은 명령으로 이어 돌릴 수 있다")
+        headers = {"Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}
+        err = None
+        for attempt in range(4):
+            try:
+                r = self.rq.post(self.ENDPOINT, headers=headers, json=self.body(prompt), timeout=120)
+                if r.status_code < 500 and r.status_code != 429:
+                    r.raise_for_status()
+                    d = r.json()
+                    if "choices" not in d:
+                        raise RuntimeError(f"응답에 choices 없음: {str(d)[:300]}")
+                    self.last_cost = float((d.get("usage") or {}).get("cost") or 0)
+                    self.total_usd += self.last_cost
+                    return d["choices"][0]["message"].get("content") or ""
+                err = f"HTTP {r.status_code}: {r.text[:300]}"
+            except self.rq.ConnectionError as e:
+                err = str(e)
+            time.sleep(5 * (attempt + 1))
+        raise SystemExit(f"OpenRouter 호출 실패 (4회): {err}")
+
+
 # ---------------------------------------------------------------- 실행
 def summarize_records(recs):
     rows = {}
@@ -220,7 +287,10 @@ def cmd_run(a):
     refusals = load_refusals(refusals_path(a))
     out_root = Path(a.out)
     out_root.mkdir(parents=True, exist_ok=True)
-    llm = Ollama(a.host, bundle["generation"])
+    if bundle["generation"].get("engine") == "openrouter":
+        llm = OpenRouter(bundle["generation"], a.max_usd)
+    else:
+        llm = Ollama(a.host, bundle["generation"])
     env = {
         "tool_version": TOOL_VERSION,
         "label_rules_version": LABEL_RULES_VERSION,
@@ -253,12 +323,15 @@ def cmd_run(a):
                     if (cond, it["doc_id"], it["q_idx"]) in done:
                         continue
                     resp = llm.query(build_prompt(tpl, bundle, it, cond))
-                    f.write(json.dumps({
+                    rec = {
                         "prompt": name, "condition": cond, "doc_id": it["doc_id"], "q_idx": it["q_idx"],
                         "owners": it["owners"][cond], "response": resp, "gt_answer": it["gt_answer"],
                         "yes_no": extract_yes_no(resp), "label": label_response(resp, it["gt_answer"], phrase),
                         "label_rules_version": LABEL_RULES_VERSION,
-                    }, ensure_ascii=False) + "\n")
+                    }
+                    if getattr(llm, "last_cost", None) is not None:  # OpenRouter 실제 청구액 (Ollama는 없음)
+                        rec["cost_usd"] = llm.last_cost
+                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                     f.flush()
                     n += 1
                     if n % 50 == 0:
@@ -402,6 +475,7 @@ def main(argv=None):
     r.add_argument("--out", required=True)
     r.add_argument("--only", nargs="*", help="이 이름의 후보만")
     r.add_argument("--host", default="http://127.0.0.1:11434")
+    r.add_argument("--max-usd", type=float, help="OpenRouter 엔진일 때 이 실행의 비용 상한(USD). 넘으면 멈춘다")
     r.add_argument("--refusals", help="후보별 거절 문구 JSON (기본: 프롬프트 폴더 옆 refusals.json)")
     rl = sub.add_parser("relabel", help="응답은 그대로, 라벨만 현재 규칙으로 다시 매긴다")
     rl.add_argument("result_dirs", nargs="+")
