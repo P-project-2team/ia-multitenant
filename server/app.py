@@ -674,6 +674,16 @@ def iso_prices(cfg: dict) -> tuple[float, float] | None:
     return None if ep is None else tuple(ep["prices_usd_per_token"])
 
 
+def iso_guard_prices(cfg: dict) -> tuple[float, float] | None:
+    """guard_grounding 판정기의 bf16 업체 단가 (OpenRouter 공개 목록, 키·LLM 호출 없음). 가드가 없거나 mock이면 None."""
+    if "guard_grounding" not in cfg["modes"] or cfg.get("mock"):
+        return None
+    from ia import guard
+
+    ep, _ = guard.guard_endpoint(cfg["guard"])
+    return float(ep["pricing"]["prompt"]), float(ep["pricing"]["completion"])
+
+
 @app.get("/isolation/configs")
 def iso_configs():
     from ia import isolation
@@ -709,7 +719,11 @@ def create_isolation_run(
         endpoint = iso_endpoint(cfg)
     except (Exception, SystemExit) as e:
         raise HTTPException(502, f"업체·단가 확인 실패: {e}") from e
-    est = isolation.estimate(cfg, isolation.load_bundle(cfg), None if endpoint is None else tuple(endpoint["prices_usd_per_token"]))
+    try:
+        gprices = iso_guard_prices(cfg)
+    except (Exception, SystemExit) as e:
+        raise HTTPException(502, f"가드 판정기 업체·단가 확인 실패: {e}") from e
+    est = isolation.estimate(cfg, isolation.load_bundle(cfg), None if endpoint is None else tuple(endpoint["prices_usd_per_token"]), gprices)
     est |= {"model": cfg["model"], "engine": "mock" if cfg.get("mock") else cfg.get("engine", "openrouter"), "endpoint": endpoint}
     if req.dry_run:
         return JSONResponse({"dry_run": True, "estimate": est}, status_code=200)
