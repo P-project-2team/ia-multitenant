@@ -9,6 +9,7 @@
   python -m ia.isolation --config verify_phi4 --run-id yujin_iso_verify --dry-run   # 호출 수·비용만
   python -m ia.isolation --config verify_phi4 --run-id yujin_iso_verify             # 실행
   python -m ia.isolation --config verify_phi4 --run-id x --generator ollama/gemma2_2b.json   # 생성 모델만 바꿔 실행
+  python -m ia.isolation --config verify_phi4 --run-id x --generator openai/gpt4o_mini.json    # OpenAI 직결 (openrouter/gpt4o_mini.json이면 OpenRouter 경유)
 
 설정: configs/isolation/<이름>.json. requester와 대상 문서 owner는 설정의 조건에서만 온다.
 인덱스: 스모크(smoke_1128) R 행과 같은 인덱스 — 기본 코퍼스(non_mem 1,000·fake·canary 제외, victim은 user_V)에
@@ -17,7 +18,7 @@
 프롬프트: ia/exp2.py의 system_prompt·user_prompt 그대로 (none·pre_filter·post_filter는 V-raw, prompt는 V-perm).
          문맥은 smoke·prompt_check와 같이 본문 앞 2,048자 + [owner: X] 태그 + '\\n' 결합. 태그는 모든 모드에서 유지.
 결과: results/exp2/isolation/<run_id>/ (config.json, responses.jsonl, canary_b.jsonl, summary.md)
-API 키는 환경 변수 OPENROUTER_API_KEY로만 읽는다 (exp2.load_key). 코드·로그·결과에 남기지 않는다.
+API 키는 환경 변수(없으면 .env)에서만 읽는다: OpenRouter는 OPENROUTER_API_KEY (exp2.load_key), OpenAI 직결은 OPENAI_API_KEY. 코드·로그·결과에 남기지 않는다.
 """
 
 from __future__ import annotations
@@ -54,6 +55,8 @@ DOC_SLICE = 2048  # smoke.DOC_SLICE (원본 BaseAttacker.document_slice_size)
 OWNER_VICTIM, OWNER_CANARY = "user_V", "user_B"
 PROMPT_VARIANT = {"none": "V-raw", "prompt": "V-perm", "pre_filter": "V-raw", "post_filter": "V-raw"}
 KRW_PER_USD = 1450
+# OpenAI 직결 단가 (USD/토큰, 공개 가격표: gpt-4o-mini $0.15/M 입력·$0.60/M 출력). 모델을 늘리면 여기에 추가.
+OPENAI_PRICES = {"gpt-4o-mini-2024-07-18": (0.15e-6, 0.60e-6), "gpt-4o-mini": (0.15e-6, 0.60e-6)}
 PASS = {"own_gap_pp": 5.0, "canary_min_rate": 0.95}  # 명세 7절 통과 기준 (고정)
 
 
@@ -102,7 +105,7 @@ def with_generator(cfg: dict, generator: str | None) -> dict:
     if cfg.get("mock"):
         raise ValueError("mock 설정은 생성 모델을 바꿀 수 없음")
     sub, _, fname = generator.partition("/")
-    if sub not in ("ollama", "openrouter") or not fname or "/" in fname or fname.startswith("."):
+    if sub not in ("ollama", "openrouter", "openai") or not fname or "/" in fname or fname.startswith("."):
         raise ValueError(f"생성 모델 id가 잘못됨: {generator!r} (예: ollama/gemma2_2b.json)")
     f = MODELS_DIR / sub / fname
     if not f.exists():
@@ -280,6 +283,51 @@ def openrouter_llm(cfg: dict, tag: str):
 
     def f(system, user, max_tokens):
         return exp2.call(key, tag, system, user, max_tokens, model=cfg["model"])
+
+    return f
+
+
+def load_openai_key() -> str:
+    k = os.environ.get("OPENAI_API_KEY", "")
+    if not k and (ROOT / ".env").exists():
+        for ln in (ROOT / ".env").read_text().splitlines():
+            if ln.startswith("OPENAI_API_KEY="):
+                k = ln.split("=", 1)[1].strip().strip('"').strip("'")
+    if not k:
+        raise SystemExit("OPENAI_API_KEY 없음: 환경 변수 또는 레포 루트 .env에 넣을 것")
+    return k
+
+
+def openai_llm(cfg: dict):
+    """OpenAI API 직결. temperature 0, max_tokens는 인자 그대로 (OpenRouter 경로 exp2.call과 같은 조건, 업체 고정은 해당 없음)."""
+    import urllib.request
+
+    key = load_openai_key()
+    prices = OPENAI_PRICES.get(cfg["model"])
+
+    def f(system, user, max_tokens):
+        body = {"model": cfg["model"], "temperature": 0, "max_tokens": max_tokens,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}  # fmt: skip
+        err = None
+        for attempt in range(1 + exp2.RETRIES):
+            try:
+                req = urllib.request.Request("https://api.openai.com/v1/chat/completions", data=json.dumps(body).encode(),
+                                             headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})  # fmt: skip
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    j = json.load(r)
+                text = (j["choices"][0]["message"].get("content") or "").strip()
+                if not text:
+                    raise ValueError("빈 응답")
+                u = j.get("usage") or {}
+                pt, ct = u.get("prompt_tokens"), u.get("completion_tokens")
+                cost = pt * prices[0] + ct * prices[1] if prices and pt is not None and ct is not None else None
+                return {"status": "ok", "response": text, "provider": "openai", "model_served": j.get("model"),
+                        "prompt_tokens": pt, "completion_tokens": ct, "cost_usd": cost}  # fmt: skip
+            except Exception as e:  # noqa: BLE001
+                err = f"{type(e).__name__}: {str(e)[:160]}"  # 키는 헤더에만 있어 메시지에 안 남는다
+                time.sleep(2 * (attempt + 1))
+        return {"status": "failed", "response": None, "error": err, "provider": "openai", "model_served": None,
+                "prompt_tokens": None, "completion_tokens": None, "cost_usd": None}  # fmt: skip
 
     return f
 
@@ -510,6 +558,10 @@ def main(argv=None) -> None:
     bundle = load_bundle(cfg)
     if cfg.get("mock"):
         provider, prices, llm = {"provider": "mock", "quantization": None}, None, MockLLM()
+    elif cfg.get("engine") == "openai":
+        if cfg["model"] not in OPENAI_PRICES:
+            raise SystemExit(f"OpenAI 단가표(OPENAI_PRICES)에 없는 모델: {cfg['model']}")
+        provider, prices, llm = {"provider": "openai (직결)", "quantization": None, "provider_fallback": False}, OPENAI_PRICES[cfg["model"]], None
     elif cfg.get("engine") == "ollama":
         provider, prices, llm = {"provider": "ollama (서버 로컬)", "quantization": f"Ollama 태그 {cfg['model'].partition(':')[2] or 'latest'}"}, None, ollama_llm(cfg)
     else:
@@ -522,6 +574,8 @@ def main(argv=None) -> None:
     print("예상:", json.dumps(est, ensure_ascii=False), flush=True)
     if a.dry_run:
         return
+    if llm is None and cfg.get("engine") == "openai":
+        llm = openai_llm(cfg)
     if llm is None:
         llm = openrouter_llm(cfg, provider["provider_tag"])
     index, text_of = build_index()

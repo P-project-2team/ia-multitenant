@@ -1,0 +1,10 @@
+{
+ "verdict": {},
+ "reproduction": {
+  "prompt": {
+   "n": 200,
+   "same_docs_and_owners": 200
+  }
+ },
+ "cost_usd": 0.01635452
+}
