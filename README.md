@@ -42,5 +42,6 @@ Naseh et al. "Riddle Me This!" (CCS 2025)의 Interrogation Attack(IA)을 다계�
 
 - owner는 인덱스 메타데이터에서만 읽는다. 조건별로 대상 문서 owner만 바꾼 인덱스 상태는 `TenantIndex.with_owners`(벡터 인덱스 공유).
 - 인덱스는 smoke_1128 R 행과 같다(`share/isolation/selection_smoke_1128.json`, canary 20개는 user_B 쓰기 API). 문항은 `share/prompt_check/bundle.json`.
-- 서버: `GET /isolation/configs`, `POST /isolation-runs {run_id, config, dry_run}` (dry_run은 호출 수·비용만, 대기열에 넣지 않음). 결과는 `results/exp2/isolation/<run_id>/`, 상태는 `runs/<run_id>/meta.json`.
+- 서버: `GET /isolation/configs`, `POST /isolation-runs {run_id, config, generator?, dry_run, admin_password?}` (dry_run은 호출 수·비용만, 대기열에 넣지 않음). 결과는 `results/exp2/isolation/<run_id>/`, 상태는 `runs/<run_id>/meta.json`.
+- UI: **격리 스위치 실험** 화면에서 설정·생성 모델을 고르고 견적을 본 뒤 실행한다. `generator`(= `/models`의 id)는 생성 모델만 바꾸고 모드·조건·문항·k·max_tokens는 설정 그대로다. Ollama(서버 로컬)는 0원, OpenRouter는 업체 하나 고정(bf16 우선, 없으면 목록 업체를 그대로 — 화면에 표시). 예상 ₩200 이상은 관리자(양은상) 비밀번호가 있어야 실행된다 (서버 `.env`의 `IA_ADMIN_PASSWORD`).
 - 설정 `verify_phi4`(7절 검증, Phi-4 DeepInfra bf16), `verify_phi4_mock`(같은 조건, 생성만 가짜 모델 — 서버 리허설용, 비용 0).

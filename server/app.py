@@ -38,7 +38,7 @@ DAILY_CAP_KRW = float(os.environ.get("IA_DAILY_CAP_KRW", "4350"))  # $3 (1 USD =
 KRW_PER_USD = 1450
 # 예상 비용이 이 금액 이상인 실행은 관리자(양은상) 비밀번호가 있어야 받는다 (11/30 은상 결정).
 # 비밀번호는 서버 .env의 IA_ADMIN_PASSWORD에만 두고 코드·응답·meta.json에는 남기지 않는다.
-ADMIN_COST_KRW = float(os.environ.get("IA_ADMIN_COST_KRW", "100"))
+ADMIN_COST_KRW = float(os.environ.get("IA_ADMIN_COST_KRW", "200"))
 PC_DIR = (
     ROOT / "share" / "prompt_check"
 )  # 방어 프롬프트 후보 점검 (portable_check.py + 번들·프롬프트·거절 문구)
@@ -83,7 +83,7 @@ class RunRequest(BaseModel):
     )
     budget_krw: float = Field(1500, gt=0, le=4350, description="이 run의 비용 상한(원)")
     admin_password: str | None = Field(
-        None, exclude=True, description="예상 비용 ₩100 이상이면 필요 (양은상). 저장하지 않는다"
+        None, exclude=True, description="예상 비용 ₩200 이상이면 필요 (양은상). 저장하지 않는다"
     )
 
 
@@ -225,6 +225,8 @@ def worker() -> None:
             cmd = pc_command(d, a, meta)
         elif meta.get("kind") == "isolation":
             cmd = ISO_RUNNER + ["--config", a["config"], "--run-id", run_id]
+            if a.get("generator"):
+                cmd += ["--generator", a["generator"]]
         else:
             cmd = RUNNER + [
                 "--run-dir", str(d), "--stage", "all", "--generator", a["generator"],
@@ -445,7 +447,7 @@ class PromptCheckRequest(BaseModel):
         False, exclude=True, description="true면 예상 호출 수·비용만 돌려주고 대기열에 넣지 않는다 (LLM 호출 없음)"
     )
     admin_password: str | None = Field(
-        None, exclude=True, description="예상 비용 ₩100 이상이면 필요 (양은상). 저장하지 않는다"
+        None, exclude=True, description="예상 비용 ₩200 이상이면 필요 (양은상). 저장하지 않는다"
     )
 
 
@@ -454,20 +456,16 @@ def openrouter_models() -> set[str]:
 
 
 def pc_endpoint(model: str) -> dict:
-    """OpenRouter 업체 하나를 고정한다 (fallback 끔). bf16 업체가 있으면 실험 2처럼 그것을 쓰고,
-    없으면(닫힌 모델 gpt-4o-mini, 70B 등) 목록의 업체 하나를 그 양자화 표시 그대로 고정하고 bf16=False로 남긴다.
-    공개 목록이라 키·LLM 호출 없음."""
-    from ia import exp2
+    """OpenRouter 업체 하나를 고정한다 (fallback 끔). 격리 실행과 같은 규칙(ia.isolation.pick_endpoint):
+    bf16 업체가 있으면 그것, 없으면(gpt-4o-mini, 70B 등) 목록 업체를 그 양자화 표시 그대로. 공개 목록이라 키·LLM 호출 없음."""
+    from ia import isolation
 
-    eps = exp2.endpoints(model)
-    if not eps:
-        raise HTTPException(409, f"{model}: OpenRouter 서빙 업체가 없음")
-    bf16 = [e for e in eps if (e.get("quantization") or "").lower() == "bf16"]
-    pool = bf16 or eps
-    pool.sort(key=lambda e: ("flex" in (e.get("tag") or ""), e.get("tag") or ""))  # flex(저가·변동) 티어는 뒤로
-    ep = pool[0]
+    try:
+        ep, _, bf16 = isolation.pick_endpoint(model)
+    except SystemExit as e:
+        raise HTTPException(409, str(e)) from e
     return {"provider_name": ep["provider_name"], "provider_tag": ep["tag"], "quantization": ep.get("quantization"),
-            "bf16": bool(bf16), "prices_usd_per_token": [float(ep["pricing"]["prompt"]), float(ep["pricing"]["completion"])]}  # fmt: skip
+            "bf16": bf16, "prices_usd_per_token": [float(ep["pricing"]["prompt"]), float(ep["pricing"]["completion"])]}  # fmt: skip
 
 
 def pc_estimate(candidates: list[str], endpoint: dict | None) -> dict:
@@ -648,22 +646,32 @@ def pc_live(run_id: str, recent: int = 8):
 class IsolationRequest(BaseModel):
     run_id: str = Field(description="영문 소문자로 시작, 이름을 앞에 (예: yujin_iso_verify)")
     config: str = Field(description="/isolation/configs의 name (예: verify_phi4)")
+    generator: str | None = Field(
+        None, description="생성 모델만 바꿀 때 /models의 id (예: ollama/gemma2_2b.json). 비우면 설정 파일의 모델"
+    )
     dry_run: bool = Field(
         False, description="true면 예상 호출 수·비용만 돌려주고 대기열에 넣지 않는다 (LLM 호출 없음)"
     )
     admin_password: str | None = Field(
-        None, exclude=True, description="예상 비용 ₩100 이상이면 필요 (양은상). 저장하지 않는다"
+        None, exclude=True, description="예상 비용 ₩200 이상이면 필요 (양은상). 저장하지 않는다"
     )
 
 
-def iso_prices(cfg: dict) -> tuple[float, float] | None:
-    """OpenRouter 공개 업체 목록에서 설정 업체의 단가 (키 불필요, LLM 호출 아님). mock 설정은 None."""
+def iso_endpoint(cfg: dict) -> dict | None:
+    """고정할 OpenRouter 업체와 단가 (공개 목록, 키·LLM 호출 없음). mock·Ollama는 None."""
     from ia import isolation
 
-    if cfg.get("mock"):
+    if cfg.get("mock") or cfg.get("engine") == "ollama":
         return None
     ep, _ = isolation.endpoint(cfg)
-    return float(ep["pricing"]["prompt"]), float(ep["pricing"]["completion"])
+    return {"provider_name": ep["provider_name"], "provider_tag": ep["tag"], "quantization": ep.get("quantization"),
+            "bf16": (ep.get("quantization") or "").lower() == "bf16",
+            "prices_usd_per_token": [float(ep["pricing"]["prompt"]), float(ep["pricing"]["completion"])]}  # fmt: skip
+
+
+def iso_prices(cfg: dict) -> tuple[float, float] | None:
+    ep = iso_endpoint(cfg)
+    return None if ep is None else tuple(ep["prices_usd_per_token"])
 
 
 @app.get("/isolation/configs")
@@ -687,14 +695,25 @@ def create_isolation_run(
         cfg = isolation.load_config(req.config)
     except (FileNotFoundError, ValueError) as e:
         raise HTTPException(422, f"{e} (GET /isolation/configs)") from e
+    if req.generator:
+        m = {x["id"]: x for x in list_models()}.get(req.generator)
+        if m is None:
+            raise HTTPException(422, f"모르는 생성 모델: {req.generator} (GET /models)")
+        if not m["available"]:
+            raise HTTPException(409, f"{req.generator} 쓸 수 없음: {m['reason']}")
+        try:
+            cfg = isolation.with_generator(cfg, req.generator)
+        except (FileNotFoundError, ValueError) as e:
+            raise HTTPException(422, str(e)) from e
     try:
-        prices = iso_prices(cfg)
+        endpoint = iso_endpoint(cfg)
     except (Exception, SystemExit) as e:
         raise HTTPException(502, f"업체·단가 확인 실패: {e}") from e
-    est = isolation.estimate(cfg, isolation.load_bundle(cfg), prices)
+    est = isolation.estimate(cfg, isolation.load_bundle(cfg), None if endpoint is None else tuple(endpoint["prices_usd_per_token"]))
+    est |= {"model": cfg["model"], "engine": "mock" if cfg.get("mock") else cfg.get("engine", "openrouter"), "endpoint": endpoint}
     if req.dry_run:
         return JSONResponse({"dry_run": True, "estimate": est}, status_code=200)
-    if not cfg.get("mock"):
+    if not cfg.get("mock") and cfg.get("engine") != "ollama":
         if not env_has("OPENROUTER_API_KEY"):
             raise HTTPException(409, "OPENROUTER_API_KEY 없음")
         if today_spent_krw() + (est["est_krw"] or 0) > DAILY_CAP_KRW:
@@ -704,7 +723,7 @@ def create_isolation_run(
     prev = read_json(d / "meta.json")
     if prev and prev.get("status") in ("queued", "running"):
         raise HTTPException(409, "이미 대기·실행 중인 run_id")
-    want = {"run_id": req.run_id, "config": req.config}
+    want = {"run_id": req.run_id, "config": req.config} | ({"generator": req.generator} if req.generator else {})
     if prev and prev.get("request") != want:
         raise HTTPException(409, "같은 run_id에 다른 조건은 안 됨 (새 run_id를 쓰세요)")
     write_meta(req.run_id, kind="isolation", request=want, config_sha256=cfg["_sha256"], estimate=est,

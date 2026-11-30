@@ -289,7 +289,9 @@ def server(monkeypatch, tmp_path):
     from server import app as srv
 
     monkeypatch.setattr(srv, "RUNS", tmp_path / "runs")
-    monkeypatch.setattr(srv, "iso_prices", lambda cfg: None if cfg.get("mock") else (1e-7, 2e-7))
+    fake_ep = {"provider_name": "DeepInfra", "provider_tag": "deepinfra/bf16", "quantization": "bf16", "bf16": True,
+               "prices_usd_per_token": [1e-7, 2e-7]}  # fmt: skip
+    monkeypatch.setattr(srv, "iso_endpoint", lambda cfg: None if cfg.get("mock") or cfg.get("engine") == "ollama" else fake_ep)
     monkeypatch.setattr(srv, "env_has", lambda name: True)
     monkeypatch.setattr(exp2, "call", lambda *a, **k: pytest.fail("LLM 호출 금지"))
     monkeypatch.setattr(exp2, "pick_bf16", lambda *a, **k: pytest.fail("네트워크 호출 금지"))
