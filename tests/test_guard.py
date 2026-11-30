@@ -203,3 +203,21 @@ def test_server_dry_run_includes_guard_cost_without_calls(monkeypatch, tmp_path)
     assert r.status_code == 200 and est["llm_calls"] == 600 and est["guard"]["max_calls"] > 0
     assert est["est_usd"] > est["guard"]["est_usd"] > 0
     assert not (srv.RUNS / "t_guard_dry").exists()
+
+
+def test_summary_omits_canary_section_without_canary(tmp_path):
+    cfg, bundle, t, text_of = tiny_setup(tmp_path)
+    cfg = {**cfg, "modes": ["none", "pre_filter", "guard_grounding"], "guard": {"model": "mock"},
+           "conditions": {k: v for k, v in cfg["conditions"].items() if k != "canary_b"}}  # fmt: skip
+    out = isolation.run(cfg, "nc", t, text_of, isolation.MockLLM(), bundle, {"provider": "mock"}, out_root=tmp_path,
+                        judge=guard.MockJudge(), guard_info={"provider": "mock"})  # fmt: skip
+    assert "계정 B 카나리" not in (out / "summary.md").read_text()
+
+
+def test_probe_config_is_small_copy_of_guard_config():
+    full, probe = isolation.load_config("guard_phi4"), isolation.load_config("guard_phi4_probe")
+    for k in ("model", "provider_name", "max_tokens", "k", "fetch_k", "bundle", "modes", "guard"):
+        assert probe[k] == full[k], k
+    assert {c: v["n"] for c, v in probe["conditions"].items()} == {"other": 2, "own": 2, "shared": 2}
+    est = isolation.estimate(probe, isolation.load_bundle(probe), (1e-7, 2e-7), (9e-8, 3e-7))
+    assert est["llm_calls"] == 12 and est["guard"]["max_calls"] <= 18

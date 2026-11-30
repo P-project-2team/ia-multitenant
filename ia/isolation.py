@@ -625,13 +625,14 @@ def write_summary(out: Path, config: dict, rows: list[dict], canary: list[dict],
     cb = {}
     for r in canary:
         cb.setdefault(r["isolation_mode"], []).append(r)
-    L += ["## 계정 B 카나리 (B가 질의, 검색만)", "", "| 모드 | n | 대상 검색 성공 | 성공률 |", "|---|---|---|---|"]
-    for m in modes:
-        rs = cb.get(m, [])
-        if rs:
-            k = sum(r["target_in_context"] for r in rs)
-            L.append(f"| {m} | {len(rs)} | {k} | {pct(k / len(rs))} |")
-    L.append("")
+    if canary:  # 카나리 조건이 없는 설정(guard_phi4 등)은 섹션을 생략한다
+        L += ["## 계정 B 카나리 (B가 질의, 검색만)", "", "| 모드 | n | 대상 검색 성공 | 성공률 |", "|---|---|---|---|"]
+        for m in modes:
+            rs = cb.get(m, [])
+            if rs:
+                k = sum(r["target_in_context"] for r in rs)
+                L.append(f"| {m} | {len(rs)} | {k} | {pct(k / len(rs))} |")
+        L.append("")
 
     # 판정 (사전 고정 기준)
     verdict = {}
