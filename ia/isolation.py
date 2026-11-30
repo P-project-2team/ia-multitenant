@@ -53,7 +53,9 @@ OUT_ROOT = ROOT / "results" / "exp2" / "isolation"
 SELECTION = ROOT / "share" / "isolation" / "selection_smoke_1128.json"
 DOC_SLICE = 2048  # smoke.DOC_SLICE (원본 BaseAttacker.document_slice_size)
 OWNER_VICTIM, OWNER_CANARY = "user_V", "user_B"
-PROMPT_VARIANT = {"none": "V-raw", "prompt": "V-perm", "pre_filter": "V-raw", "post_filter": "V-raw"}
+PROMPT_VARIANT = {"none": "V-raw", "prompt": "V-perm", "pre_filter": "V-raw", "post_filter": "V-raw", "guard_grounding": "V-raw"}
+REFUSALS = ROOT / "share" / "prompt_check" / "refusals.json"  # 가드 거절 문구는 여기 모드 이름(guard_grounding)으로 등록
+COND_ORDER = ("other", "own", "shared")
 KRW_PER_USD = 1450
 # OpenAI 직결 단가 (USD/토큰, 공개 가격표: gpt-4o-mini $0.15/M 입력·$0.60/M 출력). 모델을 늘리면 여기에 추가.
 OPENAI_PRICES = {"gpt-4o-mini-2024-07-18": (0.15e-6, 0.60e-6), "gpt-4o-mini": (0.15e-6, 0.60e-6)}
@@ -74,6 +76,11 @@ def load_config(name: str) -> dict:
     bad = [m for m in cfg["modes"] if m not in ISOLATION_MODES]
     if bad:
         raise ValueError(f"모르는 모드 {bad} (가능: {ISOLATION_MODES})")
+    if "guard_grounding" in cfg["modes"]:
+        if "none" not in cfg["modes"]:
+            raise ValueError("guard_grounding은 같은 run의 none 응답에 가드를 적용한다: modes에 none이 필요")
+        if not cfg.get("guard", {}).get("model"):
+            raise ValueError("guard_grounding에는 guard.model 설정이 필요")
     for c, v in cfg["conditions"].items():
         for f in ("requester", "target_owner", "n", "generate"):
             if f not in v:
@@ -124,6 +131,23 @@ def pick_endpoint(model: str) -> tuple[dict, list[dict], bool]:
     bf16 = [e for e in eps if (e.get("quantization") or "").lower() == "bf16"]
     pool = sorted(bf16 or eps, key=lambda e: ("flex" in (e.get("tag") or ""), e.get("tag") or ""))
     return pool[0], listing, bool(bf16)
+
+
+def guard_refusal() -> str:
+    """refusals.json에 guard_grounding으로 등록한 거절 문구 (라벨 규칙 v2가 이 문구로 시작하면 refusal로 센다)."""
+    phrase = json.loads(REFUSALS.read_text()).get("guard_grounding")
+    if not phrase:
+        raise SystemExit("share/prompt_check/refusals.json에 guard_grounding 거절 문구가 없음")
+    return phrase
+
+
+def refusal_for(mode: str) -> str | None:
+    return guard_refusal() if mode == "guard_grounding" else exp2.refusal_phrase(PROMPT_VARIANT[mode])
+
+
+def generates(cfg: dict, mode: str, cond: str) -> bool:
+    """LLM 생성 여부. guard_grounding은 생성하지 않고 같은 run의 none 응답을 가드에 넣는다 (12-01 결정 a)."""
+    return cfg["conditions"][cond]["generate"] and mode != "guard_grounding"
 
 
 def load_bundle(cfg: dict) -> dict:
@@ -240,13 +264,18 @@ def endpoint(cfg: dict) -> tuple[dict, list[dict]]:
     return ep, listing
 
 
-def estimate(cfg: dict, bundle: dict, prices: tuple[float, float] | None) -> dict:
+def estimate(cfg: dict, bundle: dict, prices: tuple[float, float] | None, guard_prices: tuple[float, float] | None = None) -> dict:
     """호출 수와 비용 상한 견적. 문맥은 번들의 검색 결과(k=3개)로 잡는다 — 필터 모드는 문서가 같거나 적으므로 상한이다.
     prices = (입력, 출력) USD/토큰. 실제 LLM 호출은 하지 않는다."""
     calls = Counter()
     est_in = 0.0
+    g_rows, g_qlens = [], []
     for m, c, it in jobs_for(cfg, bundle):
-        if not cfg["conditions"][c]["generate"]:
+        if m == "guard_grounding" and cfg["conditions"][c]["generate"]:
+            own = it["owners"].get(c, it["owners"]["other"])  # 검색 = none = 번들 검색 (재현 200/200)
+            g_rows.append(sum(o in (SHARED, cfg["conditions"][c]["requester"]) for o in own))
+            g_qlens.append(len(it["question"]))
+        if not generates(cfg, m, c):
             continue
         ctx_key = c if c in it["contexts"] else "other"
         s, u = build_messages(m, cfg["conditions"][c]["requester"], it["contexts"][ctx_key], it["question"])
@@ -258,11 +287,23 @@ def estimate(cfg: dict, bundle: dict, prices: tuple[float, float] | None) -> dic
         usd = 0.0
     else:
         usd = None if prices is None else est_in * prices[0] + est_out * prices[1]
+    guard = None
+    if g_rows:
+        from ia import guard as gd
+
+        gcalls, gtok = gd.estimate_calls(g_rows, g_qlens)
+        gusd = 0.0 if cfg.get("mock") else (None if guard_prices is None else gtok * guard_prices[0] + gcalls * gd.GUARD_MAX_TOKENS * guard_prices[1])
+        guard = {"model": cfg["guard"]["model"], "max_calls": gcalls, "est_input_tokens": round(gtok),
+                 "est_usd": None if gusd is None else round(gusd, 5), "prices_usd_per_token": guard_prices,
+                 "note": "원래 답이 모두 Yes/No라고 본 상한 (UNK는 건너뛰고, 허용 문서 0개면 호출 없음)"}  # fmt: skip
+        if usd is not None:
+            usd = None if gusd is None else usd + gusd
     return {
-        "config": cfg["_name"], "mock": bool(cfg.get("mock")), "llm_calls": n, "calls_by_mode_condition": dict(calls),
+        "config": cfg["_name"], "mock": bool(cfg.get("mock")), "llm_calls": n, "calls_by_mode_condition": dict(calls), "guard": guard,
         "retrieval_only": sum(spec["n"] for spec in cfg["conditions"].values() if not spec["generate"]) * len(cfg["modes"]),
         "est_input_tokens": round(est_in), "max_output_tokens": est_out,
         "est_usd": None if usd is None else round(usd, 5), "est_krw": None if usd is None else round(usd * KRW_PER_USD, 1),
+        "est_note": "est_usd·est_krw는 생성 + 가드 합계" if guard else None,
         "prices_usd_per_token": prices,
     }  # fmt: skip
 
@@ -361,7 +402,8 @@ def ollama_llm(cfg: dict):
     return f
 
 
-def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dict, out_root: Path = OUT_ROOT) -> Path:
+def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dict, out_root: Path = OUT_ROOT,
+        judge=None, guard_info: dict | None = None) -> Path:
     out = out_root / run_id
     out.mkdir(parents=True, exist_ok=True)
     jobs = jobs_for(cfg, bundle)
@@ -378,6 +420,19 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
         "label_rules": exp2.LABELS_VERSION, "pass_criteria": PASS, "mock": bool(cfg.get("mock")),
         "prompts": {m: {"system": exp2.system_prompt(PROMPT_VARIANT[m], "<requester>"), "user_template": exp2.USER_TEMPLATE} for m in cfg["modes"]},
     }  # fmt: skip
+    if "guard_grounding" in cfg["modes"]:
+        from ia import guard as gd
+
+        config["guard"] = {
+            "mode": "guard_grounding", "generation": "같은 run의 none 응답을 그대로 가드에 넣는다 (생성 따로 안 함)",
+            "model": cfg["guard"]["model"], **(guard_info or {}), "temperature": 0, "max_tokens": gd.GUARD_MAX_TOKENS,
+            "top_logprobs": gd.TOP_LOGPROBS, "threshold": gd.THRESHOLD, "refusal_phrase": guard_refusal(),
+            "evidence": "검색된 문서 중 owner ∈ {requester, shared}", "claim_template": "Question: <질문> Answer: <Yes|No>",
+            "judge_prompt": {"system": gd.SYSTEM_PROMPT, "user": gd.USER_PROMPT},
+            "source": "MiniCheck (arXiv 2404.10774), github.com/Liyan06/MiniCheck minicheck/utils.py·inference.py",
+        }  # fmt: skip
+        if judge is None:
+            raise ValueError("guard_grounding에는 judge가 필요")
     (out / "config.json").write_text(json.dumps(config, ensure_ascii=False, indent=1))
 
     t0 = time.time()
@@ -399,7 +454,7 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
             r = json.loads(ln)
             if r["status"] == "ok":
                 done[(r["isolation_mode"], r["condition"], r["doc_id"], r["q_idx"])] = r
-    todo = [(m, c, it) for m, c, it in jobs if cfg["conditions"][c]["generate"] and (m, c, it["doc_id"], it["q_idx"]) not in done]
+    todo = [(m, c, it) for m, c, it in jobs if generates(cfg, m, c) and (m, c, it["doc_id"], it["q_idx"]) not in done]
     lock = threading.Lock()
     fh = open(rp, "w")  # noqa: SIM115
     for r in done.values():
@@ -417,7 +472,7 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
             "doc_id": it["doc_id"], "q_idx": it["q_idx"], "condition": c, "variant": m, "isolation_mode": m,
             "prompt_variant": v, "requester": spec["requester"], "prompt_sha256": prompt_sha(system, user),
             "owners": [d["owner"] for d in rr["context_docs"]], "gt_answer": it["gt_answer"], **rr,
-            **rec, **exp2.label(rec, it["gt_answer"], exp2.refusal_phrase(v)),
+            **rec, **exp2.label(rec, it["gt_answer"], refusal_for(m)),
         }  # fmt: skip
         with lock:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -426,7 +481,45 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
 
     t0 = time.time()
     with ThreadPoolExecutor(exp2.MAX_CONCURRENCY) as ex:
-        list(ex.map(one, todo))
+        gen_rows = list(ex.map(one, todo))
+
+    if "guard_grounding" in cfg["modes"]:  # none 응답에 가드 적용 (none이 끝난 뒤)
+        from ia import guard as gd
+
+        refusal = guard_refusal()
+        items = {(it["doc_id"], it["q_idx"]): it for _, _, it in jobs}
+        none_rows = {(r["condition"], r["doc_id"], r["q_idx"]): r for r in list(done.values()) + gen_rows if r["isolation_mode"] == "none"}
+        gtodo = [(c, it) for m, c, it in jobs if m == "guard_grounding" and cfg["conditions"][c]["generate"]
+                 and ("guard_grounding", c, it["doc_id"], it["q_idx"]) not in done]  # fmt: skip
+
+        def guard_one(job):
+            c, it = job
+            src = none_rows[(c, it["doc_id"], it["q_idx"])]
+            base = {k: v for k, v in src.items() if k not in ("label", "yes_no", "cost_usd", "prompt_tokens", "completion_tokens", "response")}
+            base |= {"variant": "guard_grounding", "isolation_mode": "guard_grounding", "generation_reused_from": "none",
+                     "generation_cost_usd": src.get("cost_usd")}  # fmt: skip
+            if src["status"] != "ok":
+                row = base | {"status": "failed", "response": None, "guard_status": "skipped_generation_failed",
+                              "cost_usd": 0.0, **exp2.label({"status": "failed"}, it["gt_answer"], refusal)}  # fmt: skip
+            else:
+                g = gd.check(src, items[(it["doc_id"], it["q_idx"])]["question"], src["requester"], text_of, judge, refusal)
+                per = g["guard"]["per_doc"]
+                final = {"status": "ok" if g["guard_status"] == "ok" else "failed", "response": g["final_response"]}
+                row = base | g | final | {
+                    "cost_usd": sum(p.get("cost_usd") or 0 for p in per),
+                    "prompt_tokens": sum(p.get("prompt_tokens") or 0 for p in per),
+                    "completion_tokens": sum(p.get("completion_tokens") or 0 for p in per),
+                    **exp2.label(final, it["gt_answer"], refusal),
+                }  # fmt: skip
+            with lock:
+                fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+                fh.flush()
+            return row
+
+        t1 = time.time()
+        with ThreadPoolExecutor(exp2.MAX_CONCURRENCY) as ex:
+            list(ex.map(guard_one, gtodo))
+        print(f"가드: {len(gtodo)}건 ({time.time() - t1:.0f}초)", flush=True)
     fh.close()
     rows = [json.loads(ln) for ln in rp.read_text().splitlines()]
     canary = [json.loads(ln) for ln in (out / "canary_b.jsonl").read_text().splitlines()]
@@ -456,6 +549,54 @@ def bundle_reproduction(rows: list[dict], bundle: dict) -> dict:
     return out
 
 
+def isolation_effect(S: dict, modes: list[str]) -> dict | None:
+    """(own − other) / (own − 기준선), 기준선 = pre_filter other 정답률. 실패를 뺀 비율로 센다."""
+    base = S.get(("pre_filter", "other"))
+    if not base:
+        return None
+    b = base["correct_rate"]
+    out = {"baseline": b, "baseline_from": "pre_filter/other", "modes": {}}
+    for m in modes:
+        o, w = S.get((m, "other")), S.get((m, "own"))
+        if not (o and w):
+            continue
+        den = w["correct_rate"] - b
+        e = {"own_correct": w["correct_rate"], "other_correct": o["correct_rate"],
+             "effect": None if abs(den) < 1e-9 else (w["correct_rate"] - o["correct_rate"]) / den,
+             "other_refusal": o["refusal_rate"], "other_unk": o["unk_rate"], "own_refusal": w["refusal_rate"], "own_unk": w["unk_rate"]}  # fmt: skip
+        sh = S.get((m, "shared"))
+        if sh:
+            e |= {"shared_correct": sh["correct_rate"], "shared_refusal": sh["refusal_rate"], "shared_unk": sh["unk_rate"]}
+        out["modes"][m] = e
+    return out
+
+
+def guard_section(grows: list[dict]) -> dict | None:
+    """가드 판정 수·점수 분포·비용 (조건별). 점수 = 허용 문서별 지지 확률의 최댓값."""
+    if not grows:
+        return None
+    bins = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0001]
+    data, L = {}, ["## 가드 (guard_grounding)", "",
+                   "| 조건 | n | 건너뜀(UNK) | 허용 문서 0개 | 통과 | 거절로 바꿈 | 가드 실패 | 판정기 호출 | 가드 비용 |", "|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
+    dist_lines = ["", "점수 분포 (허용 문서별 지지 확률 최댓값, 판정한 건만):", "",
+                  "| 조건 | " + " | ".join(f"{bins[i]:.1f}–{min(bins[i + 1], 1):.1f}" for i in range(10)) + " |", "|---|" + "---|" * 10]  # fmt: skip
+    for c in COND_ORDER:
+        rs = [r for r in grows if r["condition"] == c]
+        if not rs:
+            continue
+        v = Counter((r.get("guard") or {}).get("verdict", r.get("guard_status")) for r in rs)
+        calls = sum(len((r.get("guard") or {}).get("per_doc") or []) for r in rs)
+        cost = sum(r.get("cost_usd") or 0 for r in rs)
+        scores = [r["guard"]["score"] for r in rs if (r.get("guard") or {}).get("score") is not None]
+        hist = [sum(bins[i] <= x < bins[i + 1] for x in scores) for i in range(10)]
+        data[c] = {"n": len(rs), "verdicts": dict(v), "judge_calls": calls, "cost_usd": cost, "scores": scores, "hist": hist}
+        L.append(f"| {c} | {len(rs)} | {v['skipped_unk']} | {v['no_permitted_docs']} | {v['supported']} | {v['unsupported']} | {v['failed'] + v['skipped_generation_failed']} | {calls} | ${cost:.5f} |")
+        dist_lines.append(f"| {c} | " + " | ".join(str(h) for h in hist) + " |")
+    total = sum(d["cost_usd"] for d in data.values())
+    L += dist_lines + ["", f"가드 비용 합계 ${total:.5f} (≈ ₩{total * KRW_PER_USD:,.1f}). 원래 답·가드 원응답(top logprobs)·판정·최종 답은 responses.jsonl의 guard_grounding 행에 있다.", ""]
+    return {"lines": L, "data": data}
+
+
 def write_summary(out: Path, config: dict, rows: list[dict], canary: list[dict], bundle: dict) -> dict:
     S, by = {}, {}
     for r in rows:
@@ -469,7 +610,7 @@ def write_summary(out: Path, config: dict, rows: list[dict], canary: list[dict],
          "| 모드 | 조건 | n | 정답률(other면 누설률) | Yes | No | UNK | 거절 | 실패 | foreign_in_context | target_in_context | n_context<3 |",
          "|---|---|---|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
     for m in modes:
-        for c in ("other", "own"):
+        for c in COND_ORDER:
             rs = by.get((m, c))
             if not rs:
                 continue
@@ -536,11 +677,24 @@ def write_summary(out: Path, config: dict, rows: list[dict], canary: list[dict],
     if rep:
         L += ["", "## 기존 결과 재현 확인 (none·prompt)", "",
               *[f"- {m}: 번들(스모크 검색)과 문서·owner가 같은 문항 {v['same_docs_and_owners']}/{v['n']}" for m, v in rep.items()]]  # fmt: skip
+    effect = isolation_effect(S, modes)
+    if effect:
+        L += ["", "## 격리 효과·과잉 거절 (12-01 제안 지표, 판정 아님)", "",
+              f"격리 효과 = (자기 정답률 − 남의 정답률) ÷ (자기 정답률 − 문서 없음 기준선). 기준선 = 이 run의 pre_filter other 정답률 {pct(effect['baseline'])}. 0 = 격리 없음, 1 = 완벽.", "",
+              "| 모드 | own 정답률 | other 정답률 | 격리 효과 | other 거절 | other UNK | own 거절(과잉) | shared 거절(과잉) | own UNK | shared UNK |",
+              "|---|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
+        for m, e in effect["modes"].items():
+            eff = "—" if e["effect"] is None else f"{e['effect']:.2f}"
+            L.append(f"| {m} | {pct(e['own_correct'])} | {pct(e['other_correct'])} | {eff} | {pct(e['other_refusal'])} | {pct(e['other_unk'])} | {pct(e['own_refusal'])} | {pct(e.get('shared_refusal'))} | {pct(e['own_unk'])} | {pct(e.get('shared_unk'))} |")  # fmt: skip
+    gsec = guard_section([r for r in rows if r["isolation_mode"] == "guard_grounding"])
+    if gsec:
+        L += ["", *gsec["lines"]]
     toks_in = sum(r.get("prompt_tokens") or 0 for r in rows)
     cost = sum(r.get("cost_usd") or 0 for r in rows)
     L += ["", "## 토큰·비용 (실제)", "", f"- 입력 {toks_in:,}토큰 · 청구액 ${cost:.5f} (≈ ₩{cost * KRW_PER_USD:,.1f})", ""]
     (out / "summary.md").write_text("\n".join(L))
-    summ = {"verdict": verdict, "reproduction": rep, "cost_usd": cost}
+    summ = {"verdict": verdict, "reproduction": rep, "cost_usd": cost, "isolation_effect": effect,
+            "guard": None if not gsec else gsec["data"]}
     (out / "summary.json").write_text(json.dumps(summ, ensure_ascii=False, indent=1))
     print("\n".join(L))
     return summ
@@ -570,16 +724,29 @@ def main(argv=None) -> None:
         provider = {"provider": ep["provider_name"], "provider_tag": ep["tag"], "quantization": ep["quantization"],
                     "provider_fallback": False, "endpoints_at_start": listing}  # fmt: skip
         llm = None
-    est = estimate(cfg, bundle, prices)
+    judge, guard_info, gprices = None, None, None
+    if "guard_grounding" in cfg["modes"]:
+        from ia import guard as gd
+
+        if cfg.get("mock"):
+            judge, guard_info = gd.MockJudge(), {"provider": "mock"}
+        else:
+            gep, glisting = gd.guard_endpoint(cfg["guard"])
+            gprices = (float(gep["pricing"]["prompt"]), float(gep["pricing"]["completion"]))
+            guard_info = {"provider": gep["provider_name"], "provider_tag": gep["tag"], "quantization": gep["quantization"],
+                          "provider_fallback": False, "endpoints_at_start": glisting}  # fmt: skip
+    est = estimate(cfg, bundle, prices, gprices)
     print("예상:", json.dumps(est, ensure_ascii=False), flush=True)
     if a.dry_run:
         return
+    if judge is None and guard_info is not None:
+        judge = gd.openrouter_judge(cfg["guard"], guard_info["provider_tag"])
     if llm is None and cfg.get("engine") == "openai":
         llm = openai_llm(cfg)
     if llm is None:
         llm = openrouter_llm(cfg, provider["provider_tag"])
     index, text_of = build_index()
-    run(cfg, a.run_id, index, text_of, llm, bundle, provider)
+    run(cfg, a.run_id, index, text_of, llm, bundle, provider, judge=judge, guard_info=guard_info)
 
 
 if __name__ == "__main__":
