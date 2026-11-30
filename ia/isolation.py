@@ -508,6 +508,8 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
                        "fetch_k": cfg["fetch_k"], "concurrency": exp2.MAX_CONCURRENCY, "retries": exp2.RETRIES},
         "data": f"{cfg.get('bundle') or 'qcache 문항'} (bundle_sha256 {bundle['bundle_sha256']}), 인덱스 = 스모크 R 행 ({selection_path(cfg).relative_to(ROOT)})",
         "questions_info": bundle.get("questions_info"),
+        "defense": {"split": cfg.get("split"), "defense_criteria": cfg.get("defense_criteria"),
+                    "selection_note": cfg.get("selection_note")},  # 방어 확인 E1·E2 (ia/rescore.verdicts_defense)
         "label_rules": exp2.LABELS_VERSION, "pass_criteria": PASS, "mock": bool(cfg.get("mock")),
         "prompts": {m: {"system": exp2.system_prompt(PROMPT_VARIANT[m], "<requester>"), "user_template": exp2.USER_TEMPLATE} for m in cfg["modes"]},
     }  # fmt: skip

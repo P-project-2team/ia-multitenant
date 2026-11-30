@@ -140,7 +140,7 @@ def test_runner_derives_unified_without_extra_calls(tmp_path, pilot):  # noqa: F
     res = json.loads((out2 / "rescore.json").read_text())
     assert set(res["E2"]) == {"none", "pre_filter", "guard_grounding", "guard_unified"}
     for e in res["E2"].values():
-        assert set(e) == {"F1", "F2", "F3", "F4", "C1", "C2"}
+        assert set(e) == {"F1", "F2", "F3", "F4", "F5", "C1", "C2"}
     names = [v["name"] for v in res["verdicts_defense"]]
     assert any(n.startswith("E2 보정 필요성 (a)") for n in names) and any(
         n.startswith("E3 사용성") for n in names
@@ -157,22 +157,58 @@ def test_runner_derives_unified_without_extra_calls(tmp_path, pilot):  # noqa: F
     }
 
 
-def test_defense_verdict_rules():
-    def e(c2, f, ci=(0.4, 0.6)):
-        return {**{k: {"auc": v} for k, v in zip(("F1", "F2", "F3", "F4"), f)}, "C1": {"auc": 0.5},
-                "C2": {"auc": c2, "ci": ci, "weights": {"correct": 0.1, "wrong": 0.0, "UNK": -1.0, "refusal": 1.0}}}  # fmt: skip
+def _e(c2, f, ci=(0.4, 0.6), fci=(0.4, 0.6)):
+    return {**{k: {"auc": v, "ci": fci} for k, v in zip(("F1", "F2", "F3", "F4", "F5"), f)},
+            "C1": {"auc": 0.5, "ci": (0.4, 0.6), "lambda": 5},
+            "C2": {"auc": c2, "ci": ci, "weights": {"correct": 0.1, "wrong": 0.0, "UNK": -1.0, "refusal": 1.0}}}  # fmt: skip
 
-    E2 = {"none": e(0.99, (0.99, 0.5, 0.99, 0.98)), "pre_filter": e(0.40, (0.66, 0.5, 0.67, 0.65)),
-          "guard_grounding": e(0.99, (0.5, 0.96, 0.5, 0.5)), "guard_unified": e(0.5, (0.5, 0.5, 0.5, 0.5), (0.36, 0.64))}  # fmt: skip
-    res = {x["name"]: x["result"] for x in rescore.verdicts_defense(E2, [])}
-    assert [r for n, r in res.items() if "(a)" in n] == [
-        "미달"
-    ]  # pre_filter 0.40 < 0.67 − 0.05
-    assert [r for n, r in res.items() if "(b)" in n] == ["통과"]
-    assert [r for n, r in res.items() if "대응책" in n] == ["통일로 공격 무력화"]
-    E2["guard_unified"]["C2"]["ci"] = (0.55, 0.75)
-    res = {
-        x["name"]: (x["result"], x["value"]) for x in rescore.verdicts_defense(E2, [])
+
+def _phi4_like():
+    return {"none": _e(0.99, (0.99, 0.5, 0.99, 0.98, 0.99)), "pre_filter": _e(0.40, (0.66, 0.5, 0.67, 0.65, 0.67)),
+            "guard_grounding": _e(0.99, (0.5, 0.96, 0.5, 0.5, 0.975)),
+            "guard_unified": _e(0.5, (0.5, 0.5, 0.5, 0.5, 0.5), (0.36, 0.64))}  # fmt: skip
+
+
+def results(E2, **kw):
+    return {
+        x["name"]: (x["result"], x["value"])
+        for x in rescore.verdicts_defense(E2, [], **kw)
     }
-    r, val = next(x for n, x in res.items() if "대응책" in n)
+
+
+def pick(res, key):
+    return [r for n, (r, _) in res.items() if key in n]
+
+
+def test_defense_verdicts_v1_original_and_post_hoc():
+    res = results(_phi4_like())
+    assert pick(res, "(a) 모든 모드") == ["미달"]  # pre_filter 0.40 < 0.67 − 0.05
+    assert pick(res, "(b) F1~F4") == ["통과"]
+    assert pick(res, "(a') ") == ["통과"] and pick(res, "(b') ") == [
+        "미달"
+    ]  # F5는 guard에서 C2와 0.015 차
+    assert all("사후 계산" in n for n in res if "'" in n)
+    assert pick(res, "(c')") == ["F5로 충분"]
+    assert pick(res, "대응책") == ["통일로 공격 무력화"]
+    assert not pick(res, "E1")  # 분할 run이 아니면 E1 판정 없음
+
+
+def test_defense_verdicts_v2_prefixed():
+    E2 = _phi4_like()
+    E2["guard_grounding"]["F5"]["auc"] = 0.70
+    res = results(E2, criteria="e2-v2", split="S-orig")
+    assert not pick(res, "(a) 모든 모드") and not any("사후 계산" in n for n in res)
+    assert (
+        pick(res, "(a') ") == ["통과"]
+        and pick(res, "(b') ") == ["통과"]
+        and pick(res, "(c')") == ["F5로 충분 아님"]
+    )
+    assert pick(res, "E1 가드 신호 유지") == ["통과"]
+    assert pick(res, "E1 음성 대조") == ["통과"]
+    E2["pre_filter"]["F1"]["ci"] = (0.55, 0.8)
+    assert pick(results(E2, criteria="e2-v2", split="S-orig"), "E1 음성 대조") == [
+        "미달"
+    ]
+    E2["guard_unified"]["C2"]["ci"] = (0.55, 0.75)
+    r, val = next(x for n, x in results(E2, criteria="e2-v2").items() if "대응책" in n)
     assert r == "통일 후에도 신호 남음" and "refusal +1.000" in val

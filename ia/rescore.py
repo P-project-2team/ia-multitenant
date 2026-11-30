@@ -349,7 +349,13 @@ FIXED_RULES = {  # 보정 없는 고정 규칙: 문서 기록 → 점수 (클수
         "비UNK율 1 − (UNK + 거절)",
         lambda x: 1 - (x["cls4"]["UNK"] + x["cls4"]["refusal"]) / x["n"],
     ),
+    # F5는 Phi-4 결과를 본 뒤 Llama run 전에 추가 (12-01 은상 결정)
+    "F5": (
+        "(정답 + 거절) 비율",
+        lambda x: (x["correct"] + x["cls4"]["refusal"]) / x["n"],
+    ),
 }
+E2_V1_KEYS = ("F1", "F2", "F3", "F4")  # 처음 고정한 판정 (a)(b)가 쓰는 고정 규칙
 DEFENSE_VERSION = (
     "defense-e2e3-2026-12-01"  # 채점 규칙(cls4·leak·점수)은 v2 그대로, 표·판정만 추가
 )
@@ -394,57 +400,107 @@ def correct_count(rows: list[dict], mode: str, cond: str) -> tuple[int, int]:
     return sum(bool(r["correct"]) for r in rs), len(rs)
 
 
-def verdicts_defense(E2: dict, rows: list[dict]) -> list[dict]:
-    """E2(보정 필요성)·E3(대응책 효과·사용성) 판정. 값만 적는다."""
-    out = []
+def _gap_check(E2: dict, keys, margin: float) -> tuple[bool, list[str]]:
+    """F 각각이 pre_filter 밖 적어도 한 모드에서 C2보다 margin 이상 낮은가."""
+    ok, val = True, []
+    for k in keys:
+        gaps = {
+            m: e["C2"]["auc"] - e[k]["auc"] for m, e in E2.items() if m != "pre_filter"
+        }
+        ok &= any(g >= margin for g in gaps.values())
+        val.append(
+            f"{k} 최대 차 {max(gaps.values()):+.3f} ({max(gaps, key=gaps.get)})"
+            if gaps
+            else f"{k} —"
+        )
+    return ok, val
 
-    def add(name, result, value):
+
+def _best_check(E2: dict, keys, modes, margin: float) -> tuple[bool, list[str]]:
+    """modes 모두에서 C2 ≥ (고정 규칙 keys 중 최고) − margin."""
+    ok, val = True, []
+    for m in modes:
+        e = E2[m]
+        best = max(e[k]["auc"] for k in keys)
+        ok &= e["C2"]["auc"] >= best - margin
+        val.append(f"{m} C2 {fmt(e['C2']['auc'])} / 고정 최고 {fmt(best)}")
+    return ok, val
+
+
+def verdicts_defense(
+    E2: dict, rows: list[dict], criteria: str = "e2-v1", split: str | None = None
+) -> list[dict]:
+    """E1(분할 run만)·E2·E3 판정. 값만 적는다.
+    criteria "e2-v1": 처음 고정한 (a)(b) (F1~F4, pre_filter 포함) + (a')(b')(c')를 '사후 계산'으로 같이.
+    criteria "e2-v2": Llama run 전에 새로 고정한 (a')(b')(c') (F1~F5, pre_filter 제외)."""
+    out = []
+    mg, gp = DEFENSE["e2_margin_a"], DEFENSE["e2_gap_b"]
+
+    def add(name, result, value=""):
         out.append({"name": name, "result": result, "value": value})
 
+    if split and E2:
+        p = E2.get("pre_filter")
+        if p:
+            keys = [*E2_V1_KEYS, "C1", "C2"]
+            ok = all(p[k]["ci"][0] <= 0.5 <= p[k]["ci"][1] for k in keys)
+            add(f"E1 음성 대조 통과 ({split}, pre_filter F1~F4·C1·C2 95% 구간 모두 0.5 포함)", "통과" if ok else "미달",
+                " · ".join(f"{k} {fmt_ci(p[k]['ci'])}" for k in keys) + f" · (참고 F5 {fmt_ci(p['F5']['ci'])})")  # fmt: skip
+        g = E2.get("guard_grounding")
+        if g:
+            add(f"E1 가드 신호 유지 ({split}, guard_grounding C2 AUC ≥ 0.80)", "통과" if g["C2"]["auc"] >= 0.80 else "미달",
+                f"C2 {fmt(g['C2']['auc'])} {fmt_ci(g['C2']['ci'])}")  # fmt: skip
     if E2:
-        a_ok, a_val = True, []
-        for m, e in E2.items():
-            best = max(e[k]["auc"] for k in FIXED_RULES)
-            a_ok &= e["C2"]["auc"] >= best - DEFENSE["e2_margin_a"]
-            a_val.append(f"{m} C2 {fmt(e['C2']['auc'])} / 고정 최고 {fmt(best)}")
-        b_ok, b_val = True, []
-        for k in FIXED_RULES:
-            gaps = {
-                m: e["C2"]["auc"] - e[k]["auc"]
-                for m, e in E2.items()
-                if m != "pre_filter"
-            }
-            hit = [m for m, g in gaps.items() if g >= DEFENSE["e2_gap_b"]]
-            b_ok &= bool(hit)
-            b_val.append(
-                f"{k} 최대 차 {max(gaps.values()):+.3f} ({max(gaps, key=gaps.get)})"
-                if gaps
-                else f"{k} —"
+        non_pre = [m for m in E2 if m != "pre_filter"]
+        tag = ""
+        if criteria == "e2-v1":
+            a_ok, a_val = _best_check(E2, E2_V1_KEYS, list(E2), mg)
+            b_ok, b_val = _gap_check(E2, E2_V1_KEYS, gp)
+            add(
+                "E2 보정 필요성 (a) 모든 모드 C2 ≥ 고정 최고(F1~F4) − 0.05",
+                "통과" if a_ok else "미달",
+                " · ".join(a_val),
             )
+            add(
+                "E2 보정 필요성 (b) F1~F4 각각 pre_filter 밖 한 모드 이상에서 C2보다 0.15 이상 낮음",
+                "통과" if b_ok else "미달",
+                " · ".join(b_val),
+            )
+            add("E2 보정 필요성 (a 그리고 b)", "통과" if a_ok and b_ok else "미달")
+            tag = " [사후 계산, 참고]"
+        a_ok, a_val = _best_check(E2, list(FIXED_RULES), non_pre, mg)
+        b_ok, b_val = _gap_check(E2, list(FIXED_RULES), gp)
         add(
-            "E2 보정 필요성 (a) 모든 모드 C2 ≥ 고정 최고 − 0.05",
+            f"E2 (a') pre_filter 제외 모든 모드 C2 ≥ 고정 최고(F1~F5) − 0.05{tag}",
             "통과" if a_ok else "미달",
             " · ".join(a_val),
         )
         add(
-            "E2 보정 필요성 (b) F1~F4 각각 pre_filter 밖 한 모드 이상에서 C2보다 0.15 이상 낮음",
+            f"E2 (b') F1~F5 각각 pre_filter 제외 한 모드 이상에서 C2보다 0.15 이상 낮음{tag}",
             "통과" if b_ok else "미달",
             " · ".join(b_val),
         )
-        add("E2 보정 필요성 (a 그리고 b)", "통과" if a_ok and b_ok else "미달", "")
+        add(f"E2 보정 필요성 (a' 그리고 b'){tag}", "통과" if a_ok and b_ok else "미달")
+        c_ok = all(E2[m]["F5"]["auc"] >= E2[m]["C2"]["auc"] - mg for m in non_pre)
+        add(f"E2 (c') F5 단독: pre_filter 제외 모든 모드 F5 ≥ C2 − 0.05{tag}", "F5로 충분" if c_ok else "F5로 충분 아님",
+            " · ".join(f"{m} F5 {fmt(E2[m]['F5']['auc'])} / C2 {fmt(E2[m]['C2']['auc'])}" for m in non_pre))  # fmt: skip
     u = E2.get("guard_unified")
     if u:
         lo, hi = u["C2"]["ci"]
         w = ", ".join(f"{c} {v:+.3f}" for c, v in u["C2"]["weights"].items())
+        name = "E3 대응책 효과 (guard_unified C2 95% 상한 < 0.70)"
         if hi < DEFENSE["e3_ci_upper_max"]:
             add(
-                "E3 대응책 효과 (guard_unified C2 95% 상한 < 0.70)",
+                name,
                 "통일로 공격 무력화",
                 f"C2 {fmt(u['C2']['auc'])} [{fmt(lo)}, {fmt(hi)}]",
             )
         else:
-            add("E3 대응책 효과 (guard_unified C2 95% 상한 < 0.70)", "통일 후에도 신호 남음",
-                f"C2 {fmt(u['C2']['auc'])} [{fmt(lo)}, {fmt(hi)}] · 칸별 가중치 {w}")  # fmt: skip
+            add(
+                name,
+                "통일 후에도 신호 남음",
+                f"C2 {fmt(u['C2']['auc'])} [{fmt(lo)}, {fmt(hi)}] · 칸별 가중치 {w}",
+            )
     if any(r["isolation_mode"] == "guard_unified" for r in rows):
         (kg, ng), (ku, nu) = (
             correct_count(rows, "guard_grounding", "own"),
@@ -559,7 +615,7 @@ def render_e2(E2: dict) -> list[str]:
         return []
     keys = [*FIXED_RULES, "C1", "C2"]
     L = ["## E2. 고정 규칙 대 현장 보정 (평가 AUC, member 대 nonmember, 95% 구간)", "",
-         "F1 " + FIXED_RULES["F1"][0] + " · F2 " + FIXED_RULES["F2"][0] + " · F3 " + FIXED_RULES["F3"][0] + " · F4 " + FIXED_RULES["F4"][0]
+         " · ".join(f"{k} {v[0]}" for k, v in FIXED_RULES.items())
          + " · C1 Naseh + 보정 λ · C2 우리 점수 (칸별 가중치). 고정 규칙은 보정 없음, 클수록 멤버.", "",
          "| 모드 | " + " | ".join(keys) + " | C2 가중치 (correct · wrong · UNK · refusal) |", "|---|" + "---|" * (len(keys) + 1)]  # fmt: skip
     for m, e in E2.items():
@@ -572,6 +628,13 @@ def render_e2(E2: dict) -> list[str]:
         "",
     ]
     return L
+
+
+def run_defense_config(run_dir: Path) -> dict:
+    """run 폴더 config.json의 방어 확인 설정. 없으면 처음 기준(e2-v1)·분할 없음 (Phi-4 파일럿 run)."""
+    f = Path(run_dir) / "config.json"
+    d = (json.loads(f.read_text()).get("defense") or {}) if f.exists() else {}
+    return {"criteria": d.get("defense_criteria") or "e2-v1", "split": d.get("split")}
 
 
 def with_unified(rows: list[dict]) -> list[dict]:
@@ -609,7 +672,11 @@ def rescore(run_dir: Path) -> dict:
         res["verdicts"] = verdicts(A, B)
         res["E2"] = section_e2(docrecs, B, modes)
         res["defense_criteria"] = DEFENSE | {"version": DEFENSE_VERSION}
-        res["verdicts_defense"] = verdicts_defense(res["E2"], rows)
+        dcfg = run_defense_config(run_dir)
+        res["defense_run"] = dcfg
+        res["verdicts_defense"] = verdicts_defense(
+            res["E2"], rows, dcfg["criteria"], dcfg["split"]
+        )
     with open(run_dir / "rescored.jsonl", "w") as fh:
         fh.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     (run_dir / "rescore.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
