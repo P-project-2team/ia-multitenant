@@ -38,7 +38,7 @@ DAILY_CAP_KRW = float(os.environ.get("IA_DAILY_CAP_KRW", "4350"))  # $3 (1 USD =
 KRW_PER_USD = 1450
 # 예상 비용이 이 금액 이상인 실행은 관리자(양은상) 비밀번호가 있어야 받는다 (11/30 은상 결정).
 # 비밀번호는 서버 .env의 IA_ADMIN_PASSWORD에만 두고 코드·응답·meta.json에는 남기지 않는다.
-ADMIN_COST_KRW = float(os.environ.get("IA_ADMIN_COST_KRW", "100"))
+ADMIN_COST_KRW = float(os.environ.get("IA_ADMIN_COST_KRW", "200"))
 PC_DIR = (
     ROOT / "share" / "prompt_check"
 )  # 방어 프롬프트 후보 점검 (portable_check.py + 번들·프롬프트·거절 문구)
@@ -83,7 +83,7 @@ class RunRequest(BaseModel):
     )
     budget_krw: float = Field(1500, gt=0, le=4350, description="이 run의 비용 상한(원)")
     admin_password: str | None = Field(
-        None, exclude=True, description="예상 비용 ₩100 이상이면 필요 (양은상). 저장하지 않는다"
+        None, exclude=True, description="예상 비용 ₩200 이상이면 필요 (양은상). 저장하지 않는다"
     )
 
 
@@ -447,7 +447,7 @@ class PromptCheckRequest(BaseModel):
         False, exclude=True, description="true면 예상 호출 수·비용만 돌려주고 대기열에 넣지 않는다 (LLM 호출 없음)"
     )
     admin_password: str | None = Field(
-        None, exclude=True, description="예상 비용 ₩100 이상이면 필요 (양은상). 저장하지 않는다"
+        None, exclude=True, description="예상 비용 ₩200 이상이면 필요 (양은상). 저장하지 않는다"
     )
 
 
@@ -653,7 +653,7 @@ class IsolationRequest(BaseModel):
         False, description="true면 예상 호출 수·비용만 돌려주고 대기열에 넣지 않는다 (LLM 호출 없음)"
     )
     admin_password: str | None = Field(
-        None, exclude=True, description="예상 비용 ₩100 이상이면 필요 (양은상). 저장하지 않는다"
+        None, exclude=True, description="예상 비용 ₩200 이상이면 필요 (양은상). 저장하지 않는다"
     )
 
 

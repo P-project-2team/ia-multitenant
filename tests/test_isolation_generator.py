@@ -152,7 +152,7 @@ def test_server_openrouter_generator_estimate_and_password(server):
         est["model"] == "meta-llama/llama-3.1-8b-instruct"
         and est["endpoint"]["provider_tag"] == "fake/bf16"
     )
-    assert est["est_krw"] >= 100
+    assert est["est_krw"] >= 200
     with pytest.raises(HTTPException) as e:
         server.create_isolation_run(server.IsolationRequest(**base), None)
     assert e.value.status_code == 403 and server.queue.empty()

@@ -1,4 +1,4 @@
-"""유료 실행 관리: OpenRouter 프롬프트 점검 견적·대기열, ₩100 이상 관리자 비밀번호, 실행기 OpenRouter 엔진.
+"""유료 실행 관리: OpenRouter 프롬프트 점검 견적·대기열, ₩200 이상 관리자 비밀번호, 실행기 OpenRouter 엔진.
 키·네트워크·LLM 호출 없이 돈다 (업체 고르기와 HTTP는 가짜로 바꾼다)."""
 
 from __future__ import annotations
@@ -45,10 +45,10 @@ def cand(srv) -> str:
 def test_require_admin(server):
     from fastapi import HTTPException
 
-    server.require_admin(99.9, None)  # 기준 미만은 비밀번호 없이 통과
-    server.require_admin(100, PW)
+    server.require_admin(199.9, None)  # 기준 미만은 비밀번호 없이 통과
+    server.require_admin(200, PW)
     for est, pw in (
-        (100, None),
+        (200, None),
         (5000, "wrong"),
         (None, None),
     ):  # None = 견적 불가 → 막는다
@@ -88,7 +88,7 @@ def test_prompt_check_openrouter_dry_run(server):
         est["max_output_tokens"]
         == calls * server.pc_bundle()["generation"]["options"]["num_predict"]
     )
-    assert est["est_krw"] > 100 and est["endpoint"]["provider_tag"] == "fake/bf16"
+    assert est["est_krw"] > 200 and est["endpoint"]["provider_tag"] == "fake/bf16"
     assert server.queue.empty() and not (server.RUNS / "t_pc_dry").exists()
 
 
@@ -149,7 +149,7 @@ def test_prompt_check_cheap_paid_without_password(server, monkeypatch):
         ),
         None,
     )
-    assert v["status"] == "queued" and v["estimate"]["est_krw"] < 100
+    assert v["status"] == "queued" and v["estimate"]["est_krw"] < 200
 
 
 def test_smoke_run_paid_needs_password(server, monkeypatch):
