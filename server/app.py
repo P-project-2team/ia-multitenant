@@ -581,7 +581,7 @@ def create_prompt_check(
                 endpoint = pc_endpoint(req.model)
             except HTTPException:
                 raise
-            except Exception as e:  # noqa: BLE001 — 공개 업체 목록을 못 읽음
+            except Exception as e:
                 raise HTTPException(502, f"{req.model}: OpenRouter 업체 목록 확인 실패 ({e})") from e
     elif req.model:
         inst = ollama_installed()
@@ -783,6 +783,23 @@ def exp2_summary(stage: str, run_id: str):
     if not f.exists():
         raise HTTPException(404, "summary.md 없음")
     return Response(f.read_text(), media_type="text/markdown; charset=utf-8")
+
+
+EXP2_FILES = ("config.json", "responses.jsonl", "canary_b.jsonl", "summary.md", "summary.json", "payload_sample.json")
+
+
+@app.get("/exp2/runs/{stage}/{run_id}/files")
+def exp2_files(stage: str, run_id: str):
+    """결과 폴더의 파일 전체(zip). 서버에서 만든 결과를 레포에 그대로 커밋하기 위한 것 (11/29 명세 8절).
+    zip 안 경로는 레포 기준 results/exp2/<stage>/<run_id>/<파일>."""
+    d = exp2_dir(stage, run_id)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for name in EXP2_FILES:
+            if (d / name).exists():
+                z.write(d / name, f"results/exp2/{stage}/{run_id}/{name}")
+    return Response(buf.getvalue(), media_type="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="{stage}_{run_id}.zip"'})  # fmt: skip
 
 
 @app.get("/exp2/runs/{stage}/{run_id}/responses")

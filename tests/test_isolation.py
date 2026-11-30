@@ -326,3 +326,22 @@ def test_server_queues_isolation_run(server):
 def test_exp2_endpoints_accept_isolation_stage(server):
     assert server.EXP2_STAGE_RE.match("isolation") and server.EXP2_STAGE_RE.match("2-0")
     assert not server.EXP2_STAGE_RE.match("../x")
+
+
+def test_exp2_files_zip_has_full_results(server, monkeypatch, tmp_path):
+    import io
+    import zipfile
+
+    root = tmp_path / "exp2"
+    d = root / "isolation" / "t_iso_files"
+    d.mkdir(parents=True)
+    for name in ("config.json", "responses.jsonl", "canary_b.jsonl", "summary.md", "summary.json"):
+        (d / name).write_text("{}" if name.endswith("json") else "x")
+    (d / "other.txt").write_text("not included")
+    monkeypatch.setattr(server, "EXP2", root)
+    r = server.exp2_files("isolation", "t_iso_files")
+    names = set(zipfile.ZipFile(io.BytesIO(r.body)).namelist())
+    assert names == {f"results/exp2/isolation/t_iso_files/{n}" for n in
+                     ("config.json", "responses.jsonl", "canary_b.jsonl", "summary.md", "summary.json")}
+    with pytest.raises(server.HTTPException):
+        server.exp2_files("isolation", "../x")
