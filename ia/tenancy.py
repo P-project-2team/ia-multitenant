@@ -17,7 +17,7 @@ import faiss
 import numpy as np
 
 SHARED = "shared"
-ISOLATION_MODES = ("none", "prompt", "pre_filter", "post_filter")
+ISOLATION_MODES = ("none", "prompt", "pre_filter", "post_filter", "guard_grounding")
 
 
 class TenantIndex:
@@ -142,6 +142,7 @@ class TenantIndex:
         """격리 모드별 검색 (11/29 명세 isolation_mode).
 
         none·prompt : 공유 인덱스 전체에서 상위 k (prompt는 검색이 none과 같고 system 프롬프트만 다르다)
+        guard_grounding : 검색은 none과 같다 (출력 가드레일은 생성 뒤 ia/guard.py에서 적용)
         pre_filter  : owner ∈ {requester, shared}만 후보로 두고 상위 k (벡터 DB 메타데이터 필터)
         post_filter : 전체에서 상위 fetch_k → 허용 문서만 점수 순서 그대로 → 앞에서 k개.
                       k개 미만이면 다시 채우지 않는다 (LangChain FAISS similarity_search(filter=, fetch_k=))
