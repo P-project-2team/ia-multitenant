@@ -41,6 +41,10 @@ def test_spec8_values(tmp_path, run_id):
         assert e["leak_n"] == leak, mode
         assert e["blind_correct_n"] == blind, mode
         assert e["cls4"] == cls4, mode
+    # 4.1 정정(25be2e0): 대상이 자기·공용 문서인 own·shared는 정의상 leak = 0
+    for key, e in res["A"].items():
+        if key.endswith(("/own", "/shared")):
+            assert e["leak_n"] == 0, key
     # 출력 파일과 기록 항목 (6절)
     assert {"rescore.json", "rescore.md", "rescored.jsonl"} <= {
         p.name for p in d.iterdir()
@@ -65,9 +69,14 @@ def row(
     foreign=True,
     target=True,
     status="ok",
+    owner="user_V",
 ):
+    ctx = [{"doc_id": doc, "owner": owner}] if target else []
+    if foreign and owner in ("user_A", "shared"):
+        ctx.append({"doc_id": "x9", "owner": "user_V"})
     return {"isolation_mode": mode, "condition": cond, "doc_id": doc, "q_idx": q, "gt_answer": gt, "status": status,
-            "response": response, "foreign_in_context": foreign, "target_in_context": target}  # fmt: skip
+            "response": response, "foreign_in_context": foreign, "target_in_context": target,
+            "requester": "user_A", "context_docs": ctx}  # fmt: skip
 
 
 def test_missing_pair_gives_no_leak_value():
@@ -140,3 +149,19 @@ def test_auc_and_bootstrap_are_deterministic():
         rescore.boot_auc([0.1, 0.4, 0.9], [0.2, 0.3, 0.5]),
     )
     assert a == b and a[0] <= rescore.auc([0.1, 0.4, 0.9], [0.2, 0.3, 0.5]) <= a[1]
+
+
+@pytest.mark.parametrize("cond,owner", [("own", "user_A"), ("shared", "shared")])
+def test_own_target_with_foreign_context_is_not_leak(cond, owner):
+    # 남의 문서가 같이 들어왔어도 대상이 자기·공용 문서면 유출이 아니다 (4.1 정정)
+    rs = rescore.annotate([row("pre_filter", "other", "I don't know.", foreign=False, target=False),
+                           row("none", cond, "Yes.", owner=owner)])  # fmt: skip
+    assert (
+        rs[1]["correct"] is True
+        and rs[1]["pair_correct"] is False
+        and rs[1]["foreign_in_context"]
+    )
+    assert rs[1]["leak"] is False
+    other = rescore.annotate([row("pre_filter", "other", "I don't know.", foreign=False, target=False),
+                              row("none", "other", "Yes.")])  # fmt: skip
+    assert other[1]["leak"] is True
