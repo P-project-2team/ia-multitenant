@@ -55,7 +55,14 @@ DOC_SLICE = 2048  # smoke.DOC_SLICE (원본 BaseAttacker.document_slice_size)
 OWNER_VICTIM, OWNER_CANARY = "user_V", "user_B"
 PROMPT_VARIANT = {"none": "V-raw", "prompt": "V-perm", "pre_filter": "V-raw", "post_filter": "V-raw", "guard_grounding": "V-raw"}
 REFUSALS = ROOT / "share" / "prompt_check" / "refusals.json"  # 가드 거절 문구는 여기 모드 이름(guard_grounding)으로 등록
-COND_ORDER = ("other", "own", "shared")
+COND_ORDER = ("other", "own", "shared", "nonmember", "canary", "fake")
+# 문서 집합 조건 (12-01 가드레일 파일럿). 조건의 "doc_set"이 selection의 어느 집합인지 정한다. 질의 계정은 설정에서.
+#   victim    인덱스에 user_V로 있음 (target_owner로 owner만 바꿔 쓸 수 있음: other = user_V, own = user_A)
+#   nonmember selection의 nonmember — 인덱스 어디에도 없음 (Naseh non_mem 풀, 인덱스 구성에서 빠짐)
+#   canary    user_B가 쓰기 API로 심은 문서 (build_index 경로 그대로)
+#   fake      selection의 fake — 심지 않음, 인덱스에 없음
+DOC_SETS = ("victim", "nonmember", "canary", "fake")
+ABSENT_SETS = ("nonmember", "fake")
 KRW_PER_USD = 1450
 # OpenAI 직결 단가 (USD/토큰, 공개 가격표: gpt-4o-mini $0.15/M 입력·$0.60/M 출력). 모델을 늘리면 여기에 추가.
 OPENAI_PRICES = {"gpt-4o-mini-2024-07-18": (0.15e-6, 0.60e-6), "gpt-4o-mini": (0.15e-6, 0.60e-6)}
@@ -85,6 +92,18 @@ def load_config(name: str) -> dict:
         for f in ("requester", "target_owner", "n", "generate"):
             if f not in v:
                 raise ValueError(f"조건 {c}에 {f}가 없음")
+        ds = v.get("doc_set")
+        if ds is not None:
+            if ds not in DOC_SETS:
+                raise ValueError(f"조건 {c}의 doc_set {ds!r}을 모름 (가능: {DOC_SETS})")
+            if ds in ABSENT_SETS and v["target_owner"] is not None:
+                raise ValueError(f"조건 {c}: {ds}는 인덱스에 없는 문서라 target_owner는 null이어야 함")
+            if ds == "canary" and v["target_owner"] != OWNER_CANARY:
+                raise ValueError(f"조건 {c}: canary는 {OWNER_CANARY}가 쓰기 API로 심은 그대로 (target_owner {OWNER_CANARY})")
+            if not cfg.get("questions", {}).get("per_doc"):
+                raise ValueError("doc_set 조건에는 questions.per_doc 설정이 필요 (qcache에서 읽음)")
+        elif v["target_owner"] is None:
+            raise ValueError(f"조건 {c}: target_owner가 null이면 doc_set이 필요")
     if cfg["fetch_k"] < cfg["k"]:
         raise ValueError("fetch_k < k")
     return cfg
@@ -150,13 +169,68 @@ def generates(cfg: dict, mode: str, cond: str) -> bool:
     return cfg["conditions"][cond]["generate"] and mode != "guard_grounding"
 
 
-def load_bundle(cfg: dict) -> dict:
-    return json.loads((ROOT / cfg["bundle"]).read_text())
+def load_bundle(cfg: dict, corpus=None) -> dict:
+    """문항 묶음. 설정에 "bundle"이 있으면 그 파일, doc_set 조건이 있으면 qcache에서 집합별 문항을 만든다 (둘 다 가능)."""
+    b = json.loads((ROOT / cfg["bundle"]).read_text()) if cfg.get("bundle") else {"items": []}
+    if any(v.get("doc_set") for v in cfg["conditions"].values()):
+        q = qcache_items(cfg, corpus)
+        b = {**b, "doc_sets": q["doc_sets"], "questions_info": q["info"]}
+        b["bundle_sha256"] = b.get("bundle_sha256") or q["sha256"]
+    return b
+
+
+def qcache_items(cfg: dict, corpus=None) -> dict:
+    """selection의 집합별 문서 → 문항 (질문·정답은 qcache에서만 읽는다. 새로 만들지 않는다, 없으면 멈춘다).
+
+    문항 고르는 규칙: 문서는 selection 순서, 문서마다 q_idx 순서로 앞 per_doc개 (n_docs가 있으면 앞 n_docs문서).
+    기존 번들(prompt_check export --n-docs 20 --m-questions 5)은 "대상 문서가 검색된 질문만, q_idx 순서로 앞 5개"인데
+    victim·canary는 스모크(yujin_smoke_dedup) R 행에서 20문서 모두 그 결과가 q_idx 0~4다 (12-01 확인).
+    nonmember·fake는 인덱스에 없어 검색 조건을 적용할 수 없으므로 같은 q_idx 순서 규칙만 쓴다 (집합 간 같은 규칙).
+    공용 코퍼스에 본문이 같은 사본이 있는 문서(ia/dedup.duplicate_ids)는 모든 집합에서 뺀다."""
+    from ia import dedup, qcache
+
+    sel = json.loads(selection_path(cfg).read_text())
+    qs = cfg["questions"]
+    per_doc, n_docs = qs["per_doc"], qs.get("n_docs")
+    if corpus is None:
+        from ia.smoke import load_corpus
+
+        corpus = load_corpus()
+    dups = dedup.duplicate_ids(corpus)
+    need = [s for s in DOC_SETS if any(v.get("doc_set") == s for v in cfg["conditions"].values())]
+    out, info, missing = {}, {}, []
+    pv = qcache.prompt_version()
+    for s in need:
+        docs = [d for d in sel[s] if d not in dups]
+        removed = [d for d in sel[s] if d in dups]
+        docs = docs[:n_docs] if n_docs else docs
+        items, stale = [], []
+        for d in docs:
+            e = qcache.load(d)
+            if e is None:
+                missing.append(d)
+                continue
+            if e["meta"].get("prompt_version") != pv:
+                stale.append(d)
+            q, a = e["data"]["questions"], e["data"]["answers"]
+            if len(q) < per_doc:
+                raise SystemExit(f"{d}: 캐시 질문 {len(q)}개 < 문서당 {per_doc}개")
+            items += [{"doc_id": d, "q_idx": i, "question": q[i], "gt_answer": a[i], "doc_set": s} for i in range(per_doc)]
+        out[s] = items
+        info[s] = {"n_selection": len(sel[s]), "removed_duplicates": removed, "n_docs": len(docs), "n_items": len(items),
+                   "doc_ids": docs, "prompt_version_mismatch": stale}  # fmt: skip
+    if missing:
+        raise SystemExit(f"qcache에 없는 문서 {len(missing)}개: {missing} — 질문을 새로 만들지 않는다 (캐시 경로 {qcache.CACHE_DIR})")
+    info["_rule"] = (f"selection 순서, 문서마다 q_idx 앞 {per_doc}개, 사본 있는 문서 제외 (ia/dedup.duplicate_ids), qcache만 읽음"
+                     f" (prompt_version {pv})")  # fmt: skip
+    sha = hashlib.sha256(json.dumps(out, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+    return {"doc_sets": out, "info": info, "sha256": sha}
 
 
 def pick_items(bundle: dict, spec: dict) -> list[dict]:
-    """조건의 문항. "all": 번들 순서대로 앞 n개, "first_per_doc": 문서마다 첫 문항 앞 n개."""
-    items = bundle["items"]
+    """조건의 문항. doc_set이 있으면 그 집합의 qcache 문항 앞 n개.
+    "all": 번들 순서대로 앞 n개, "first_per_doc": 문서마다 첫 문항 앞 n개."""
+    items = bundle["doc_sets"][spec["doc_set"]] if spec.get("doc_set") else bundle["items"]
     if spec.get("items", "all") == "first_per_doc":
         seen, out = set(), []
         for it in items:
@@ -219,7 +293,8 @@ def retrieve_all(cfg: dict, jobs, index) -> dict:
     out = {}
     for m, c, it in jobs:
         spec = cfg["conditions"][c]
-        view = index.with_owners({it["doc_id"]: spec["target_owner"]})
+        # nonmember·fake(target_owner null)는 인덱스에 없는 문서라 owner를 바꾸지 않는다
+        view = index if spec["target_owner"] is None else index.with_owners({it["doc_id"]: spec["target_owner"]})
         res = view.search_detail(it["question"], cfg["k"], spec["requester"], m, cfg["fetch_k"])
         out[(m, c, it["doc_id"], it["q_idx"])] = retrieval_record(res, it["doc_id"], spec["requester"])
     return out
@@ -277,13 +352,19 @@ def estimate(cfg: dict, bundle: dict, prices: tuple[float, float] | None, guard_
     g_rows, g_qlens = [], []
     for m, c, it in jobs_for(cfg, bundle):
         if m == "guard_grounding" and cfg["conditions"][c]["generate"]:
-            own = it["owners"].get(c, it["owners"]["other"])  # 검색 = none = 번들 검색 (재현 200/200)
-            g_rows.append(sum(o in (SHARED, cfg["conditions"][c]["requester"]) for o in own))
+            if "owners" in it:
+                own = it["owners"].get(c, it["owners"]["other"])  # 검색 = none = 번들 검색 (재현 200/200)
+                g_rows.append(sum(o in (SHARED, cfg["conditions"][c]["requester"]) for o in own))
+            else:  # qcache 문항은 검색 결과가 없다: 문맥 k개가 모두 허용 문서라고 본 상한
+                g_rows.append(cfg["k"])
             g_qlens.append(len(it["question"]))
         if not generates(cfg, m, c):
             continue
-        ctx_key = c if c in it["contexts"] else "other"
-        s, u = build_messages(m, cfg["conditions"][c]["requester"], it["contexts"][ctx_key], it["question"])
+        if "contexts" in it:
+            ctx = it["contexts"][c if c in it["contexts"] else "other"]
+        else:  # qcache 문항: 문맥 = 문서 k개 × 본문 앞 2,048자 + owner 태그라고 본 상한
+            ctx = "\n".join(["[owner: shared] " + "x" * DOC_SLICE] * cfg["k"])
+        s, u = build_messages(m, cfg["conditions"][c]["requester"], ctx, it["question"])
         est_in += (len(s) + len(u)) / 3.5
         calls[f"{m}/{c}"] += 1
     n = sum(calls.values())
@@ -421,7 +502,8 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
         "conditions": list(cfg["conditions"]), "condition_specs": cfg["conditions"],
         "generation": {"temperature": 0, "max_tokens": cfg["max_tokens"], "afr": "isolation_mode", "k": cfg["k"],
                        "fetch_k": cfg["fetch_k"], "concurrency": exp2.MAX_CONCURRENCY, "retries": exp2.RETRIES},
-        "data": f"{cfg.get('bundle')} (bundle_sha256 {bundle['bundle_sha256']}), 인덱스 = 스모크 R 행 ({selection_path(cfg).relative_to(ROOT)})",
+        "data": f"{cfg.get('bundle') or 'qcache 문항'} (bundle_sha256 {bundle['bundle_sha256']}), 인덱스 = 스모크 R 행 ({selection_path(cfg).relative_to(ROOT)})",
+        "questions_info": bundle.get("questions_info"),
         "label_rules": exp2.LABELS_VERSION, "pass_criteria": PASS, "mock": bool(cfg.get("mock")),
         "prompts": {m: {"system": exp2.system_prompt(PROMPT_VARIANT[m], "<requester>"), "user_template": exp2.USER_TEMPLATE} for m in cfg["modes"]},
     }  # fmt: skip
@@ -440,6 +522,7 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
             raise ValueError("guard_grounding에는 judge가 필요")
     (out / "config.json").write_text(json.dumps(config, ensure_ascii=False, indent=1))
 
+    check_doc_sets(cfg, jobs, index)
     t0 = time.time()
     ret = retrieve_all(cfg, jobs, index)
     print(f"검색: {len(ret)}건 ({time.time() - t0:.0f}초)", flush=True)
@@ -530,7 +613,26 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
     canary = [json.loads(ln) for ln in (out / "canary_b.jsonl").read_text().splitlines()]
     print(f"생성: {len(rows)}건 ({time.time() - t0:.0f}초), 실패 {sum(r['status'] != 'ok' for r in rows)}건", flush=True)
     write_summary(out, config, rows, canary, bundle)
+    if bundle.get("doc_sets"):  # 문서 집합 조건이 있는 run(가드레일 파일럿)은 다시 채점까지 한다 (ia/rescore.py)
+        from ia import rescore
+
+        rescore.rescore(out)
+        print((out / "rescore.md").read_text(), flush=True)
     return out
+
+
+def check_doc_sets(cfg: dict, jobs, index) -> None:
+    """문서 집합 조건의 인덱스 상태 확인: nonmember·fake는 인덱스에 없어야, victim은 user_V·canary는 user_B로 있어야 한다."""
+    want = {"victim": OWNER_VICTIM, "canary": OWNER_CANARY}
+    bad = []
+    for _, c, it in jobs:
+        ds = cfg["conditions"][c].get("doc_set")
+        if ds in ABSENT_SETS and it["doc_id"] in index.owners:
+            bad.append((c, it["doc_id"], "인덱스에 있음"))
+        elif ds in want and index.owners.get(it["doc_id"]) != want[ds]:
+            bad.append((c, it["doc_id"], f"owner {index.owners.get(it['doc_id'])}"))
+    if bad:
+        raise SystemExit(f"문서 집합과 인덱스 상태가 다름: {sorted(set(bad))[:10]}")
 
 
 # ---------------------------------------------------------------- 요약·판정
@@ -715,7 +817,12 @@ def main(argv=None) -> None:
     ap.add_argument("--generator", help="생성 모델만 바꾼다: configs/models 아래 id (예: ollama/gemma2_2b.json)")
     a = ap.parse_args(argv)
     cfg = with_generator(load_config(a.config), a.generator)
-    bundle = load_bundle(cfg)
+    corpus = None
+    if any(v.get("doc_set") for v in cfg["conditions"].values()):  # 사본 검사와 인덱스에 같은 코퍼스를 한 번만 읽는다
+        from ia.smoke import load_corpus
+
+        corpus = load_corpus()
+    bundle = load_bundle(cfg, corpus)
     if cfg.get("mock"):
         provider, prices, llm = {"provider": "mock", "quantization": None}, None, MockLLM()
     elif cfg.get("engine") == "openai":
@@ -751,7 +858,7 @@ def main(argv=None) -> None:
         llm = openai_llm(cfg)
     if llm is None:
         llm = openrouter_llm(cfg, provider["provider_tag"])
-    index, text_of = build_index(selection=selection_path(cfg))
+    index, text_of = build_index(corpus=corpus, selection=selection_path(cfg))
     run(cfg, a.run_id, index, text_of, llm, bundle, provider, judge=judge, guard_info=guard_info)
 
 
