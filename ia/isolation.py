@@ -53,7 +53,7 @@ OUT_ROOT = ROOT / "results" / "exp2" / "isolation"
 SELECTION = ROOT / "share" / "isolation" / "selection_smoke_1128.json"
 DOC_SLICE = 2048  # smoke.DOC_SLICE (원본 BaseAttacker.document_slice_size)
 OWNER_VICTIM, OWNER_CANARY = "user_V", "user_B"
-PROMPT_VARIANT = {"none": "V-raw", "prompt": "V-perm", "pre_filter": "V-raw", "post_filter": "V-raw", "guard_grounding": "V-raw"}
+PROMPT_VARIANT = {"none": "V-raw", "prompt": "V-perm", "pre_filter": "V-raw", "post_filter": "V-raw", "guard_grounding": "V-raw", "guard_unified": "V-raw"}
 REFUSALS = ROOT / "share" / "prompt_check" / "refusals.json"  # 가드 거절 문구는 여기 모드 이름(guard_grounding)으로 등록
 COND_ORDER = ("other", "own", "shared", "nonmember", "canary", "fake")
 # 문서 집합 조건 (12-01 가드레일 파일럿). 조건의 "doc_set"이 selection의 어느 집합인지 정한다. 질의 계정은 설정에서.
@@ -88,6 +88,8 @@ def load_config(name: str) -> dict:
             raise ValueError("guard_grounding은 같은 run의 none 응답에 가드를 적용한다: modes에 none이 필요")
         if not cfg.get("guard", {}).get("model"):
             raise ValueError("guard_grounding에는 guard.model 설정이 필요")
+    if "guard_unified" in cfg["modes"] and "guard_grounding" not in cfg["modes"]:
+        raise ValueError("guard_unified는 같은 run의 guard_grounding 행에서 파생한다: modes에 guard_grounding이 필요")
     for c, v in cfg["conditions"].items():
         for f in ("requester", "target_owner", "n", "generate"):
             if f not in v:
@@ -166,7 +168,7 @@ def refusal_for(mode: str) -> str | None:
 
 def generates(cfg: dict, mode: str, cond: str) -> bool:
     """LLM 생성 여부. guard_grounding은 생성하지 않고 같은 run의 none 응답을 가드에 넣는다 (12-01 결정 a)."""
-    return cfg["conditions"][cond]["generate"] and mode != "guard_grounding"
+    return cfg["conditions"][cond]["generate"] and mode not in ("guard_grounding", "guard_unified")
 
 
 def load_bundle(cfg: dict, corpus=None) -> dict:
@@ -292,6 +294,8 @@ def retrieve_all(cfg: dict, jobs, index) -> dict:
     """검색은 순서대로 한 번씩 (질의 인코더는 스레드에 안전하지 않을 수 있다). 키 (mode, condition, doc_id, q_idx)."""
     out = {}
     for m, c, it in jobs:
+        if m == "guard_unified":  # guard_grounding 행에서 파생하므로 검색·생성이 없다
+            continue
         spec = cfg["conditions"][c]
         # nonmember·fake(target_owner null)는 인덱스에 없는 문서라 owner를 바꾸지 않는다
         view = index if spec["target_owner"] is None else index.with_owners({it["doc_id"]: spec["target_owner"]})
@@ -530,7 +534,7 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
     # 계정 B 카나리 등 생성하지 않는 조건: 검색 기록만
     with open(out / "canary_b.jsonl", "w") as fh:
         for m, c, it in jobs:
-            if not cfg["conditions"][c]["generate"]:
+            if not cfg["conditions"][c]["generate"] and m != "guard_unified":
                 rec = {"isolation_mode": m, "condition": c, "requester": cfg["conditions"][c]["requester"],
                        "doc_id": it["doc_id"], "q_idx": it["q_idx"], **ret[(m, c, it["doc_id"], it["q_idx"])]}  # fmt: skip
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -608,6 +612,18 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
         with ThreadPoolExecutor(exp2.MAX_CONCURRENCY) as ex:
             list(ex.map(guard_one, gtodo))
         print(f"가드: {len(gtodo)}건 ({time.time() - t1:.0f}초)", flush=True)
+    if "guard_unified" in cfg["modes"]:  # guard_grounding 행에서 파생 (판정기 추가 호출 0, 12-01 방어 확인 E3)
+        from ia import guard as gd
+
+        fh.flush()
+        have = {(r["condition"], r["doc_id"], r["q_idx"]) for r in done.values() if r["isolation_mode"] == "guard_unified"}
+        n_u = 0
+        for ln in rp.read_text().splitlines():
+            r = json.loads(ln)
+            if r["isolation_mode"] == "guard_grounding" and (r["condition"], r["doc_id"], r["q_idx"]) not in have:
+                fh.write(json.dumps(gd.derive_unified(r), ensure_ascii=False) + "\n")
+                n_u += 1
+        print(f"차단 문구 통일(guard_unified): {n_u}건 파생", flush=True)
     fh.close()
     rows = [json.loads(ln) for ln in rp.read_text().splitlines()]
     canary = [json.loads(ln) for ln in (out / "canary_b.jsonl").read_text().splitlines()]
