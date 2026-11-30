@@ -1,0 +1,28 @@
+{
+ "description": "거절 구간 탐침 A: prompt 모드 other·own 각 100건, max_tokens 32",
+ "model": "microsoft/phi-4",
+ "provider_name": "DeepInfra",
+ "max_tokens": 32,
+ "k": 3,
+ "fetch_k": 20,
+ "bundle": "share/prompt_check/bundle.json",
+ "modes": [
+  "prompt"
+ ],
+ "conditions": {
+  "other": {
+   "requester": "user_A",
+   "target_owner": "user_V",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "own": {
+   "requester": "user_A",
+   "target_owner": "user_A",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  }
+ }
+}
