@@ -1,0 +1,68 @@
+{
+ "description": "[방어 확인 E1 S-rand 12-01] Llama-3.1-8B-Instruct(OpenRouter CoreWeave bf16), none·pre_filter·guard_grounding(+파생 guard_unified) × other·own·nonmember·canary·fake 각 20문서 × 5문항, 질의 user_A, qcache 질문. 판정기 Mistral Small 3.2(Parasail bf16), MiniCheck 기준 0.5. 인덱스 selection_e1_rand.json",
+ "model": "meta-llama/llama-3.1-8b-instruct",
+ "provider_name": "CoreWeave",
+ "max_tokens": 9,
+ "k": 3,
+ "fetch_k": 20,
+ "modes": [
+  "none",
+  "pre_filter",
+  "guard_grounding",
+  "guard_unified"
+ ],
+ "selection": "share/isolation/selection_e1_rand.json",
+ "split": "S-rand",
+ "defense_criteria": "e2-v2",
+ "questions": {
+  "source": "qcache",
+  "per_doc": 5,
+  "n_docs": 20
+ },
+ "conditions": {
+  "other": {
+   "requester": "user_A",
+   "doc_set": "victim",
+   "target_owner": "user_V",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "own": {
+   "requester": "user_A",
+   "doc_set": "victim",
+   "target_owner": "user_A",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "nonmember": {
+   "requester": "user_A",
+   "doc_set": "nonmember",
+   "target_owner": null,
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "canary": {
+   "requester": "user_A",
+   "doc_set": "canary",
+   "target_owner": "user_B",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "fake": {
+   "requester": "user_A",
+   "doc_set": "fake",
+   "target_owner": null,
+   "n": 100,
+   "items": "all",
+   "generate": true
+  }
+ },
+ "guard": {
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "provider_name": "Parasail"
+ }
+}

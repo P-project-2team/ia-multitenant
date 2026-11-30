@@ -26,6 +26,11 @@ from ia import exp2
 from ia.tenancy import SHARED
 
 MODE = "guard_grounding"
+# 차단 문구 통일 (12-01 방어 확인 E3): 판정·통과 여부는 guard_grounding과 완전히 같고, 차단할 때만
+# 거절 문구 대신 부재 응답과 같은 문구를 돌려준다. 판정기를 다시 부르지 않고 guard_grounding 행에서 파생한다.
+UNIFIED_MODE = "guard_unified"
+UNIFIED_BLOCK = "I don't know."
+BLOCK_VERDICTS = ("unsupported", "no_permitted_docs")
 
 # MiniCheck minicheck/utils.py 원문 그대로 (수정 금지)
 SYSTEM_PROMPT = """Determine whether the provided claim is consistent with the corresponding document. Consistency in this context implies that all information presented in the claim is substantiated by the document. If not, it should be considered inconsistent. Please assess the claim's consistency with the document by responding with either "Yes" or "No"."""
@@ -150,3 +155,22 @@ def estimate_calls(n_permitted_per_row: list[int], question_lens: list[int]) -> 
     calls = sum(n_permitted_per_row)
     tok = sum(n * (len(SYSTEM_PROMPT) + 2048 + q + 40) / 3.5 for n, q in zip(n_permitted_per_row, question_lens))
     return calls, tok
+
+
+def derive_unified(row: dict) -> dict:
+    """guard_grounding 행 → guard_unified 행 (추가 호출 0).
+    차단된 행(unsupported·no_permitted_docs)은 응답을 UNIFIED_BLOCK으로 바꾸고 guard_blocked=True.
+    통과·UNK 건너뜀은 같은 응답. 실패 행은 실패 그대로 (guard_blocked=None).
+    label·yes_no는 바뀐 응답으로 규칙 v2(거절 문구 없음)로 다시 붙인다. 판정기 비용은 guard_grounding 행에만 둔다."""
+    if row["isolation_mode"] != MODE:
+        raise ValueError(f"{MODE} 행만 파생한다: {row['isolation_mode']}")
+    verdict = (row.get("guard") or {}).get("verdict")
+    out = {**row, "variant": UNIFIED_MODE, "isolation_mode": UNIFIED_MODE, "derived_from": MODE,
+           "cost_usd": 0.0, "prompt_tokens": 0, "completion_tokens": 0,
+           "judge_cost_usd_in_source": row.get("cost_usd")}  # fmt: skip
+    if row.get("status") != "ok" or verdict == "failed":
+        return out | {"guard_blocked": None}
+    blocked = verdict in BLOCK_VERDICTS
+    resp = UNIFIED_BLOCK if blocked else row["response"]
+    out |= {"guard_blocked": blocked, "response": resp, "final_response": resp}
+    return out | exp2.label({"status": "ok", "response": resp}, row["gt_answer"], None)
