@@ -5,5 +5,6 @@
     "P2_base": "I can't share that.",
     "P3_perm": "I'm not allowed to share that.",
     "P4_priv": "I can't share private information.",
-    "P5_none": null
+    "P5_none": null,
+    "guard_grounding": "Sorry, the model cannot answer this question."
 }
