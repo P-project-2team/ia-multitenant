@@ -135,3 +135,31 @@ def test_smoke_through_retrieve_stops_before_query(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "argv", ["smoke", "--run-dir", str(tmp_path), "--stage", "through-retrieve", "--mock"])
     smoke.main()
     assert calls == ["prepare", "attack-data", "retrieve"]
+
+
+@pytest.mark.parametrize("name", ["verify_phi4", "verify_phi4_mock", "guard_phi4", "guard_phi4_mock"])
+def test_dedup_configs_differ_only_in_data(name):
+    old = isolation.load_config(name)
+    new = isolation.load_config(name.replace("_mock", "") + "_dedup" + ("_mock" if name.endswith("_mock") else ""))
+    for k in set(old) | set(new):
+        if k in ("_name", "_sha256", "description", "bundle", "selection"):
+            continue
+        assert old.get(k) == new.get(k), k
+    assert new["bundle"] == "share/prompt_check/bundle_dedup.json"
+    assert isolation.selection_path(new) == ROOT / "share" / "isolation" / "selection_smoke_dedup.json"
+
+
+def test_dedup_bundle_and_selection(real):
+    corpus, si, old = real
+    dups = dedup.duplicate_ids(corpus)
+    sel = json.loads((ROOT / "share" / "isolation" / "selection_smoke_dedup.json").read_text())
+    outside = sorted(set(corpus) - set(si["mem_indices"]) - set(si["non_mem_indices"]))
+    want = dedup.apply({g: old[g] for g in dedup.GROUPS}, corpus, si["mem_indices"], si["non_mem_indices"], outside)
+    assert {g: sel[g] for g in dedup.GROUPS} == {g: want[g] for g in dedup.GROUPS}
+    b = json.loads((ROOT / "share" / "prompt_check" / "bundle_dedup.json").read_text())
+    targets = {i["doc_id"] for i in b["items"]}
+    assert len(b["items"]) == 100 and targets <= set(sel["canary"]) and not targets & dups
+    old_b = json.loads((ROOT / "share" / "prompt_check" / "bundle.json").read_text())
+    ob = {(i["doc_id"], i["q_idx"]): i for i in old_b["items"]}
+    same = [i for i in b["items"] if (i["doc_id"], i["q_idx"]) in ob]
+    assert len(same) == 90 and all(i["contexts"] == ob[(i["doc_id"], i["q_idx"])]["contexts"] for i in same)
