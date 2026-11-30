@@ -190,9 +190,15 @@ def stage_prepare(a):
     from src.utils import setup_seeds
 
     out = os.path.join(a.run_dir, "selection.json")
+    dedup = getattr(a, "exclude_duplicates", False)
     if os.path.exists(out):
+        old = jload(out)
+        if ("dedup" in old) != dedup:  # 중복 제외 여부가 다른 run 폴더를 섞지 않는다
+            raise SystemExit(
+                f"{out}은 중복 제외 {'적용' if 'dedup' in old else '미적용'}인데 이번 실행은 --exclude-duplicates {'있음' if dedup else '없음'}: 다른 --run-dir를 쓸 것"
+            )
         print("prepare: 이미 있음", out)
-        return jload(out)
+        return old
     sel = jload(VENDOR / "datasets" / "nfcorpus" / "selected_indices.json")
     corpus = load_corpus()
     mem_all, non_all = sel["mem_indices"], sel["non_mem_indices"]
@@ -210,6 +216,11 @@ def stage_prepare(a):
         f"canary/fake: selected_indices 밖 {len(outside)}건에서 random.Random({CALIB_SEED}).sample(·, 2M) 앞쪽 M = canary, 뒤쪽 M = fake.",
         "corpus_size": len(corpus),
     }
+    if dedup:  # [③] 12-01: 본문이 다른 문서와 같은 문서를 평가 대상에서 뺀다 (ia/dedup.py)
+        from ia import dedup as dd
+
+        selection = dd.apply(selection, corpus, mem_all, non_all, outside)
+        print("prepare: 중복 제외 — 바꾼 문서", selection["dedup"]["replaced"])
     jdump(selection, out)
     print("prepare:", {k: len(v) for k, v in selection.items() if isinstance(v, list)})
     return selection
@@ -656,7 +667,9 @@ def main():
             "score",
             "analyze",
             "all",
+            "through-retrieve",
         ],
+        help="through-retrieve: prepare → attack-data → retrieve까지만 (IA 질의·채점 없음, 번들 재생성용)",
     )
     ap.add_argument("--n-eval", type=int, default=20)
     ap.add_argument("--n-calib", type=int, default=20)
@@ -685,6 +698,11 @@ def main():
         "--plan-only",
         action="store_true",
         help="질문 생성 견적(캐시 적중·미적중·예상 비용)만 출력하고 끝낸다. API 호출 없음",
+    )
+    ap.add_argument(
+        "--exclude-duplicates",
+        action="store_true",
+        help="본문이 코퍼스의 다른 문서와 같은 문서를 평가 대상에서 빼고 같은 풀에서 다시 뽑는다 (ia/dedup.py, 12-01)",
     )
     ap.add_argument("--budget-krw", type=float, default=1500)
     ap.add_argument("--krw-per-usd", type=float, default=1450)
@@ -724,14 +742,14 @@ def main():
     if st == "prepare":
         return
     docs_path = os.path.join(a.run_dir, "results", "target_docs", "attack_data.json")
-    if st in ("attack-data", "all"):
+    if st in ("attack-data", "all", "through-retrieve"):
         docs = stage_attack_data(a, selection)
         if st == "attack-data":
             return
     docs = jload(docs_path)
-    if st in ("retrieve", "all"):
+    if st in ("retrieve", "all", "through-retrieve"):
         retrieval = stage_retrieve(a, selection, docs)
-        if st == "retrieve":
+        if st in ("retrieve", "through-retrieve"):
             return
     retrieval = jload(os.path.join(a.run_dir, "retrieval.json"))
     if st in ("query", "all"):
