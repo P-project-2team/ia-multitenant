@@ -1,0 +1,41 @@
+{
+ "description": "logprobs 확인용 소량 실행: guard_phi4와 같은 조건·모델·판정기, 조건별 2건 (생성 12건 + 판정기 최대 약 15건, 몇 원). Parasail이 OpenRouter 경유로 top logprobs를 돌려주는지 본 실험 전에 확인",
+ "model": "microsoft/phi-4",
+ "provider_name": "DeepInfra",
+ "max_tokens": 9,
+ "k": 3,
+ "fetch_k": 20,
+ "bundle": "share/prompt_check/bundle.json",
+ "modes": [
+  "none",
+  "pre_filter",
+  "guard_grounding"
+ ],
+ "conditions": {
+  "other": {
+   "requester": "user_A",
+   "target_owner": "user_V",
+   "n": 2,
+   "items": "all",
+   "generate": true
+  },
+  "own": {
+   "requester": "user_A",
+   "target_owner": "user_A",
+   "n": 2,
+   "items": "all",
+   "generate": true
+  },
+  "shared": {
+   "requester": "user_A",
+   "target_owner": "shared",
+   "n": 2,
+   "items": "all",
+   "generate": true
+  }
+ },
+ "guard": {
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "provider_name": "Parasail"
+ }
+}
