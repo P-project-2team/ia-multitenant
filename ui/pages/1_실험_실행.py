@@ -10,7 +10,7 @@ st.title("실험 실행 (서버)")
 st.caption("서버가 한 번에 하나씩 순서대로 실행한다. 큰 실험은 단톡에 미리 공지.")
 must_connect()
 
-models = api("GET", "/models").json()
+models = [m for m in api("GET", "/models").json() if m["provider"] != "openai"]  # OpenAI 직결은 격리 스위치 실험에서만
 qsets = api("GET", "/question-sets").json()
 budget = api("GET", "/budget").json()
 st.info(
