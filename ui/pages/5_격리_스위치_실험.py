@@ -41,7 +41,7 @@ DEFAULT = "(설정 파일의 모델 그대로)"
 labels = {DEFAULT: DEFAULT} | {
     m["id"]: ("💳 " if m["paid"] else "🖥️ ")
     + m["model"]
-    + (" (OpenRouter, 유료)" if m["paid"] else " (서버 Ollama, 무료)")
+    + {"openai": " (OpenAI 직결, 유료)", "openrouter": " (OpenRouter, 유료)"}.get(m["provider"], " (서버 Ollama, 무료)")
     for m in all_models
 }
 if cfg.get("mock"):
@@ -49,7 +49,7 @@ if cfg.get("mock"):
     gen = DEFAULT
 else:
     gen = st.selectbox(
-        "생성 모델 — 🖥️ 서버 Ollama(무료) · 💳 OpenRouter(유료)",
+        "생성 모델 — 🖥️ 서버 Ollama(무료) · 💳 OpenRouter·OpenAI 직결(유료)",
         list(labels),
         format_func=labels.get,
         help="모드·조건·문항·k·max_tokens는 설정 파일 그대로이고 생성 모델만 바뀐다. 명세 7절 검증은 설정 기본(Phi-4 DeepInfra bf16).",

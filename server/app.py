@@ -30,7 +30,7 @@ from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent.parent
 RUNS = Path(os.environ.get("IA_RUNS_DIR", ROOT / "runs"))
-MODEL_DIRS = ("ollama", "openrouter")
+MODEL_DIRS = ("ollama", "openrouter", "openai")  # openai = OpenAI API 직결 (격리 스위치 실험에서만 쓴다)
 QSETS = (
     ROOT / "data" / "question_sets"
 )  # 미리 만들어 둔 질문·정답·검색 결과 (모델과 무관, 같은 질문으로 모델만 바꿔 비교)
@@ -150,6 +150,7 @@ def ollama_installed() -> set[str] | None:
 def list_models() -> list[dict]:
     installed = ollama_installed()
     or_key = env_has("OPENROUTER_API_KEY")
+    oa_key = env_has("OPENAI_API_KEY")
     out = []
     for sub in MODEL_DIRS:
         for f in sorted((ROOT / "configs" / "models" / sub).glob("*.json")):
@@ -162,6 +163,9 @@ def list_models() -> list[dict]:
                     if ok
                     else ("Ollama 꺼짐" if installed is None else "모델 미설치")
                 )
+            elif sub == "openai":
+                ok = oa_key
+                why = None if ok else "OPENAI_API_KEY 없음"
             else:
                 ok = or_key
                 why = None if ok else "OPENROUTER_API_KEY 없음"
@@ -335,6 +339,8 @@ def create_run(
     m = by_id.get(req.generator)
     if m is None:
         raise HTTPException(422, f"모르는 generator: {req.generator} (GET /models)")
+    if m["provider"] == "openai":  # OpenAI 직결은 격리 스위치 실험(/isolation-runs)에서만 지원한다
+        raise HTTPException(422, f"{req.generator}는 격리 스위치 실험에서만 쓸 수 있음 (POST /isolation-runs)")
     if not req.mock and not m["available"]:
         raise HTTPException(409, f"{req.generator} 쓸 수 없음: {m['reason']}")
     if not req.mock and today_spent_krw() >= DAILY_CAP_KRW:
@@ -658,11 +664,17 @@ class IsolationRequest(BaseModel):
 
 
 def iso_endpoint(cfg: dict) -> dict | None:
-    """고정할 OpenRouter 업체와 단가 (공개 목록, 키·LLM 호출 없음). mock·Ollama는 None."""
+    """고정할 OpenRouter 업체와 단가 (공개 목록, 키·LLM 호출 없음). mock·Ollama는 None.
+    OpenAI 직결(engine=openai)은 업체 고정이 없고 단가표(isolation.OPENAI_PRICES)를 쓴다."""
     from ia import isolation
 
     if cfg.get("mock") or cfg.get("engine") == "ollama":
         return None
+    if cfg.get("engine") == "openai":
+        if cfg["model"] not in isolation.OPENAI_PRICES:
+            raise SystemExit(f"OpenAI 단가표에 없는 모델: {cfg['model']}")
+        return {"provider_name": "openai (직결)", "provider_tag": None, "quantization": None, "bf16": False,
+                "prices_usd_per_token": list(isolation.OPENAI_PRICES[cfg["model"]])}  # fmt: skip
     ep, _ = isolation.endpoint(cfg)
     return {"provider_name": ep["provider_name"], "provider_tag": ep["tag"], "quantization": ep.get("quantization"),
             "bf16": (ep.get("quantization") or "").lower() == "bf16",
@@ -728,8 +740,9 @@ def create_isolation_run(
     if req.dry_run:
         return JSONResponse({"dry_run": True, "estimate": est}, status_code=200)
     if not cfg.get("mock") and cfg.get("engine") != "ollama":
-        if not env_has("OPENROUTER_API_KEY"):
-            raise HTTPException(409, "OPENROUTER_API_KEY 없음")
+        key = "OPENAI_API_KEY" if cfg.get("engine") == "openai" else "OPENROUTER_API_KEY"
+        if not env_has(key):
+            raise HTTPException(409, f"{key} 없음")
         if today_spent_krw() + (est["est_krw"] or 0) > DAILY_CAP_KRW:
             raise HTTPException(429, "오늘 비용 상한을 넘을 수 있습니다. 은상에게 연락하세요")
         require_admin(est["est_krw"], req.admin_password)

@@ -69,7 +69,7 @@ def test_require_admin_without_server_password(server, monkeypatch):
 def test_models_mark_paid(server, monkeypatch):
     monkeypatch.setattr(server, "ollama_installed", lambda: set())
     ms = server.list_models()
-    assert all(m["paid"] == (m["provider"] == "openrouter") for m in ms)
+    assert all(m["paid"] == (m["provider"] in ("openrouter", "openai")) for m in ms)
     assert any(m["paid"] for m in ms)
 
 
