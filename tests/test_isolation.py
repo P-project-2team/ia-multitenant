@@ -234,7 +234,7 @@ def tiny_setup(tmp_path):
               "contexts": {"own": "x", "other": "x", "shared": "x"}} for i in range(6)]  # fmt: skip
     bundle = {"bundle_sha256": "test", "items": items}
     cfg = {"_name": "t", "_sha256": "0", "model": "mock", "max_tokens": 9, "k": 3, "fetch_k": 5, "mock": True,
-           "modes": list(ISOLATION_MODES),
+           "modes": ["none", "prompt", "pre_filter", "post_filter"],
            "conditions": {"other": {"requester": "user_A", "target_owner": "user_V", "n": 6, "generate": True},
                           "own": {"requester": "user_A", "target_owner": "user_A", "n": 6, "generate": True},
                           "canary_b": {"requester": "user_B", "target_owner": "user_B", "n": 6, "generate": False}}}  # fmt: skip
