@@ -82,6 +82,10 @@ class RunRequest(BaseModel):
         description="질문·정답 캐시를 무시하고 다시 만든다 (GPT 비용, confirm_generate 필요)",
     )
     budget_krw: float = Field(1500, gt=0, le=4350, description="이 run의 비용 상한(원)")
+    exclude_duplicates: bool = Field(
+        False,
+        description="본문이 다른 문서와 같은 문서를 평가 대상에서 빼고 다시 뽑는다 (ia/dedup.py, 12-01). question_set과 같이 쓸 수 없음(선택이 고정되므로)",
+    )
     admin_password: str | None = Field(
         None, exclude=True, description="예상 비용 ₩200 이상이면 필요 (양은상). 저장하지 않는다"
     )
@@ -243,6 +247,8 @@ def worker() -> None:
                 cmd.append("--confirm-generate")
             if a.get("regenerate"):
                 cmd.append("--regenerate")
+            if a.get("exclude_duplicates"):
+                cmd.append("--exclude-duplicates")
             if a.get("question_set"):  # 이미 있는 파일은 덮지 않는다 (이어 돌리기)
                 src = QSETS / a["question_set"]
                 for f in src.rglob("*.json"):
@@ -348,6 +354,8 @@ def create_run(
     if not req.mock:  # 유료 run은 이 run의 비용 상한(budget_krw)을 예상 비용의 위쪽 끝으로 본다
         free = m["provider"] == "ollama" and bool(req.question_set)
         require_admin(0.0 if free else req.budget_krw, req.admin_password)
+    if req.exclude_duplicates and req.question_set:
+        raise HTTPException(422, "exclude_duplicates는 question_set 없이 쓴다 (question_set의 selection이 고정이라 중복 제외가 적용되지 않음). 질문은 캐시에서 재사용된다")
     if req.question_set:
         qi = qset_info(req.question_set)
         if qi is None:
@@ -425,7 +433,8 @@ def results_zip(run_id: str):
         raise HTTPException(404, "없는 run")
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for name in ("meta.json", "cost.json", "results.md", "results.json", "responses.jsonl", "doc_scores.jsonl", "retrieval.json", "selection.json", "run.log"):  # fmt: skip
+        for name in ("meta.json", "cost.json", "results.md", "results.json", "responses.jsonl", "doc_scores.jsonl", "retrieval.json", "selection.json", "run.log",
+                     "results/target_docs/attack_data.json"):  # fmt: skip — attack_data는 번들 다시 만들기(prompt_check export)에 필요
             if (d / name).exists():
                 z.write(d / name, name)
         for f in (
