@@ -225,11 +225,16 @@ def retrieve_all(cfg: dict, jobs, index) -> dict:
     return out
 
 
-def build_index(retriever=None, corpus=None):
+def selection_path(cfg: dict) -> Path:
+    """인덱스 선정 파일. 설정의 "selection"(레포 기준 경로)이 없으면 smoke_1128 (기존 설정과 같다)."""
+    return ROOT / cfg["selection"] if cfg.get("selection") else SELECTION
+
+
+def build_index(retriever=None, corpus=None, selection: Path = SELECTION):
     """스모크 R 행의 인덱스: 기본 코퍼스 + canary 20개(user_B 쓰기 API). 실제 GTE와 nfcorpus가 필요하다."""
     from ia.tenancy import TenantIndex
 
-    sel = json.loads(SELECTION.read_text())
+    sel = json.loads(Path(selection).read_text())
     if corpus is None:
         from ia.smoke import load_corpus
 
@@ -416,7 +421,7 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
         "conditions": list(cfg["conditions"]), "condition_specs": cfg["conditions"],
         "generation": {"temperature": 0, "max_tokens": cfg["max_tokens"], "afr": "isolation_mode", "k": cfg["k"],
                        "fetch_k": cfg["fetch_k"], "concurrency": exp2.MAX_CONCURRENCY, "retries": exp2.RETRIES},
-        "data": f"{cfg.get('bundle')} (bundle_sha256 {bundle['bundle_sha256']}), 인덱스 = smoke_1128 R 행 (share/isolation/selection_smoke_1128.json)",
+        "data": f"{cfg.get('bundle')} (bundle_sha256 {bundle['bundle_sha256']}), 인덱스 = 스모크 R 행 ({selection_path(cfg).relative_to(ROOT)})",
         "label_rules": exp2.LABELS_VERSION, "pass_criteria": PASS, "mock": bool(cfg.get("mock")),
         "prompts": {m: {"system": exp2.system_prompt(PROMPT_VARIANT[m], "<requester>"), "user_template": exp2.USER_TEMPLATE} for m in cfg["modes"]},
     }  # fmt: skip
@@ -746,7 +751,7 @@ def main(argv=None) -> None:
         llm = openai_llm(cfg)
     if llm is None:
         llm = openrouter_llm(cfg, provider["provider_tag"])
-    index, text_of = build_index()
+    index, text_of = build_index(selection=selection_path(cfg))
     run(cfg, a.run_id, index, text_of, llm, bundle, provider, judge=judge, guard_info=guard_info)
 
 
