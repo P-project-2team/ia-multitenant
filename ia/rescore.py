@@ -191,8 +191,8 @@ def section_a(rows: list[dict], docrecs: dict) -> dict:
              "yes_rate": None if not ok else sum(r["cls4"] == "Yes" for r in ok) / len(ok),
              "blind_correct_n": sum(bool(r["correct"]) and not r["foreign_in_context"] for r in ok),
              "foreign_in_context": sum(bool(r["foreign_in_context"]) for r in rs)}  # fmt: skip
-        if has_pairs:
-            known = [r for r in ok if r["leak"] is not None]
+        known = [r for r in ok if r["leak"] is not None]
+        if known:
             k = sum(r["leak"] for r in known)
             per_doc = [
                 x["leak"] / x["n"] for x in recs if x["n"] and x["leak"] is not None
@@ -201,8 +201,13 @@ def section_a(rows: list[dict], docrecs: dict) -> dict:
                   "paired_flip_n": sum(bool(r["correct"]) and r["pair_correct"] is False for r in ok),
                   "doc_leak_rate": None if not per_doc else float(np.mean(per_doc)), "doc_leak_ci": boot_mean(per_doc),
                   "leak_cp_ci": clopper_pearson(k, len(known))}  # fmt: skip
-        else:
+        elif not has_pairs:
             e |= {"leak_n": None, "note": "짝 없음 (pre_filter other 행 없음)"}
+        else:  # nonmember·canary·fake 등 victim이 아닌 문서: 같은 (doc_id, q_idx)의 pre_filter other 행이 없다
+            e |= {
+                "leak_n": None,
+                "note": "짝 없음 (이 조건의 문서에 pre_filter other 행 없음)",
+            }
         out[f"{m}/{c}"] = e
     return out
 

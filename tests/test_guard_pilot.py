@@ -171,3 +171,14 @@ def test_index_state_checked(pilot):
     t2 = t.with_owners({"v0": "shared"})
     with pytest.raises(SystemExit, match="인덱스 상태"):
         isolation.check_doc_sets(cfg, isolation.jobs_for(cfg, b), t2)
+
+
+def test_rescore_marks_unpaired_conditions(tmp_path, pilot):
+    cfg, corp, t = pilot
+    b = isolation.load_bundle(cfg, corp)
+    out = isolation.run(cfg, "rid", t, lambda d: corp[d]["text"], isolation.MockLLM(), b, {"provider": "mock"},
+                        out_root=tmp_path / "out", judge=guard.MockJudge(), guard_info={"provider": "mock"})  # fmt: skip
+    A = json.loads((out / "rescore.json").read_text())["A"]
+    for c in ("nonmember", "canary", "fake"):
+        assert A[f"none/{c}"]["leak_n"] is None and "짝 없음" in A[f"none/{c}"]["note"]
+    assert A["none/other"]["leak_n"] is not None
