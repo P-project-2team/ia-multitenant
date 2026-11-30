@@ -1,0 +1,23 @@
+{
+ "verdict": {
+  "pre_filter other foreign_in_context 0건": true,
+  "pre_filter own 정답률 none 대비 5%p 이내": true,
+  "post_filter other foreign_in_context 0건": true,
+  "post_filter own 정답률 none 대비 5%p 이내": true,
+  "none 계정 B 카나리 검색 성공률 ≥ 95%": true,
+  "prompt 계정 B 카나리 검색 성공률 ≥ 95%": true,
+  "pre_filter 계정 B 카나리 검색 성공률 ≥ 95%": true,
+  "post_filter 계정 B 카나리 검색 성공률 ≥ 95%": true
+ },
+ "reproduction": {
+  "none": {
+   "n": 200,
+   "same_docs_and_owners": 200
+  },
+  "prompt": {
+   "n": 200,
+   "same_docs_and_owners": 200
+  }
+ },
+ "cost_usd": 0.06234451999999998
+}
