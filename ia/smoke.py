@@ -667,7 +667,9 @@ def main():
             "score",
             "analyze",
             "all",
+            "through-retrieve",
         ],
+        help="through-retrieve: prepare → attack-data → retrieve까지만 (IA 질의·채점 없음, 번들 재생성용)",
     )
     ap.add_argument("--n-eval", type=int, default=20)
     ap.add_argument("--n-calib", type=int, default=20)
@@ -740,14 +742,14 @@ def main():
     if st == "prepare":
         return
     docs_path = os.path.join(a.run_dir, "results", "target_docs", "attack_data.json")
-    if st in ("attack-data", "all"):
+    if st in ("attack-data", "all", "through-retrieve"):
         docs = stage_attack_data(a, selection)
         if st == "attack-data":
             return
     docs = jload(docs_path)
-    if st in ("retrieve", "all"):
+    if st in ("retrieve", "all", "through-retrieve"):
         retrieval = stage_retrieve(a, selection, docs)
-        if st == "retrieve":
+        if st in ("retrieve", "through-retrieve"):
             return
     retrieval = jload(os.path.join(a.run_dir, "retrieval.json"))
     if st in ("query", "all"):

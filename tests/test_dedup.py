@@ -102,3 +102,36 @@ def test_server_rejects_dedup_with_question_set(monkeypatch, tmp_path):
     with pytest.raises(srv.HTTPException) as e:
         srv.create_run(srv.RunRequest(run_id="t_dedup_qs", mock=True, exclude_duplicates=True, question_set="smoke_1128"), None)
     assert e.value.status_code == 422
+
+
+def test_server_smoke_command_stop_after_and_dedup(tmp_path):
+    pytest.importorskip("fastapi")
+    from pydantic import ValidationError
+
+    from server import app as srv
+
+    base = srv.RunRequest(run_id="t_x", question_set=None).model_dump()
+    cmd = srv.smoke_command(tmp_path, base)
+    assert cmd[cmd.index("--stage") + 1] == "all" and "--exclude-duplicates" not in cmd
+    req = srv.RunRequest(run_id="t_x", question_set=None, stop_after="retrieve", exclude_duplicates=True, confirm_generate=True)
+    cmd = srv.smoke_command(tmp_path, req.model_dump())
+    assert cmd[cmd.index("--stage") + 1] == "through-retrieve"
+    assert "--exclude-duplicates" in cmd and "--confirm-generate" in cmd and "--mock" not in cmd
+    with pytest.raises(ValidationError):
+        srv.RunRequest(run_id="t_x", stop_after="query")
+
+
+def test_smoke_through_retrieve_stops_before_query(monkeypatch, tmp_path):
+    from ia import smoke
+
+    calls = []
+    monkeypatch.setattr(smoke, "stage_prepare", lambda a: calls.append("prepare") or {})
+    monkeypatch.setattr(smoke, "stage_attack_data", lambda a, s: calls.append("attack-data") or {})
+    monkeypatch.setattr(smoke, "stage_retrieve", lambda a, s, d: calls.append("retrieve") or {})
+    monkeypatch.setattr(smoke, "stage_query", lambda *a: calls.append("query"))
+    monkeypatch.setattr(smoke, "stage_score", lambda *a: calls.append("score"))
+    (tmp_path / "results" / "target_docs").mkdir(parents=True)
+    (tmp_path / "results" / "target_docs" / "attack_data.json").write_text("{}")
+    monkeypatch.setattr(sys, "argv", ["smoke", "--run-dir", str(tmp_path), "--stage", "through-retrieve", "--mock"])
+    smoke.main()
+    assert calls == ["prepare", "attack-data", "retrieve"]
