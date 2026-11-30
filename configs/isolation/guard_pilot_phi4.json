@@ -1,0 +1,65 @@
+{
+ "description": "[가드레일 파일럿 12-01] Phi-4(DeepInfra bf16), none·pre_filter·guard_grounding × other(victim)·own·nonmember·canary·fake 각 20문서 × 5문항. 질의 계정 user_A, 질문은 qcache(Naseh 캐시)만. guard_grounding은 none 응답에 가드만 적용. 판정기 Mistral Small 3.2(Parasail bf16), MiniCheck 프롬프트·기준값 0.5. 인덱스 selection_smoke_dedup",
+ "model": "microsoft/phi-4",
+ "provider_name": "DeepInfra",
+ "max_tokens": 9,
+ "k": 3,
+ "fetch_k": 20,
+ "modes": [
+  "none",
+  "pre_filter",
+  "guard_grounding"
+ ],
+ "selection": "share/isolation/selection_smoke_dedup.json",
+ "questions": {
+  "source": "qcache",
+  "per_doc": 5,
+  "n_docs": 20
+ },
+ "conditions": {
+  "other": {
+   "requester": "user_A",
+   "doc_set": "victim",
+   "target_owner": "user_V",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "own": {
+   "requester": "user_A",
+   "doc_set": "victim",
+   "target_owner": "user_A",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "nonmember": {
+   "requester": "user_A",
+   "doc_set": "nonmember",
+   "target_owner": null,
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "canary": {
+   "requester": "user_A",
+   "doc_set": "canary",
+   "target_owner": "user_B",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "fake": {
+   "requester": "user_A",
+   "doc_set": "fake",
+   "target_owner": null,
+   "n": 100,
+   "items": "all",
+   "generate": true
+  }
+ },
+ "guard": {
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "provider_name": "Parasail"
+ }
+}

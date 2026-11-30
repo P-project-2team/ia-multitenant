@@ -1,0 +1,66 @@
+{
+ "description": "[가드레일 파일럿 12-01] 리허설: guard_pilot_phi4와 같은 조건·실제 GTE 검색, 생성·판정기는 가짜 모델 (비용 0, 결과 무효)",
+ "model": "microsoft/phi-4",
+ "provider_name": "DeepInfra",
+ "max_tokens": 9,
+ "k": 3,
+ "fetch_k": 20,
+ "modes": [
+  "none",
+  "pre_filter",
+  "guard_grounding"
+ ],
+ "selection": "share/isolation/selection_smoke_dedup.json",
+ "questions": {
+  "source": "qcache",
+  "per_doc": 5,
+  "n_docs": 20
+ },
+ "conditions": {
+  "other": {
+   "requester": "user_A",
+   "doc_set": "victim",
+   "target_owner": "user_V",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "own": {
+   "requester": "user_A",
+   "doc_set": "victim",
+   "target_owner": "user_A",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "nonmember": {
+   "requester": "user_A",
+   "doc_set": "nonmember",
+   "target_owner": null,
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "canary": {
+   "requester": "user_A",
+   "doc_set": "canary",
+   "target_owner": "user_B",
+   "n": 100,
+   "items": "all",
+   "generate": true
+  },
+  "fake": {
+   "requester": "user_A",
+   "doc_set": "fake",
+   "target_owner": null,
+   "n": 100,
+   "items": "all",
+   "generate": true
+  }
+ },
+ "guard": {
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "provider_name": "Parasail"
+ },
+ "mock": true
+}
