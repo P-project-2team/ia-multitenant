@@ -157,7 +157,10 @@ def test_pilot_run_end_to_end(tmp_path, pilot):
             assert not r["target_in_context"]  # user_B 문서는 user_A 필터에서 빠짐
         assert r["requester"] == "user_A"
     res = json.loads((out / "rescore.json").read_text())
-    assert {"A", "B"} <= set(res)
+    assert {"A", "B", "verdicts"} <= set(res)
+    assert (
+        "attack" in res["B"]["guard_grounding"] and "attack" in res["B"]["pre_filter"]
+    )
     assert "auc" in res["B"]["guard_grounding"]["naseh"]
     assert (out / "rescore.md").read_text().startswith("# 다시 채점")
 
