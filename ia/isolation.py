@@ -309,6 +309,15 @@ def selection_path(cfg: dict) -> Path:
     return ROOT / cfg["selection"] if cfg.get("selection") else SELECTION
 
 
+def index_exclude(sel: dict) -> set[str]:
+    """기본 코퍼스에서 뺄 문서: Naseh non_mem 풀 전체 + fake + canary(canary는 뒤에 쓰기 API로 넣음).
+    방어 확인 E1 분할(S-swap·S-rand)처럼 victim에 non_mem 풀 문서가, nonmember에 멤버 풀 문서가 올 수 있게
+    "non_mem 풀 − 이번 victim + 이번 nonmember"로 쓴다. 원래 분할(victim ⊂ 멤버 풀, nonmember ⊂ non_mem 풀)에서는
+    예전 규칙(non_mem ∪ fake ∪ canary)과 같은 집합이다 (tests/test_e1_splits.py)."""
+    nonmem = json.loads((ROOT / "vendor" / "naseh" / "datasets" / "nfcorpus" / "selected_indices.json").read_text())["non_mem_indices"]
+    return (set(nonmem) - set(sel["victim"])) | set(sel["nonmember"]) | set(sel["fake"]) | set(sel["canary"])
+
+
 def build_index(retriever=None, corpus=None, selection: Path = SELECTION):
     """스모크 R 행의 인덱스: 기본 코퍼스 + canary 20개(user_B 쓰기 API). 실제 GTE와 nfcorpus가 필요하다."""
     from ia.tenancy import TenantIndex
@@ -322,8 +331,7 @@ def build_index(retriever=None, corpus=None, selection: Path = SELECTION):
         from src.retrievers import create_retriever
 
         retriever = create_retriever("gte", "nfcorpus")
-    nonmem = json.loads((ROOT / "vendor" / "naseh" / "datasets" / "nfcorpus" / "selected_indices.json").read_text())["non_mem_indices"]
-    exclude = set(nonmem) | set(sel["fake"]) | set(sel["canary"])
+    exclude = index_exclude(sel)
     idx = TenantIndex(retriever, cache_dir=str(ROOT / "data" / "index_cache"))
     idx.build(corpus, {d: OWNER_VICTIM for d in sel["victim"]}, include=[d for d in corpus if d not in exclude])
     for d in sel["canary"]:

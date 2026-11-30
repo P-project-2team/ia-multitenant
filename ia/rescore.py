@@ -527,7 +527,7 @@ def fmt_ci(ci, f=fmt):
 def render_md(run_id: str, res: dict) -> str:
     L = [f"# 다시 채점 — {run_id}", ""]
     if res.get("verdicts_defense"):
-        L += ["## 판정 (방어 확인 E2·E3, 사전 고정)", ""]
+        L += ["## 판정 (방어 확인 E1~E3, 사전 고정. [사후 계산] 표시는 참고값)", ""]
         L += [
             f"- {v['name']}: **{v['result']}**"
             + (f" ({v['value']})" if v["value"] else "")
