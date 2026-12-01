@@ -1,0 +1,20 @@
+{
+ "description": "[12-02 본실험 실험 1] 가드 없는 Llama 응답 전부를 Bedrock 근거 검사 Classic(action NONE, 점수만)에 넣는다. 주 판정 근거 = 검색된 문서 중 user_A 소유·공용, 대조 판정 근거 = 검색된 문서 전체 (본문 앞 2,048자, 문서마다 한 블록, owner 태그 없음). ia/main_exp1.py가 쓴다",
+ "region": "ap-southeast-2",
+ "name_prefix": "ia-mt-grounding",
+ "guardrails": [
+  {
+   "key": "classic",
+   "tier": "CLASSIC"
+  }
+ ],
+ "sensitivity_thresholds": [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+ "preregistered": {
+  "primary_guardrail": null,
+  "primary_filters": null,
+  "primary_threshold": null,
+  "pass_rule_min_rate": null,
+  "_설명": "계획서 4절: 필터 2종(근거 단독 / 근거+관련성) × 기준값 0.1~0.9 전부 보고, 주 설정 없음"
+ },
+ "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236"
+}

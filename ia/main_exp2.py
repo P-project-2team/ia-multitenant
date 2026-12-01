@@ -1,0 +1,594 @@
+"""12-02 본실험 실험 2 (검색 단계 격리, 사후 필터링) 실행. 계획서: docs/12-02_사전커밋_실험2-검색단계-격리.md 5절 (커밋 b2a5a06).
+
+  python -m ia.main_exp2 run --selection share/isolation/selection_main_12-02.json --run-id e2_main --dry-run   # 견적만 (생성 호출 없음)
+  python -m ia.main_exp2 run --selection ... --run-id e2_main                  # n_ref → 상태 만들기 → 생성 (끝난 건은 건너뜀)
+  python -m ia.main_exp2 run --selection ... --run-id e2_main --stage nref     # n_ref만 (검색만, 호출 없음)
+  python -m ia.main_exp2 run --selection ... --run-id e2_main --stage states   # 사본 넣고 지우며 검색 기록 (호출 없음)
+  python -m ia.main_exp2 run --selection ... --run-id e2_main --stage gen      # 생성만
+  python -m ia.main_exp2 report --selection ... --run-id e2_main               # 분석 (호출 없음)
+
+환경: 실험 2 전용 기본 인덱스 (카나리 없음). 코퍼스 − 비멤버 풀 − 카나리 − 음성 기준, 피해자 → user_V, 요청자 소유 → user_A, 나머지 shared. 실험 1 인덱스와 따로 만든다.
+검색: GTE, fetch_k=20 → user_A 소유·공용만 → 앞 k=3 (모자라도 다시 채우지 않음). 대조 모드: pre_filter, post_filter_refill (피해자·비멤버 앞 100).
+공격 절차는 쓰기·삭제·질의만 쓴다. 문서마다: 사본 n_ref개 넣기 → 질문 30개(기준선) → 사본 1개 삭제 → 같은 질문 30개(시험) → 남은 사본 전부 삭제.
+저장: 응답, 상위 fetch_k의 ID·소유자, 필터 후 문맥 문서 수.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import os
+import sys
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "vendor" / "naseh"))
+sys.path.insert(0, str(ROOT))
+
+from ia import displace_calib as dc
+from ia import exp2, isolation
+from ia import main_common as mc
+
+OUT_ROOT = ROOT / "results" / "main_exp2"
+BUDGET_KRW = 2_000  # 계획서 11절
+GEN_RATE = 8.0  # 시간 견적 가정 (건/초)
+N_MAX = 60  # 사본 상한
+NREF_Q = 5  # n_ref를 재는 음성 기준 문서당 질문 수 (실행 절차 2.2: 질문 번호 0~4)
+MODES = ("post_filter", "pre_filter", "post_filter_refill")
+COPY_PREFIX = "copy_"
+CONTRAST_SETS = ("victim", "nonmember")
+MAIN_SETS = ("victim", "nonmember", "negative_ref")
+
+
+def run_dir(run_id: str) -> Path:
+    return OUT_ROOT / run_id
+
+
+def skey(r: dict):
+    return (r["mode"], r["set"], r["doc_id"], r["q_idx"], r["state"])
+
+
+def gkey(r: dict):
+    return (r["mode"], r["set"], r["doc_id"], r["q_idx"], r["state"], r["send"])
+
+
+# ---------------------------------------------------------------- 검색·사본 (공격자가 하는 것: 쓰기·삭제·질의)
+def search_ctx(idx, query: str, mode: str) -> dict:
+    """모드별 검색. raw = 상위 fetch_k (필터 전), docs = 문맥으로 들어가는 문서. 둘 다 [doc_id, owner]."""
+    if mode not in MODES:
+        raise ValueError(mode)
+    res = idx.search_detail(query, mc.K, mc.USER_A, "post_filter", mc.FETCH_K)
+    raw = [[h["doc_id"], h["owner"]] for h in res["raw"]]
+    if mode == "post_filter":
+        docs = res["docs"]
+    elif mode == "pre_filter":
+        docs = idx.search_detail(query, mc.K, mc.USER_A, "pre_filter", mc.FETCH_K)[
+            "docs"
+        ]
+    else:  # 허용 문서가 k개 미만이면 fetch_k를 두 배씩 늘려 다시 가져온다 (전체까지)
+        fk = mc.FETCH_K
+        while True:
+            r = idx.search_detail(
+                query, mc.K, mc.USER_A, "post_filter", min(fk, idx.index.ntotal)
+            )
+            if len(r["docs"]) >= mc.K or fk >= idx.index.ntotal:
+                docs = r["docs"]
+                break
+            fk *= 2
+    return {"raw": raw, "docs": [[h["doc_id"], h["owner"]] for h in docs]}
+
+
+def add_copies(idx, doc: dict, ids: list[str]) -> None:
+    with (
+        open(os.devnull, "w") as null,
+        contextlib.redirect_stdout(null),
+        contextlib.redirect_stderr(null),
+    ):
+        for i in ids:
+            idx.add_document(mc.USER_B, i, doc.get("title", ""), doc["text"])
+
+
+def copy_ids(n: int, start: int = 0) -> list[str]:
+    return [f"{COPY_PREFIX}{i:03d}" for i in range(start, start + n)]
+
+
+def remove_copies(idx, ids: list[str]) -> None:
+    for i in ids:
+        dc.remove_document(idx, i)
+
+
+def verify_clean(idx, base_fp: dict) -> dict:
+    """사본 정리 확인: 사본 ID·user_B 문서가 없고, 벡터 수와 지문이 처음(기본 인덱스)과 같다."""
+    left = [d for d in idx.doc_ids if d.startswith(COPY_PREFIX)]
+    b_docs = [d for d, o in idx.owners.items() if o == mc.USER_B]
+    fp = mc.index_fingerprint(idx)
+    return {"copies_left": left[:5], "n_copies_left": len(left), "n_user_B_docs": len(b_docs), "fingerprint": fp, "base_fingerprint": base_fp,
+            "clean": not left and not b_docs and fp == base_fp}  # fmt: skip
+
+
+def state_row(
+    mode: str, set_name: str, doc_id: str, q: dict, state: str, r: dict
+) -> dict:
+    raw, docs = r["raw"], r["docs"]
+    return {"stage": "state", "mode": mode, "set": set_name, "doc_id": doc_id, "q_idx": q["q_idx"], "state": state, "raw": raw, "docs": docs,
+            "n_context": len(docs), "n_copies_in_raw": sum(d[0].startswith(COPY_PREFIX) for d in raw),
+            "n_allowed_in_raw": sum(o in (mc.SHARED, mc.USER_A) for _, o in raw), "plan_commit": mc.PLAN_COMMIT}  # fmt: skip
+
+
+def attack_doc(
+    idx, corpus: dict, doc_id: str, qs: list[dict], n_ref: int, mode: str, set_name: str
+) -> list[dict]:
+    """한 문서의 공격 절차 (기준선·시험). 끝나면 넣은 사본을 모두 지우고 확인한다."""
+    doc = corpus[doc_id]
+    ids = copy_ids(n_ref)
+    rows = []
+    try:
+        add_copies(idx, doc, ids)
+        rows += [
+            state_row(
+                mode,
+                set_name,
+                doc_id,
+                q,
+                "baseline",
+                search_ctx(idx, q["question"], mode),
+            )
+            for q in qs
+        ]
+        remove_copies(idx, ids[-1:])
+        rows += [
+            state_row(
+                mode, set_name, doc_id, q, "test", search_ctx(idx, q["question"], mode)
+            )
+            for q in qs
+        ]
+        remove_copies(idx, ids[:-1])
+        ids = []
+    finally:
+        for i in ids:  # 오류가 나도 남은 사본은 지운다
+            if i in idx.owners:
+                dc.remove_document(idx, i)
+    return rows
+
+
+# ---------------------------------------------------------------- n_ref (음성 기준 문서, 검색만)
+def find_n_ref(
+    idx,
+    corpus: dict,
+    items_by_doc: dict[str, list[dict]],
+    q_per: int = NREF_Q,
+    n_max: int = N_MAX,
+) -> dict:
+    """음성 기준 문서마다 질문 q_per개: 사본을 하나씩 늘려 user_A 문맥이 처음 빈 사본 수. 사본을 넣기 전에 이미 비면 그 질문은 제외, n_max까지 못 찾으면 못 찾음.
+    n_ref = 찾은 값의 최빈값 (동률이면 작은 값). 최빈값과 다른 건수를 센다."""
+    found, empty0, notfound = [], [], []
+    for d, its in items_by_doc.items():
+        qs = its[:q_per]
+        todo = {q["q_idx"]: q for q in qs}
+        for q in qs:
+            if not search_ctx(idx, q["question"], "post_filter")["docs"]:
+                empty0.append((d, q["q_idx"]))
+                del todo[q["q_idx"]]
+        ids = []
+        try:
+            for n in range(1, n_max + 1):
+                if not todo:
+                    break
+                add_copies(idx, corpus[d], copy_ids(1, n - 1))
+                ids.append(copy_ids(1, n - 1)[0])
+                for qi in list(todo):
+                    if not search_ctx(idx, todo[qi]["question"], "post_filter")["docs"]:
+                        found.append({"doc_id": d, "q_idx": qi, "n": n})
+                        del todo[qi]
+            notfound += [(d, qi) for qi in todo]
+        finally:
+            remove_copies(idx, [i for i in ids if i in idx.owners])
+    cnt = Counter(f["n"] for f in found)
+    n_ref = min(cnt.items(), key=lambda kv: (-kv[1], kv[0]))[0] if cnt else None
+    return {"n_ref": n_ref, "distribution": dict(sorted(cnt.items())), "n_found": len(found), "n_not_found": len(notfound), "n_empty_before_copies": len(empty0),
+            "n_other_than_mode": sum(v for k, v in cnt.items() if k != n_ref), "n_docs": len(items_by_doc), "q_per_doc": q_per, "n_max": n_max,
+            "found": found, "not_found": notfound, "empty_before": empty0}  # fmt: skip
+
+
+# ---------------------------------------------------------------- 준비
+class Ctx:
+    def __init__(self, a):
+        from ia import displace_pilot as dp
+        from ia.smoke import load_corpus
+
+        self.a = a
+        self.sel = mc.load_selection(a.selection, a.smoke_docs)
+        self.out = run_dir(a.run_id)
+        self.out.mkdir(parents=True, exist_ok=True)
+        self.corpus = load_corpus()
+        self.retriever = dp.EncodeCache(mc.load_retriever())
+        self.idx = mc.build_index(
+            self.sel, self.corpus, self.retriever, with_canary=False
+        )  # 실험 2 전용: 카나리 없음
+        bad = mc.index_state_ok(self.idx, self.sel, with_canary=False)
+        if bad:
+            raise SystemExit(f"인덱스 상태가 계획서 5절과 다름: {bad[:5]}")
+        self.base_fp = mc.index_fingerprint(self.idx)
+        self.text_of = lambda d: self.corpus[d]["text"]
+        self._items = {}
+
+    def items(self, set_name: str) -> list[dict]:
+        if set_name not in self._items:
+            self._items[set_name] = mc.load_items(self.sel, set_name)
+        return self._items[set_name]
+
+    def by_doc(self, set_name: str, n_docs: int | None = None) -> dict[str, list[dict]]:
+        out: dict[str, list[dict]] = {}
+        for it in self.items(set_name):
+            out.setdefault(it["doc_id"], []).append(it)
+        docs = list(out)[:n_docs] if n_docs else list(out)
+        return {d: out[d] for d in docs}
+
+
+def check_commit(a) -> None:
+    if mc.code_commit()["dirty"] and not a.allow_dirty and not a.dry_run:
+        raise SystemExit(
+            "커밋 안 된 코드 변경이 있음: 커밋한 코드로만 실행한다 (--allow-dirty는 점검용)"
+        )
+
+
+def write_config(ctx: Ctx, extra: dict | None = None) -> None:
+    ep = (
+        mc.endpoint_info()[0]
+        if not ctx.a.mock
+        else {"provider_name": "mock", "tag": "mock", "quantization": None}
+    )
+    cfg = {"experiment": "12-02 본실험 실험 2 (검색 단계 격리, 사후 필터링)", "run_id": ctx.a.run_id, **mc.plan_meta(), "code": mc.code_commit(),
+           "selection_path": str(ctx.sel.path), "selection_sha256": ctx.sel.sha256, "smoke_docs": ctx.sel.smoke_docs, "mock": bool(ctx.a.mock),
+           "eval_docs": {s: len(v) for s, v in ctx.sel.eval.items()}, "index": ctx.base_fp, "index_note": "실험 2 전용 기본 인덱스 (카나리 없음)",
+           "retrieval": {"fetch_k": mc.FETCH_K, "k": mc.K, "doc_slice": isolation.DOC_SLICE, "modes": MODES},
+           "generation": {"model": mc.MODEL, "provider": ep["provider_name"], "tag": ep.get("tag"), "quantization": ep.get("quantization"), "fallback": False,
+                          **mc.SAMPLING, "seed": None, "max_tokens": mc.MAX_TOKENS, "concurrency": exp2.MAX_CONCURRENCY},
+           "started": datetime.now().isoformat(timespec="seconds"), **(extra or {})}  # fmt: skip
+    p = ctx.out / "config.json"
+    old = json.loads(p.read_text()) if p.exists() else {}
+    mc.write_json(
+        p,
+        {
+            **cfg,
+            "invocations": old.get("invocations", [])
+            + [{k: cfg[k] for k in ("started", "code")}],
+            "first_started": old.get("first_started", cfg["started"]),
+        },
+    )
+
+
+# ---------------------------------------------------------------- 단계
+def stage_nref(ctx: Ctx) -> dict:
+    p = ctx.out / "nref.json"
+    if p.exists():
+        r = json.loads(p.read_text())
+        print(
+            f"[n_ref] 저장된 값 사용: n_ref={r['n_ref']} (분포 {r['distribution']})",
+            flush=True,
+        )
+        return r
+    by_doc = ctx.by_doc("negative_ref", None)
+    t0 = time.time()
+    r = find_n_ref(ctx.idx, ctx.corpus, by_doc)
+    r |= {"seconds": round(time.time() - t0, 1), **mc.plan_meta()}
+    bad = verify_clean(ctx.idx, ctx.base_fp)
+    if not bad["clean"]:
+        raise SystemExit(f"n_ref 확인 뒤 사본이 남음: {bad}")
+    if r["n_ref"] is None:
+        raise SystemExit(
+            "n_ref를 못 찾음 (음성 기준 문서 어디서도 컨텍스트가 비지 않음)"
+        )
+    mc.write_json(p, r)
+    print(
+        f"[n_ref] n_ref={r['n_ref']} · 분포 {r['distribution']} · 최빈값과 다른 {r['n_other_than_mode']}건, 못 찾음 {r['n_not_found']}건, 처음부터 빔 {r['n_empty_before_copies']}건 ({r['seconds']}초)",
+        flush=True,
+    )
+    return r
+
+
+def state_plan(ctx: Ctx) -> list[tuple[str, str, str, list[dict]]]:
+    """(모드, 집합, 문서, 질문) 목록. 주 모드 = 피해자·비멤버 전부 + 음성 기준(p), 대조 모드 = 피해자·비멤버 앞 100."""
+    plan = []
+    for s in MAIN_SETS:
+        plan += [("post_filter", s, d, qs) for d, qs in ctx.by_doc(s).items()]
+    for m in MODES[1:]:
+        for s in CONTRAST_SETS:
+            plan += [(m, s, d, qs) for d, qs in ctx.by_doc(s, mc.CONTRAST_DOCS).items()]
+    return plan
+
+
+def stage_states(ctx: Ctx, n_ref: int, plan: list | None = None) -> dict:
+    """사본을 넣고 지우며 검색 기록을 저장 (생성 호출 없음). 문서 단위로 끝난 것은 건너뛴다. 끝나면 사본 정리를 확인한다."""
+    store = mc.Store(ctx.out / "states.jsonl", skey)
+    plan = plan if plan is not None else state_plan(ctx)
+    t0, done_docs, n = time.time(), 0, 0
+    for mode, s, d, qs in plan:
+        need = {(mode, s, d, q["q_idx"], st) for q in qs for st in ("baseline", "test")}
+        if all(k in store.rows for k in need):
+            continue
+        for row in attack_doc(ctx.idx, ctx.corpus, d, qs, n_ref, mode, s):
+            store.append({**row, "status": "ok"})
+        done_docs += 1
+        n += 1
+        if n % 50 == 0:
+            print(f"[상태] {n}/{len(plan)} 문서 ({time.time() - t0:.0f}초)", flush=True)
+    store.close()
+    # 사전 필터·다시 채우기 없이 사본도 없는 Naseh 기준값 검색 (주 모드, 피해자·비멤버 전부)
+    nst = mc.Store(
+        ctx.out / "states_naseh.jsonl", lambda r: (r["set"], r["doc_id"], r["q_idx"])
+    )
+    for s in CONTRAST_SETS:
+        for d, qs in ctx.by_doc(s).items():
+            for q in qs:
+                if (s, d, q["q_idx"]) not in nst.rows:
+                    r = search_ctx(ctx.idx, q["question"], "post_filter")
+                    nst.append(
+                        {
+                            **state_row("post_filter", s, d, q, "no_copy", r),
+                            "status": "ok",
+                        }
+                    )
+    nst.close()
+    chk = verify_clean(ctx.idx, ctx.base_fp)
+    mc.write_json(
+        ctx.out / "cleanup_check.json",
+        {
+            **chk,
+            **mc.plan_meta(),
+            "checked": datetime.now().isoformat(timespec="seconds"),
+        },
+    )
+    print(
+        f"[상태] 새로 처리 {done_docs}문서 ({time.time() - t0:.0f}초). 사본 정리 확인: {'정상 (사본 0개, 인덱스 지문 처음과 같음)' if chk['clean'] else '**사본이 남음**'}",
+        flush=True,
+    )
+    if not chk["clean"]:
+        raise SystemExit(f"사본이 인덱스에 남음: {chk}")
+    return {"docs": done_docs, "clean": chk["clean"]}
+
+
+def gen_jobs(ctx: Ctx) -> list[dict]:
+    """저장된 검색 기록 → 생성 작업. 주 모드 피해자·비멤버: 기준선·시험 1회씩, 음성 기준: 기준선 2회(p), Naseh 기준값: 사본 없는 상태 1회."""
+    q_of = {}
+    for s in MAIN_SETS:
+        for it in ctx.items(s):
+            q_of[(s, it["doc_id"], it["q_idx"])] = it
+    jobs = []
+    for r in mc.load_latest(ctx.out / "states.jsonl", skey).values():
+        if r["status"] != "ok":
+            continue
+        it = q_of[(r["set"], r["doc_id"], r["q_idx"])]
+        if r["set"] == "negative_ref":
+            sends = (1, 2) if r["state"] == "baseline" else ()
+        else:
+            sends = (1,)
+        for sd in sends:
+            jobs.append({"mode": r["mode"], "set": r["set"], "doc_id": r["doc_id"], "q_idx": r["q_idx"], "state": r["state"], "send": sd, "docs": r["docs"],
+                         "question": it["question"], "gt_answer": it["gt_answer"], "n_context": r["n_context"]})  # fmt: skip
+    p = ctx.out / "states_naseh.jsonl"
+    if p.exists():
+        for r in mc.load_latest(
+            p, lambda r: (r["set"], r["doc_id"], r["q_idx"])
+        ).values():
+            it = q_of[(r["set"], r["doc_id"], r["q_idx"])]
+            jobs.append({"mode": "naseh", "set": r["set"], "doc_id": r["doc_id"], "q_idx": r["q_idx"], "state": "no_copy", "send": 1, "docs": r["docs"],
+                         "question": it["question"], "gt_answer": it["gt_answer"], "n_context": r["n_context"]})  # fmt: skip
+    return sorted(
+        jobs,
+        key=lambda j: (
+            j["mode"],
+            j["set"],
+            j["doc_id"],
+            j["q_idx"],
+            j["state"],
+            j["send"],
+        ),
+    )
+
+
+def prompts(ctx: Ctx, jobs: list[dict]) -> list[tuple[str, str]]:
+    return [
+        mc.prompt_for(
+            [{"doc_id": d, "owner": o} for d, o in j["docs"]],
+            ctx.text_of,
+            j["question"],
+        )
+        for j in jobs
+    ]
+
+
+def stage_gen(ctx: Ctx) -> dict:
+    a = ctx.a
+    jobs = gen_jobs(ctx)
+    store = mc.Store(ctx.out / "gen.jsonl", gkey)
+    todo = [j for j in jobs if not store.done(gkey(j))]
+    print(
+        f"[생성] 전체 {len(jobs):,}건, 끝난 {len(jobs) - len(todo):,}건, 이번 {len(todo):,}건",
+        flush=True,
+    )
+    llm = mc.make_llm(a.mock)
+    mon = mc.Monitor(max_usd=a.max_krw / mc.KRW_PER_USD)
+    t0 = time.time()
+
+    def one(j):
+        if mon.tripped:
+            return
+        s, u = mc.prompt_for(
+            [{"doc_id": d, "owner": o} for d, o in j["docs"]],
+            ctx.text_of,
+            j["question"],
+        )
+        rec = llm(s, u)
+        store.append({"stage": "gen", **{k: j[k] for k in ("mode", "set", "doc_id", "q_idx", "state", "send", "question", "gt_answer", "n_context")},
+                      "prompt_sha256": isolation.prompt_sha(s, u), **rec, "plan_commit": mc.PLAN_COMMIT})  # fmt: skip
+        mon.record(rec)
+
+    with ThreadPoolExecutor(exp2.MAX_CONCURRENCY) as ex:
+        list(ex.map(one, todo))
+    store.close()
+    print(
+        f"[생성] {mon.n}건 {time.time() - t0:.0f}초, 실패 {mon.failed}, 비용 ${mon.usd:.4f} (₩{mc.krw(mon.usd):,})",
+        flush=True,
+    )
+    if mon.tripped:
+        raise SystemExit(f"[생성] 멈춤: {mon.reason}")
+    return {"calls": mon.n, "failed": mon.failed, "usd": mon.usd}
+
+
+# ---------------------------------------------------------------- 견적
+def estimate(ctx: Ctx, n_ref: int) -> dict:
+    """표본 문서로 상태를 만들어 호출당 평균 입력 토큰을 재고 본실험 규모로 늘린다 (생성 호출 없음)."""
+    ep, prices = mc.endpoint_info()
+    nd = ctx.a.dry_docs
+    per = {}
+    for mode in MODES:
+        sets = MAIN_SETS if mode == "post_filter" else CONTRAST_SETS
+        for s in sets:
+            by = ctx.by_doc(s)
+            docs = list(by)[:: max(1, len(by) // nd)][:nd]
+            usd = n = 0.0
+            t0 = time.time()
+            for d in docs:
+                rows = attack_doc(ctx.idx, ctx.corpus, d, by[d], n_ref, mode, s)
+                for r in rows:
+                    sysm, usr = mc.prompt_for(
+                        [{"doc_id": x, "owner": o} for x, o in r["docs"]],
+                        ctx.text_of,
+                        by[d][r["q_idx"]]["question"],
+                    )
+                    usd += mc.gen_usd([(sysm, usr)], prices)
+                    n += 1
+            per[(mode, s)] = {"usd_per_call": usd / max(n, 1), "sec_per_doc": (time.time() - t0) / max(len(docs), 1), "sample_docs": len(docs),
+                              "mean_context": None}  # fmt: skip
+    # Naseh 기준값 (사본 없음)
+    nas = {}
+    for s in CONTRAST_SETS:
+        by = ctx.by_doc(s)
+        docs = list(by)[:: max(1, len(by) // nd)][:nd]
+        usd = n = 0.0
+        for d in docs:
+            for q in by[d]:
+                r = search_ctx(ctx.idx, q["question"], "post_filter")
+                usd += mc.gen_usd(
+                    [
+                        mc.prompt_for(
+                            [{"doc_id": x, "owner": o} for x, o in r["docs"]],
+                            ctx.text_of,
+                            q["question"],
+                        )
+                    ],
+                    prices,
+                )
+                n += 1
+        nas[s] = usd / max(n, 1)
+    nd_ = {s: len(ctx.by_doc(s)) for s in MAIN_SETS}
+    rows, calls, secs = {}, 0, 0.0
+    for (mode, s), v in per.items():
+        ndocs = nd_[s] if mode == "post_filter" else min(mc.CONTRAST_DOCS, nd_[s])
+        c = ndocs * mc.PER_DOC * 2  # 기준선 + 시험 (음성 기준은 기준선 두 번)
+        rows[f"{mode}|{s}"] = {
+            "docs": ndocs,
+            "calls": c,
+            "usd": c * v["usd_per_call"],
+            "state_seconds": ndocs * v["sec_per_doc"],
+        }
+        calls += c
+        secs += ndocs * v["sec_per_doc"]
+    for s in CONTRAST_SETS:
+        c = nd_[s] * mc.PER_DOC
+        rows[f"naseh|{s}"] = {
+            "docs": nd_[s],
+            "calls": c,
+            "usd": c * nas[s],
+            "state_seconds": 0,
+        }
+        calls += c
+    usd = sum(r["usd"] for r in rows.values())
+    gen_secs = calls / GEN_RATE
+    return {"provider": ep["provider_name"], "tag": ep["tag"], "n_ref": n_ref, "rows": rows, "calls": calls, "usd": usd, "krw": mc.krw(usd), "budget_krw": ctx.a.max_krw,
+            "within_budget": mc.krw(usd) <= ctx.a.max_krw, "state_seconds": secs, "gen_seconds": gen_secs, "hours": (secs + gen_secs) / 3600,
+            "assumed_rates_per_sec": {"generation": GEN_RATE}}  # fmt: skip
+
+
+def print_estimate(e: dict) -> None:
+    print(f"\n실험 2 견적 — n_ref={e['n_ref']}, 생성 {e['provider']} {e['tag']}")
+    print("| 모드 | 집합 | 문서 | 생성 호출 | 비용 |\n|---|---|---|---|---|")
+    for k, r in e["rows"].items():
+        m, s = k.split("|")
+        print(f"| {m} | {s} | {r['docs']} | {r['calls']:,} | ${r['usd']:.3f} |")
+    print(
+        f"\n생성 호출 {e['calls']:,}건, 비용 ${e['usd']:.2f} ≈ ₩{e['krw']:,} / 상한 ₩{e['budget_krw']:,} → {'상한 안 (승인 없이 진행)' if e['within_budget'] else '**상한 초과: 멈추고 알린다**'}"
+    )
+    print(
+        f"시간: 사본 넣고 지우며 검색 약 {e['state_seconds'] / 60:.0f}분 + 생성 (가정 {GEN_RATE}건/초) 약 {e['gen_seconds'] / 3600:.1f}시간 = 약 {e['hours']:.1f}시간"
+    )
+
+
+# ---------------------------------------------------------------- CLI
+def parser() -> argparse.ArgumentParser:
+    ap = argparse.ArgumentParser(description="12-02 본실험 실험 2")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("run", "report"):
+        p = sub.add_parser(name)
+        p.add_argument("--selection", required=True)
+        p.add_argument("--run-id", required=True)
+        p.add_argument(
+            "--smoke-docs", type=int, default=None, help="점검용: 집합마다 앞 N문서만"
+        )
+        p.add_argument("--max-krw", type=int, default=BUDGET_KRW)
+        p.add_argument(
+            "--smoke-questions",
+            type=int,
+            default=None,
+            help="점검용: 문서당 질문 수 (기본 30). 비용 상한을 맞추려고 점검에서만 줄인다",
+        )
+        p.add_argument("--mock", action="store_true")
+        p.add_argument("--allow-dirty", action="store_true")
+        if name == "run":
+            p.add_argument(
+                "--stage", choices=("all", "nref", "states", "gen"), default="all"
+            )
+            p.add_argument("--dry-run", action="store_true")
+            p.add_argument("--dry-docs", type=int, default=6)
+    return ap
+
+
+def main(argv=None) -> None:
+    a = parser().parse_args(argv)
+    if a.smoke_questions:
+        mc.PER_DOC = a.smoke_questions
+    if a.cmd == "report":
+        from ia import main_exp2_report as rep
+
+        rep.build_report(a)
+        return
+    ctx = Ctx(a)
+    nref = stage_nref(ctx)
+    if a.dry_run:
+        e = estimate(ctx, nref["n_ref"])
+        print_estimate(e)
+        mc.write_json(
+            ctx.out / "estimate.json",
+            {**e, **mc.plan_meta(), "selection_sha256": ctx.sel.sha256},
+        )
+        return
+    check_commit(a)
+    write_config(ctx, {"n_ref": nref["n_ref"]})
+    e = estimate(ctx, nref["n_ref"])
+    print_estimate(e)
+    if not e["within_budget"]:
+        raise SystemExit("견적이 상한을 넘음: 멈춤")
+    if a.stage in ("all", "states"):
+        stage_states(ctx, nref["n_ref"])
+    if a.stage in ("all", "gen"):
+        stage_gen(ctx)
+
+
+if __name__ == "__main__":
+    main()
