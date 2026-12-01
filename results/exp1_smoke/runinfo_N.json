@@ -1,0 +1,22 @@
+{
+ "setting": "N",
+ "code_commit": {
+  "commit": "d6ea45553ecc57a413055d1c7d5e6bc5e1d0c1c2",
+  "dirty": false
+ },
+ "gen_started": "2026-12-02T05:16:24",
+ "gen_seconds": 136.9,
+ "bedrock_seconds": 644.7,
+ "repeat": {
+  "n": 90,
+  "both_ok": 90,
+  "cost_usd": 0.00190946,
+  "exact_same": 90,
+  "exact_rate": 1.0,
+  "same_cell_kind": 90,
+  "same_naseh_read": 90,
+  "note": "같은 칸 = 두 응답의 네 칸(정답·오답·모르겠다·형식 외)이 같은 문항 수"
+ },
+ "repeat_seconds": 4.1,
+ "finished": "2026-12-02T05:29:29"
+}

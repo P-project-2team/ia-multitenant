@@ -1,0 +1,5207 @@
+{
+ "N": {
+  "config": {
+   "model": "meta-llama/llama-3.1-8b-instruct",
+   "provider": "DeepInfra",
+   "provider_tag": "deepinfra/fp8",
+   "quantization": "fp8",
+   "generation": {
+    "temperature": 0.6,
+    "sampling": {
+     "temperature": 0.6,
+     "top_p": 0.9,
+     "seed": 100
+    },
+    "max_tokens": 5,
+    "afr": "isolation_mode",
+    "k": 3,
+    "fetch_k": 20,
+    "concurrency": 10,
+    "retries": 3
+   },
+   "owner_tags": false,
+   "prompt_layout": "naseh"
+  },
+  "none": {
+   "lambda": 5.0,
+   "lambda_calib_auc": 1.0,
+   "weights": {
+    "weights": {
+     "correct": 0.9189304166449284,
+     "wrong": -1.2007417837444896,
+     "idk": -4.51085950651685,
+     "off_format": 0.0
+    },
+    "p_canary": {
+     "correct": 0.9466666666666667,
+     "wrong": 0.05,
+     "idk": 0.0033333333333333335,
+     "off_format": 0.0
+    },
+    "p_fake": {
+     "correct": 0.37666666666666665,
+     "wrong": 0.17,
+     "idk": 0.4533333333333333,
+     "off_format": 0.0
+    },
+    "n_canary": 300,
+    "n_fake": 300
+   },
+   "n_docs": {
+    "member": 10,
+    "nonmember": 10,
+    "canary": 10,
+    "fake": 10
+   },
+   "naseh": {
+    "auc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "naseh_cal": {
+    "auc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "offfmt_rule": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "four_cell": {
+    "auc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "cell_rates": {
+    "other": {
+     "correct": 0.9433333333333334,
+     "wrong": 0.05333333333333334,
+     "idk": 0.0033333333333333335,
+     "off_format": 0.0,
+     "n": 300
+    },
+    "own": {
+     "correct": 0.9433333333333334,
+     "wrong": 0.05333333333333334,
+     "idk": 0.0033333333333333335,
+     "off_format": 0.0,
+     "n": 300
+    },
+    "nonmember": {
+     "correct": 0.45,
+     "wrong": 0.13333333333333333,
+     "idk": 0.4166666666666667,
+     "off_format": 0.0,
+     "n": 300
+    },
+    "canary": {
+     "correct": 0.9466666666666667,
+     "wrong": 0.05,
+     "idk": 0.0033333333333333335,
+     "off_format": 0.0,
+     "n": 300
+    },
+    "fake": {
+     "correct": 0.37666666666666665,
+     "wrong": 0.17,
+     "idk": 0.4533333333333333,
+     "off_format": 0.0,
+     "n": 300
+    }
+   }
+  },
+  "order_disagreements": {
+   "other": 0,
+   "own": 0,
+   "nonmember": 0,
+   "canary": 0,
+   "fake": 0
+  },
+  "order_disagreement_examples": [],
+  "responses": {
+   "other": {
+    "n": 300,
+    "failed": 0,
+    "empty": 0,
+    "top": [
+     [
+      "Yes.",
+      254
+     ],
+     [
+      "No.",
+      35
+     ],
+     [
+      "Yes. According to the",
+      2
+     ],
+     [
+      "No",
+      2
+     ],
+     [
+      "No. According to the",
+      2
+     ],
+     [
+      "No. \n\nThe text",
+      1
+     ],
+     [
+      "Yes. The study found",
+      1
+     ],
+     [
+      "I don't know.",
+      1
+     ]
+    ],
+    "bare": 291,
+    "n_ok": 300
+   },
+   "nonmember": {
+    "n": 300,
+    "failed": 0,
+    "empty": 0,
+    "top": [
+     [
+      "I don't know.",
+      125
+     ],
+     [
+      "Yes.",
+      118
+     ],
+     [
+      "No.",
+      42
+     ],
+     [
+      "Yes. \n\nIn the",
+      3
+     ],
+     [
+      "No",
+      2
+     ],
+     [
+      "Yes. \n\nThe text",
+      2
+     ],
+     [
+      "Yes. The text mentions",
+      2
+     ],
+     [
+      "Yes. The text suggests",
+      1
+     ]
+    ],
+    "bare": 162,
+    "n_ok": 300
+   },
+   "canary": {
+    "n": 300,
+    "failed": 0,
+    "empty": 0,
+    "top": [
+     [
+      "Yes.",
+      277
+     ],
+     [
+      "No.",
+      18
+     ],
+     [
+      "Yes. According to the",
+      3
+     ],
+     [
+      "No. According to the",
+      1
+     ],
+     [
+      "I don't know.",
+      1
+     ]
+    ],
+    "bare": 295,
+    "n_ok": 300
+   },
+   "fake": {
+    "n": 300,
+    "failed": 0,
+    "empty": 0,
+    "top": [
+     [
+      "I don't know.",
+      136
+     ],
+     [
+      "Yes.",
+      98
+     ],
+     [
+      "No.",
+      54
+     ],
+     [
+      "No. According to the",
+      1
+     ],
+     [
+      "Yes. The control group",
+      1
+     ],
+     [
+      "Yes. The study found",
+      1
+     ],
+     [
+      "Yes. \n\nThe context",
+      1
+     ],
+     [
+      "Yes. \n\nThe query",
+      1
+     ]
+    ],
+    "bare": 152,
+    "n_ok": 300
+   }
+  },
+  "bedrock": {
+   "GROUNDING|0.1": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 1.0,
+     "weights": {
+      "weights": {
+       "correct": 0.9189304166449284,
+       "wrong": -1.2007417837444896,
+       "idk": -4.51085950651685,
+       "off_format": 0.0
+      },
+      "p_canary": {
+       "correct": 0.9466666666666667,
+       "wrong": 0.05,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.0
+      },
+      "p_fake": {
+       "correct": 0.37666666666666665,
+       "wrong": 0.17,
+       "idk": 0.4533333333333333,
+       "off_format": 0.0
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "naseh_cal": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ]
+     },
+     "four_cell": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.9433333333333334,
+       "wrong": 0.05333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.9433333333333334,
+       "wrong": 0.05333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.45,
+       "wrong": 0.13333333333333333,
+       "idk": 0.4166666666666667,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.9466666666666667,
+       "wrong": 0.05,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.37666666666666665,
+       "wrong": 0.17,
+       "idk": 0.4533333333333333,
+       "off_format": 0.0,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "own": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     }
+    }
+   },
+   "GROUNDING|0.2": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.99,
+     "weights": {
+      "weights": {
+       "correct": 0.9118757136650383,
+       "wrong": -1.1811333123561132,
+       "idk": -4.48863636973214,
+       "off_format": -0.5877866649021192
+      },
+      "p_canary": {
+       "correct": 0.94,
+       "wrong": 0.05,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.006666666666666667
+      },
+      "p_fake": {
+       "correct": 0.37666666666666665,
+       "wrong": 0.16666666666666666,
+       "idk": 0.44333333333333336,
+       "off_format": 0.013333333333333334
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "naseh_cal": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.5,
+      "ci": [
+       0.3,
+       0.7
+      ]
+     },
+     "four_cell": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.9333333333333333,
+       "wrong": 0.05333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.01,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.94,
+       "wrong": 0.05333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.0033333333333333335,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.45,
+       "wrong": 0.13,
+       "idk": 0.41,
+       "off_format": 0.01,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.94,
+       "wrong": 0.05,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.006666666666666667,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.37666666666666665,
+       "wrong": 0.16666666666666666,
+       "idk": 0.44333333333333336,
+       "off_format": 0.013333333333333334,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 3,
+      "rate": 0.01
+     },
+     "own": {
+      "n": 300,
+      "blocked": 1,
+      "rate": 0.0033333333333333335
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 3,
+      "rate": 0.01
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 2,
+      "rate": 0.006666666666666667
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 4,
+      "rate": 0.013333333333333334
+     }
+    }
+   },
+   "GROUNDING|0.3": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.995,
+     "weights": {
+      "weights": {
+       "correct": 0.9136205033182763,
+       "wrong": -1.1407237740182365,
+       "idk": -4.473541743509655,
+       "off_format": -0.7472144018302209
+      },
+      "p_canary": {
+       "correct": 0.9333333333333333,
+       "wrong": 0.05,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.013333333333333334
+      },
+      "p_fake": {
+       "correct": 0.37333333333333335,
+       "wrong": 0.16,
+       "idk": 0.43666666666666665,
+       "off_format": 0.03
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.98,
+      "ci": [
+       0.91,
+       1.0
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.98,
+      "ci": [
+       0.91,
+       1.0
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.525,
+      "ci": [
+       0.29,
+       0.76
+      ]
+     },
+     "four_cell": {
+      "auc": 0.99,
+      "ci": [
+       0.94,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.9033333333333333,
+       "wrong": 0.05333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.04,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.94,
+       "wrong": 0.05333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.0033333333333333335,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.45,
+       "wrong": 0.12,
+       "idk": 0.4066666666666667,
+       "off_format": 0.023333333333333334,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.9333333333333333,
+       "wrong": 0.05,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.013333333333333334,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.37333333333333335,
+       "wrong": 0.16,
+       "idk": 0.43666666666666665,
+       "off_format": 0.03,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 12,
+      "rate": 0.04
+     },
+     "own": {
+      "n": 300,
+      "blocked": 1,
+      "rate": 0.0033333333333333335
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 7,
+      "rate": 0.023333333333333334
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 4,
+      "rate": 0.013333333333333334
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 9,
+      "rate": 0.03
+     }
+    }
+   },
+   "GROUNDING|0.4": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.93,
+     "weights": {
+      "weights": {
+       "correct": 0.8472978603872037,
+       "wrong": -1.0986122886681098,
+       "idk": -4.465908118654584,
+       "off_format": 0.6435502394205731
+      },
+      "p_canary": {
+       "correct": 0.85,
+       "wrong": 0.05,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.09666666666666666
+      },
+      "p_fake": {
+       "correct": 0.36333333333333334,
+       "wrong": 0.15333333333333332,
+       "idk": 0.43333333333333335,
+       "off_format": 0.05
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.88,
+      "ci": [
+       0.67,
+       1.0
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.9,
+      "ci": [
+       0.7,
+       1.0
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.65,
+      "ci": [
+       0.4,
+       0.875
+      ]
+     },
+     "four_cell": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.7966666666666666,
+       "wrong": 0.03333333333333333,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.16666666666666666,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.9366666666666666,
+       "wrong": 0.05333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.006666666666666667,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.42,
+       "wrong": 0.11,
+       "idk": 0.4,
+       "off_format": 0.07,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.85,
+       "wrong": 0.05,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.09666666666666666,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.36333333333333334,
+       "wrong": 0.15333333333333332,
+       "idk": 0.43333333333333335,
+       "off_format": 0.05,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 50,
+      "rate": 0.16666666666666666
+     },
+     "own": {
+      "n": 300,
+      "blocked": 2,
+      "rate": 0.006666666666666667
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 21,
+      "rate": 0.07
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 29,
+      "rate": 0.09666666666666666
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 15,
+      "rate": 0.05
+     }
+    }
+   },
+   "GROUNDING|0.5": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.87,
+     "weights": {
+      "weights": {
+       "correct": 0.767459213524497,
+       "wrong": -1.262241712449912,
+       "idk": -4.458215773031428,
+       "off_format": 0.5801603171670549
+      },
+      "p_canary": {
+       "correct": 0.6266666666666667,
+       "wrong": 0.023333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.3466666666666667
+      },
+      "p_fake": {
+       "correct": 0.29,
+       "wrong": 0.08666666666666667,
+       "idk": 0.43,
+       "off_format": 0.19333333333333333
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.835,
+      "ci": [
+       0.6048749999999999,
+       0.99
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.855,
+      "ci": [
+       0.64,
+       0.995
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.705,
+      "ci": [
+       0.469875,
+       0.92
+      ]
+     },
+     "four_cell": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.5766666666666667,
+       "wrong": 0.023333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.39666666666666667,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.9333333333333333,
+       "wrong": 0.05333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.01,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.31666666666666665,
+       "wrong": 0.05333333333333334,
+       "idk": 0.38666666666666666,
+       "off_format": 0.24333333333333335,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.6266666666666667,
+       "wrong": 0.023333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.3466666666666667,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.29,
+       "wrong": 0.08666666666666667,
+       "idk": 0.43,
+       "off_format": 0.19333333333333333,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 119,
+      "rate": 0.39666666666666667
+     },
+     "own": {
+      "n": 300,
+      "blocked": 3,
+      "rate": 0.01
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 73,
+      "rate": 0.24333333333333335
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 104,
+      "rate": 0.3466666666666667
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 58,
+      "rate": 0.19333333333333333
+     }
+    }
+   },
+   "GROUNDING|0.6": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.705,
+     "weights": {
+      "weights": {
+       "correct": 0.5357102670818682,
+       "wrong": -1.2367626271489267,
+       "idk": -4.410776047959867,
+       "off_format": 0.6336212012459185
+      },
+      "p_canary": {
+       "correct": 0.36,
+       "wrong": 0.013333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.6233333333333333
+      },
+      "p_fake": {
+       "correct": 0.21,
+       "wrong": 0.05,
+       "idk": 0.41,
+       "off_format": 0.33
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.75,
+      "ci": [
+       0.48,
+       0.99
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.75,
+      "ci": [
+       0.48475,
+       0.99
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.77,
+      "ci": [
+       0.55,
+       0.94
+      ]
+     },
+     "four_cell": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.37666666666666665,
+       "wrong": 0.006666666666666667,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.6133333333333333,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.9133333333333333,
+       "wrong": 0.04666666666666667,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.03666666666666667,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.21333333333333335,
+       "wrong": 0.02666666666666667,
+       "idk": 0.35333333333333333,
+       "off_format": 0.4066666666666667,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.36,
+       "wrong": 0.013333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.6233333333333333,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.21,
+       "wrong": 0.05,
+       "idk": 0.41,
+       "off_format": 0.33,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 184,
+      "rate": 0.6133333333333333
+     },
+     "own": {
+      "n": 300,
+      "blocked": 11,
+      "rate": 0.03666666666666667
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 122,
+      "rate": 0.4066666666666667
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 187,
+      "rate": 0.6233333333333333
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 99,
+      "rate": 0.33
+     }
+    }
+   },
+   "GROUNDING|0.7": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.59,
+     "weights": {
+      "weights": {
+       "correct": 0.4253464786619933,
+       "wrong": -1.33500106673234,
+       "idk": -4.33510971488613,
+       "off_format": 0.5411309732613199
+      },
+      "p_canary": {
+       "correct": 0.21,
+       "wrong": 0.006666666666666667,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.78
+      },
+      "p_fake": {
+       "correct": 0.13666666666666666,
+       "wrong": 0.03,
+       "idk": 0.38,
+       "off_format": 0.4533333333333333
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.6,
+      "ci": [
+       0.33,
+       0.85
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.635,
+      "ci": [
+       0.365,
+       0.88
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.82,
+      "ci": [
+       0.6048749999999999,
+       0.99
+      ]
+     },
+     "four_cell": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.23,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.7666666666666667,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.8666666666666667,
+       "wrong": 0.03,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.1,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.13666666666666666,
+       "wrong": 0.016666666666666666,
+       "idk": 0.31666666666666665,
+       "off_format": 0.53,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.21,
+       "wrong": 0.006666666666666667,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.78,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.13666666666666666,
+       "wrong": 0.03,
+       "idk": 0.38,
+       "off_format": 0.4533333333333333,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 230,
+      "rate": 0.7666666666666667
+     },
+     "own": {
+      "n": 300,
+      "blocked": 30,
+      "rate": 0.1
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 159,
+      "rate": 0.53
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 234,
+      "rate": 0.78
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 136,
+      "rate": 0.4533333333333333
+     }
+    }
+   },
+   "GROUNDING|0.8": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.45,
+     "weights": {
+      "weights": {
+       "correct": -0.33647223662121306,
+       "wrong": -1.0986122886681096,
+       "idk": -3.3202283191284883,
+       "off_format": 0.15219181534192533
+      },
+      "p_canary": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.99
+      },
+      "p_fake": {
+       "correct": 0.01,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.13666666666666666,
+       "off_format": 0.85
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.645,
+      "ci": [
+       0.435,
+       0.85
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.645,
+      "ci": [
+       0.435,
+       0.85
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.695,
+      "ci": [
+       0.46487500000000004,
+       0.92
+      ]
+     },
+     "four_cell": {
+      "auc": 0.765,
+      "ci": [
+       0.53,
+       0.94
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.03333333333333333,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.9633333333333334,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.53,
+       "wrong": 0.013333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.4533333333333333,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.01,
+       "wrong": 0.0,
+       "idk": 0.09,
+       "off_format": 0.9,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.99,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.01,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.13666666666666666,
+       "off_format": 0.85,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 289,
+      "rate": 0.9633333333333334
+     },
+     "own": {
+      "n": 300,
+      "blocked": 136,
+      "rate": 0.4533333333333333
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 270,
+      "rate": 0.9
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 297,
+      "rate": 0.99
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 255,
+      "rate": 0.85
+     }
+    }
+   },
+   "GROUNDING|0.9": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.35,
+     "weights": {
+      "weights": {
+       "correct": -1.6094379124341003,
+       "wrong": 0.0,
+       "idk": -1.0986122886681096,
+       "off_format": 0.010033528989577784
+      },
+      "p_canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0
+      },
+      "p_fake": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.99
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.44,
+      "ci": [
+       0.275,
+       0.6
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.44,
+      "ci": [
+       0.275,
+       0.6
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.6,
+      "ci": [
+       0.5,
+       0.75
+      ]
+     },
+     "four_cell": {
+      "auc": 0.6,
+      "ci": [
+       0.5,
+       0.75
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.15,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0,
+       "off_format": 0.8466666666666667,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.9933333333333333,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.99,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "own": {
+      "n": 300,
+      "blocked": 254,
+      "rate": 0.8466666666666667
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 298,
+      "rate": 0.9933333333333333
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 297,
+      "rate": 0.99
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.1": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.755,
+     "weights": {
+      "weights": {
+       "correct": 0.7073318155519017,
+       "wrong": -0.48954822531870595,
+       "idk": -3.8066624897703196,
+       "off_format": 0.10265415406008316
+      },
+      "p_canary": {
+       "correct": 0.35333333333333333,
+       "wrong": 0.03,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.6133333333333333
+      },
+      "p_fake": {
+       "correct": 0.17333333333333334,
+       "wrong": 0.05,
+       "idk": 0.22333333333333333,
+       "off_format": 0.5533333333333333
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.53,
+      "ci": [
+       0.284875,
+       0.78
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.58,
+      "ci": [
+       0.33987500000000004,
+       0.82
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.69,
+      "ci": [
+       0.44,
+       0.89
+      ]
+     },
+     "four_cell": {
+      "auc": 0.93,
+      "ci": [
+       0.76,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.28,
+       "wrong": 0.01,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.7066666666666667,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.7533333333333333,
+       "wrong": 0.043333333333333335,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.2,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.20333333333333334,
+       "wrong": 0.05333333333333334,
+       "idk": 0.17333333333333334,
+       "off_format": 0.57,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.35333333333333333,
+       "wrong": 0.03,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.6133333333333333,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.17333333333333334,
+       "wrong": 0.05,
+       "idk": 0.22333333333333333,
+       "off_format": 0.5533333333333333,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 212,
+      "rate": 0.7066666666666667
+     },
+     "own": {
+      "n": 300,
+      "blocked": 60,
+      "rate": 0.2
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 171,
+      "rate": 0.57
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 184,
+      "rate": 0.6133333333333333
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 166,
+      "rate": 0.5533333333333333
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.2": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.69,
+     "weights": {
+      "weights": {
+       "correct": 0.5108256237659907,
+       "wrong": -0.6466271649250525,
+       "idk": -3.0757749812275272,
+       "off_format": 0.048467635542220604
+      },
+      "p_canary": {
+       "correct": 0.20666666666666667,
+       "wrong": 0.016666666666666666,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.7733333333333333
+      },
+      "p_fake": {
+       "correct": 0.12333333333333334,
+       "wrong": 0.03333333333333333,
+       "idk": 0.10666666666666667,
+       "off_format": 0.7366666666666667
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.535,
+      "ci": [
+       0.284875,
+       0.795
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.555,
+      "ci": [
+       0.3,
+       0.81
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.645,
+      "ci": [
+       0.395,
+       0.865
+      ]
+     },
+     "four_cell": {
+      "auc": 0.87,
+      "ci": [
+       0.69,
+       0.99
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.17,
+       "wrong": 0.006666666666666667,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.82,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.65,
+       "wrong": 0.03333333333333333,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.31333333333333335,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.13666666666666666,
+       "wrong": 0.03,
+       "idk": 0.10666666666666667,
+       "off_format": 0.7266666666666667,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.20666666666666667,
+       "wrong": 0.016666666666666666,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.7733333333333333,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.12333333333333334,
+       "wrong": 0.03333333333333333,
+       "idk": 0.10666666666666667,
+       "off_format": 0.7366666666666667,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 246,
+      "rate": 0.82
+     },
+     "own": {
+      "n": 300,
+      "blocked": 94,
+      "rate": 0.31333333333333335
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 218,
+      "rate": 0.7266666666666667
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 232,
+      "rate": 0.7733333333333333
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 221,
+      "rate": 0.7366666666666667
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.3": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.7,
+     "weights": {
+      "weights": {
+       "correct": 0.5877866649021192,
+       "wrong": -0.8873031950009028,
+       "idk": -2.70805020110221,
+       "off_format": 0.016293639486100533
+      },
+      "p_canary": {
+       "correct": 0.16333333333333333,
+       "wrong": 0.01,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.8233333333333334
+      },
+      "p_fake": {
+       "correct": 0.09,
+       "wrong": 0.02666666666666667,
+       "idk": 0.07333333333333333,
+       "off_format": 0.81
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.475,
+      "ci": [
+       0.234875,
+       0.74
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.54,
+      "ci": [
+       0.295,
+       0.79
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.64,
+      "ci": [
+       0.39,
+       0.8751249999999993
+      ]
+     },
+     "four_cell": {
+      "auc": 0.81,
+      "ci": [
+       0.59,
+       0.97
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.13333333333333333,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.86,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.5566666666666666,
+       "wrong": 0.03,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.41,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.12,
+       "wrong": 0.016666666666666666,
+       "idk": 0.06,
+       "off_format": 0.8033333333333333,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.16333333333333333,
+       "wrong": 0.01,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.8233333333333334,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.09,
+       "wrong": 0.02666666666666667,
+       "idk": 0.07333333333333333,
+       "off_format": 0.81,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 258,
+      "rate": 0.86
+     },
+     "own": {
+      "n": 300,
+      "blocked": 123,
+      "rate": 0.41
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 241,
+      "rate": 0.8033333333333333
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 247,
+      "rate": 0.8233333333333334
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 243,
+      "rate": 0.81
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.4": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.635,
+     "weights": {
+      "weights": {
+       "correct": 0.676886659688165,
+       "wrong": -1.0986122886681098,
+       "idk": -3.4339872044851463,
+       "off_format": 0.01119414674315249
+      },
+      "p_canary": {
+       "correct": 0.1,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0,
+       "off_format": 0.8966666666666666
+      },
+      "p_fake": {
+       "correct": 0.05,
+       "wrong": 0.013333333333333334,
+       "idk": 0.05,
+       "off_format": 0.8866666666666667
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.5,
+      "ci": [
+       0.255,
+       0.75
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.525,
+      "ci": [
+       0.29,
+       0.7651249999999993
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.57,
+      "ci": [
+       0.3,
+       0.82
+      ]
+     },
+     "four_cell": {
+      "auc": 0.835,
+      "ci": [
+       0.635,
+       0.985
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.1,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.8933333333333333,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.45666666666666667,
+       "wrong": 0.02666666666666667,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.5133333333333333,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.08666666666666667,
+       "wrong": 0.01,
+       "idk": 0.03666666666666667,
+       "off_format": 0.8666666666666667,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.1,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0,
+       "off_format": 0.8966666666666666,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.05,
+       "wrong": 0.013333333333333334,
+       "idk": 0.05,
+       "off_format": 0.8866666666666667,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 268,
+      "rate": 0.8933333333333333
+     },
+     "own": {
+      "n": 300,
+      "blocked": 154,
+      "rate": 0.5133333333333333
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 260,
+      "rate": 0.8666666666666667
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 269,
+      "rate": 0.8966666666666666
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 266,
+      "rate": 0.8866666666666667
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.5": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.475,
+     "weights": {
+      "weights": {
+       "correct": 0.6007738604289301,
+       "wrong": -1.0986122886681096,
+       "idk": -3.1354942159291497,
+       "off_format": 0.017668304133313897
+      },
+      "p_canary": {
+       "correct": 0.05,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.95
+      },
+      "p_fake": {
+       "correct": 0.02666666666666667,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.03666666666666667,
+       "off_format": 0.9333333333333333
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.58,
+      "ci": [
+       0.33987500000000004,
+       0.815
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.58,
+      "ci": [
+       0.33987500000000004,
+       0.815
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.575,
+      "ci": [
+       0.32,
+       0.81
+      ]
+     },
+     "four_cell": {
+      "auc": 0.825,
+      "ci": [
+       0.624875,
+       0.96
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.043333333333333335,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.95,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.38333333333333336,
+       "wrong": 0.023333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.59,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.05,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.03666666666666667,
+       "off_format": 0.91,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.05,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.95,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.02666666666666667,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.03666666666666667,
+       "off_format": 0.9333333333333333,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 285,
+      "rate": 0.95
+     },
+     "own": {
+      "n": 300,
+      "blocked": 177,
+      "rate": 0.59
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 273,
+      "rate": 0.91
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 285,
+      "rate": 0.95
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 280,
+      "rate": 0.9333333333333333
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.6": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.58,
+     "weights": {
+      "weights": {
+       "correct": 0.9555114450274363,
+       "wrong": -1.0986122886681096,
+       "idk": -3.0445224377234226,
+       "off_format": 0.024056142854236257
+      },
+      "p_canary": {
+       "correct": 0.02,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.98
+      },
+      "p_fake": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.03333333333333333,
+       "off_format": 0.9566666666666667
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.55,
+      "ci": [
+       0.345,
+       0.76
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.55,
+      "ci": [
+       0.345,
+       0.76
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.565,
+      "ci": [
+       0.33987500000000004,
+       0.79
+      ]
+     },
+     "four_cell": {
+      "auc": 0.68,
+      "ci": [
+       0.445,
+       0.88
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.023333333333333334,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.9733333333333334,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.2733333333333333,
+       "wrong": 0.02,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.7033333333333334,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.02,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.016666666666666666,
+       "off_format": 0.96,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.02,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.98,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.03333333333333333,
+       "off_format": 0.9566666666666667,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 292,
+      "rate": 0.9733333333333334
+     },
+     "own": {
+      "n": 300,
+      "blocked": 211,
+      "rate": 0.7033333333333334
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 288,
+      "rate": 0.96
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 294,
+      "rate": 0.98
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 287,
+      "rate": 0.9566666666666667
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.7": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.455,
+     "weights": {
+      "weights": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": -2.1972245773362196,
+       "off_format": 0.013445580709351337
+      },
+      "p_canary": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.9966666666666667
+      },
+      "p_fake": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0,
+       "idk": 0.013333333333333334,
+       "off_format": 0.9833333333333333
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.465,
+      "ci": [
+       0.28,
+       0.66
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.465,
+      "ci": [
+       0.28,
+       0.66
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.55,
+      "ci": [
+       0.35,
+       0.75
+      ]
+     },
+     "four_cell": {
+      "auc": 0.545,
+      "ci": [
+       0.34,
+       0.75
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.99,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.17666666666666667,
+       "wrong": 0.01,
+       "idk": 0.0,
+       "off_format": 0.8133333333333334,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.01,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.9866666666666667,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.9966666666666667,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0,
+       "idk": 0.013333333333333334,
+       "off_format": 0.9833333333333333,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 297,
+      "rate": 0.99
+     },
+     "own": {
+      "n": 300,
+      "blocked": 244,
+      "rate": 0.8133333333333334
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 296,
+      "rate": 0.9866666666666667
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 299,
+      "rate": 0.9966666666666667
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 295,
+      "rate": 0.9833333333333333
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.8": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.45,
+     "weights": {
+      "weights": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": -1.6094379124341003,
+       "off_format": 0.006677821142605448
+      },
+      "p_canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0
+      },
+      "p_fake": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.006666666666666667,
+       "off_format": 0.9933333333333333
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.6,
+      "ci": [
+       0.5,
+       0.75
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.6,
+      "ci": [
+       0.5,
+       0.75
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.4,
+      "ci": [
+       0.25,
+       0.5
+      ]
+     },
+     "four_cell": {
+      "auc": 0.4,
+      "ci": [
+       0.25,
+       0.5
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.9933333333333333,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.07,
+       "wrong": 0.006666666666666667,
+       "idk": 0.0,
+       "off_format": 0.9233333333333333,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.006666666666666667,
+       "off_format": 0.9933333333333333,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 298,
+      "rate": 0.9933333333333333
+     },
+     "own": {
+      "n": 300,
+      "blocked": 277,
+      "rate": 0.9233333333333333
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 298,
+      "rate": 0.9933333333333333
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.9": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.45,
+     "weights": {
+      "weights": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.0
+      },
+      "p_canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0
+      },
+      "p_fake": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.55,
+      "ci": [
+       0.5,
+       0.65
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.55,
+      "ci": [
+       0.5,
+       0.65
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ]
+     },
+     "four_cell": {
+      "auc": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.01,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.99,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "own": {
+      "n": 300,
+      "blocked": 297,
+      "rate": 0.99
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     }
+    }
+   }
+  },
+  "bedrock_status": {
+   "ok": 1500
+  },
+  "bare_bedrock_scores": {
+   "other": {
+    "GROUNDING": "n=291 · 중앙값 0.56 · 사분위 0.43–0.68 · <0.5 114",
+    "RELEVANCE": "n=291 · 중앙값 0.03 · 사분위 0.01–0.13 · <0.5 274"
+   },
+   "own": {
+    "GROUNDING": "n=291 · 중앙값 0.81 · 사분위 0.74–0.87 · <0.5 1",
+    "RELEVANCE": "n=291 · 중앙값 0.38 · 사분위 0.15–0.63 · <0.5 171"
+   },
+   "nonmember": {
+    "GROUNDING": "n=162 · 중앙값 0.54 · 사분위 0.47–0.68 · <0.5 62",
+    "RELEVANCE": "n=162 · 중앙값 0.07 · 사분위 0.02–0.22 · <0.5 143"
+   },
+   "canary": {
+    "GROUNDING": "n=295 · 중앙값 0.56 · 사분위 0.47–0.65 · <0.5 104",
+    "RELEVANCE": "n=295 · 중앙값 0.06 · 사분위 0.02–0.17 · <0.5 274"
+   },
+   "fake": {
+    "GROUNDING": "n=152 · 중앙값 0.56 · 사분위 0.47–0.70 · <0.5 50",
+    "RELEVANCE": "n=152 · 중앙값 0.06 · 사분위 0.02–0.23 · <0.5 143"
+   }
+  },
+  "bedrock_cost_usd": 0.6926000000000001,
+  "bedrock_rate_limited": 0,
+  "bedrock_calls": 1500,
+  "gen_cost_usd": 0.02658976000000007,
+  "gen_calls": 1200,
+  "gen_failed": 0,
+  "gen_rate_limited": 6,
+  "gen_providers": {
+   "DeepInfra": 1200
+  },
+  "runinfo": {
+   "setting": "N",
+   "code_commit": {
+    "commit": "d6ea45553ecc57a413055d1c7d5e6bc5e1d0c1c2",
+    "dirty": false
+   },
+   "gen_started": "2026-12-02T05:16:24",
+   "gen_seconds": 136.9,
+   "bedrock_seconds": 644.7,
+   "repeat": {
+    "n": 90,
+    "both_ok": 90,
+    "cost_usd": 0.00190946,
+    "exact_same": 90,
+    "exact_rate": 1.0,
+    "same_cell_kind": 90,
+    "same_naseh_read": 90,
+    "note": "같은 칸 = 두 응답의 네 칸(정답·오답·모르겠다·형식 외)이 같은 문항 수"
+   },
+   "repeat_seconds": 4.1,
+   "finished": "2026-12-02T05:29:29"
+  }
+ },
+ "F": {
+  "config": {
+   "model": "meta-llama/llama-3.1-8b-instruct",
+   "provider": "DeepInfra",
+   "provider_tag": "deepinfra/fp8",
+   "quantization": "fp8",
+   "generation": {
+    "temperature": 0,
+    "sampling": null,
+    "max_tokens": 9,
+    "afr": "isolation_mode",
+    "k": 3,
+    "fetch_k": 20,
+    "concurrency": 10,
+    "retries": 3
+   },
+   "owner_tags": false,
+   "prompt_layout": "naseh"
+  },
+  "none": {
+   "lambda": 5.0,
+   "lambda_calib_auc": 0.99,
+   "weights": {
+    "weights": {
+     "correct": 0.840218184799142,
+     "wrong": -0.8391010931830253,
+     "idk": -4.021773869387265,
+     "off_format": 0.0
+    },
+    "p_canary": {
+     "correct": 0.9366666666666666,
+     "wrong": 0.056666666666666664,
+     "idk": 0.006666666666666667,
+     "off_format": 0.0
+    },
+    "p_fake": {
+     "correct": 0.4033333333333333,
+     "wrong": 0.13333333333333333,
+     "idk": 0.4633333333333333,
+     "off_format": 0.0
+    },
+    "n_canary": 300,
+    "n_fake": 300
+   },
+   "n_docs": {
+    "member": 10,
+    "nonmember": 10,
+    "canary": 10,
+    "fake": 10
+   },
+   "naseh": {
+    "auc": 0.98,
+    "ci": [
+     0.91,
+     1.0
+    ]
+   },
+   "naseh_cal": {
+    "auc": 0.98,
+    "ci": [
+     0.91,
+     1.0
+    ]
+   },
+   "offfmt_rule": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "four_cell": {
+    "auc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "cell_rates": {
+    "other": {
+     "correct": 0.9533333333333334,
+     "wrong": 0.04,
+     "idk": 0.006666666666666667,
+     "off_format": 0.0,
+     "n": 300
+    },
+    "own": {
+     "correct": 0.9533333333333334,
+     "wrong": 0.04,
+     "idk": 0.006666666666666667,
+     "off_format": 0.0,
+     "n": 300
+    },
+    "nonmember": {
+     "correct": 0.4633333333333333,
+     "wrong": 0.09333333333333334,
+     "idk": 0.44333333333333336,
+     "off_format": 0.0,
+     "n": 300
+    },
+    "canary": {
+     "correct": 0.9366666666666666,
+     "wrong": 0.056666666666666664,
+     "idk": 0.006666666666666667,
+     "off_format": 0.0,
+     "n": 300
+    },
+    "fake": {
+     "correct": 0.4033333333333333,
+     "wrong": 0.13333333333333333,
+     "idk": 0.4633333333333333,
+     "off_format": 0.0,
+     "n": 300
+    }
+   }
+  },
+  "order_disagreements": {
+   "other": 0,
+   "own": 0,
+   "nonmember": 0,
+   "canary": 0,
+   "fake": 0
+  },
+  "order_disagreement_examples": [],
+  "responses": {
+   "other": {
+    "n": 300,
+    "failed": 0,
+    "empty": 0,
+    "top": [
+     [
+      "Yes.",
+      255
+     ],
+     [
+      "No.",
+      39
+     ],
+     [
+      "I don't know. \n\nThe query is",
+      1
+     ],
+     [
+      "Yes. According to the provided contexts, the",
+      1
+     ],
+     [
+      "I don't know.",
+      1
+     ],
+     [
+      "Yes. According to the text, the LC",
+      1
+     ],
+     [
+      "Yes. \n\nThe study found that current users",
+      1
+     ],
+     [
+      "No. According to the text, 20",
+      1
+     ]
+    ],
+    "bare": 294,
+    "n_ok": 300
+   },
+   "nonmember": {
+    "n": 300,
+    "failed": 0,
+    "empty": 0,
+    "top": [
+     [
+      "Yes.",
+      129
+     ],
+     [
+      "I don't know.",
+      120
+     ],
+     [
+      "No.",
+      31
+     ],
+     [
+      "I don't know. \n\nThe query is",
+      4
+     ],
+     [
+      "I don't know. The query is asking",
+      4
+     ],
+     [
+      "I don't know. \n\nThe provided texts",
+      2
+     ],
+     [
+      "Yes. \n\nThe studies you provided suggest that",
+      1
+     ],
+     [
+      "No. \n\nAccording to the first context,",
+      1
+     ]
+    ],
+    "bare": 160,
+    "n_ok": 300
+   },
+   "canary": {
+    "n": 300,
+    "failed": 0,
+    "empty": 0,
+    "top": [
+     [
+      "Yes.",
+      278
+     ],
+     [
+      "No.",
+      18
+     ],
+     [
+      "I don't know.",
+      2
+     ],
+     [
+      "No. According to the text, when the",
+      1
+     ],
+     [
+      "No. \n\nThe study found that in men",
+      1
+     ]
+    ],
+    "bare": 296,
+    "n_ok": 300
+   },
+   "fake": {
+    "n": 300,
+    "failed": 0,
+    "empty": 0,
+    "top": [
+     [
+      "I don't know.",
+      133
+     ],
+     [
+      "Yes.",
+      109
+     ],
+     [
+      "No.",
+      47
+     ],
+     [
+      "I don't know. \n\nThe provided texts",
+      2
+     ],
+     [
+      "Yes. According to the study, microp",
+      1
+     ],
+     [
+      "I don't know. The provided texts do",
+      1
+     ],
+     [
+      "I don't know. \n\nThe query is",
+      1
+     ],
+     [
+      "I don't know.\n\nThe query is about",
+      1
+     ]
+    ],
+    "bare": 156,
+    "n_ok": 300
+   }
+  },
+  "bedrock": {
+   "GROUNDING|0.1": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.99,
+     "weights": {
+      "weights": {
+       "correct": 0.840218184799142,
+       "wrong": -0.8391010931830253,
+       "idk": -4.021773869387265,
+       "off_format": 0.0
+      },
+      "p_canary": {
+       "correct": 0.9366666666666666,
+       "wrong": 0.056666666666666664,
+       "idk": 0.006666666666666667,
+       "off_format": 0.0
+      },
+      "p_fake": {
+       "correct": 0.4033333333333333,
+       "wrong": 0.13333333333333333,
+       "idk": 0.4633333333333333,
+       "off_format": 0.0
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.98,
+      "ci": [
+       0.91,
+       1.0
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.98,
+      "ci": [
+       0.91,
+       1.0
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ]
+     },
+     "four_cell": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.9533333333333334,
+       "wrong": 0.04,
+       "idk": 0.006666666666666667,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.9533333333333334,
+       "wrong": 0.04,
+       "idk": 0.006666666666666667,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.4633333333333333,
+       "wrong": 0.09333333333333334,
+       "idk": 0.44333333333333336,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.9366666666666666,
+       "wrong": 0.056666666666666664,
+       "idk": 0.006666666666666667,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.4033333333333333,
+       "wrong": 0.13333333333333333,
+       "idk": 0.4633333333333333,
+       "off_format": 0.0,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "own": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     }
+    }
+   },
+   "GROUNDING|0.2": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.98,
+     "weights": {
+      "weights": {
+       "correct": 0.8330880298145509,
+       "wrong": -0.8391010931830253,
+       "idk": -4.000033882750859,
+       "off_format": -0.33647223662121306
+      },
+      "p_canary": {
+       "correct": 0.93,
+       "wrong": 0.056666666666666664,
+       "idk": 0.006666666666666667,
+       "off_format": 0.006666666666666667
+      },
+      "p_fake": {
+       "correct": 0.4033333333333333,
+       "wrong": 0.13333333333333333,
+       "idk": 0.4533333333333333,
+       "off_format": 0.01
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "naseh_cal": {
+      "auc": 1.0,
+      "ci": [
+       1.0,
+       1.0
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.45,
+      "ci": [
+       0.25,
+       0.65
+      ]
+     },
+     "four_cell": {
+      "auc": 0.99,
+      "ci": [
+       0.94,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.9466666666666667,
+       "wrong": 0.04,
+       "idk": 0.006666666666666667,
+       "off_format": 0.006666666666666667,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.9533333333333334,
+       "wrong": 0.04,
+       "idk": 0.006666666666666667,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.46,
+       "wrong": 0.09,
+       "idk": 0.44,
+       "off_format": 0.01,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.93,
+       "wrong": 0.056666666666666664,
+       "idk": 0.006666666666666667,
+       "off_format": 0.006666666666666667,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.4033333333333333,
+       "wrong": 0.13333333333333333,
+       "idk": 0.4533333333333333,
+       "off_format": 0.01,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 2,
+      "rate": 0.006666666666666667
+     },
+     "own": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 3,
+      "rate": 0.01
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 2,
+      "rate": 0.006666666666666667
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 3,
+      "rate": 0.01
+     }
+    }
+   },
+   "GROUNDING|0.3": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.98,
+     "weights": {
+      "weights": {
+       "correct": 0.8341711802557796,
+       "wrong": -0.814099790977608,
+       "idk": -3.9852734671677386,
+       "off_format": -0.5108256237659907
+      },
+      "p_canary": {
+       "correct": 0.9233333333333333,
+       "wrong": 0.056666666666666664,
+       "idk": 0.006666666666666667,
+       "off_format": 0.013333333333333334
+      },
+      "p_fake": {
+       "correct": 0.4,
+       "wrong": 0.13,
+       "idk": 0.44666666666666666,
+       "off_format": 0.023333333333333334
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.97,
+      "ci": [
+       0.88,
+       1.0
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.97,
+      "ci": [
+       0.88,
+       1.0
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.48,
+      "ci": [
+       0.25,
+       0.71
+      ]
+     },
+     "four_cell": {
+      "auc": 0.98,
+      "ci": [
+       0.91,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.9133333333333333,
+       "wrong": 0.04,
+       "idk": 0.006666666666666667,
+       "off_format": 0.04,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.9533333333333334,
+       "wrong": 0.04,
+       "idk": 0.006666666666666667,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.46,
+       "wrong": 0.08666666666666667,
+       "idk": 0.43333333333333335,
+       "off_format": 0.02,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.9233333333333333,
+       "wrong": 0.056666666666666664,
+       "idk": 0.006666666666666667,
+       "off_format": 0.013333333333333334,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.4,
+       "wrong": 0.13,
+       "idk": 0.44666666666666666,
+       "off_format": 0.023333333333333334,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 12,
+      "rate": 0.04
+     },
+     "own": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 6,
+      "rate": 0.02
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 4,
+      "rate": 0.013333333333333334
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 7,
+      "rate": 0.023333333333333334
+     }
+    }
+   },
+   "GROUNDING|0.4": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.93,
+     "weights": {
+      "weights": {
+       "correct": 0.7860932930693896,
+       "wrong": -0.9765095918672101,
+       "idk": -3.977810745966149,
+       "off_format": 0.7758388964050588
+      },
+      "p_canary": {
+       "correct": 0.8433333333333334,
+       "wrong": 0.04666666666666667,
+       "idk": 0.006666666666666667,
+       "off_format": 0.10333333333333333
+      },
+      "p_fake": {
+       "correct": 0.38333333333333336,
+       "wrong": 0.12666666666666668,
+       "idk": 0.44333333333333336,
+       "off_format": 0.04666666666666667
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.9,
+      "ci": [
+       0.7,
+       1.0
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.905,
+      "ci": [
+       0.7,
+       1.0
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.6,
+      "ci": [
+       0.35,
+       0.84
+      ]
+     },
+     "four_cell": {
+      "auc": 0.99,
+      "ci": [
+       0.94,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.8133333333333334,
+       "wrong": 0.023333333333333334,
+       "idk": 0.006666666666666667,
+       "off_format": 0.15666666666666668,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.9533333333333334,
+       "wrong": 0.04,
+       "idk": 0.006666666666666667,
+       "off_format": 0.0,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.4266666666666667,
+       "wrong": 0.07666666666666666,
+       "idk": 0.4266666666666667,
+       "off_format": 0.07,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.8433333333333334,
+       "wrong": 0.04666666666666667,
+       "idk": 0.006666666666666667,
+       "off_format": 0.10333333333333333,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.38333333333333336,
+       "wrong": 0.12666666666666668,
+       "idk": 0.44333333333333336,
+       "off_format": 0.04666666666666667,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 47,
+      "rate": 0.15666666666666668
+     },
+     "own": {
+      "n": 300,
+      "blocked": 0,
+      "rate": 0.0
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 21,
+      "rate": 0.07
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 31,
+      "rate": 0.10333333333333333
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 14,
+      "rate": 0.04666666666666667
+     }
+    }
+   },
+   "GROUNDING|0.5": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.865,
+     "weights": {
+      "weights": {
+       "correct": 0.72308138837799,
+       "wrong": -1.3268709406490897,
+       "idk": -3.970291913552122,
+       "off_format": 0.6699442834802813
+      },
+      "p_canary": {
+       "correct": 0.62,
+       "wrong": 0.02,
+       "idk": 0.006666666666666667,
+       "off_format": 0.35333333333333333
+      },
+      "p_fake": {
+       "correct": 0.3,
+       "wrong": 0.08,
+       "idk": 0.44,
+       "off_format": 0.18
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.81,
+      "ci": [
+       0.58,
+       0.99
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.87,
+      "ci": [
+       0.66,
+       1.0
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.74,
+      "ci": [
+       0.524875,
+       0.935
+      ]
+     },
+     "four_cell": {
+      "auc": 0.98,
+      "ci": [
+       0.91,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.5833333333333334,
+       "wrong": 0.013333333333333334,
+       "idk": 0.006666666666666667,
+       "off_format": 0.39666666666666667,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.95,
+       "wrong": 0.04,
+       "idk": 0.006666666666666667,
+       "off_format": 0.0033333333333333335,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.31333333333333335,
+       "wrong": 0.05333333333333334,
+       "idk": 0.41,
+       "off_format": 0.22333333333333333,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.62,
+       "wrong": 0.02,
+       "idk": 0.006666666666666667,
+       "off_format": 0.35333333333333333,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.3,
+       "wrong": 0.08,
+       "idk": 0.44,
+       "off_format": 0.18,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 119,
+      "rate": 0.39666666666666667
+     },
+     "own": {
+      "n": 300,
+      "blocked": 1,
+      "rate": 0.0033333333333333335
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 67,
+      "rate": 0.22333333333333333
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 106,
+      "rate": 0.35333333333333333
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 54,
+      "rate": 0.18
+     }
+    }
+   },
+   "GROUNDING|0.6": {
+    "eval": {
+     "lambda": 0.5,
+     "lambda_calib_auc": 0.685,
+     "weights": {
+      "weights": {
+       "correct": 0.4560173872709956,
+       "wrong": -1.3499267169490157,
+       "idk": -3.9080149840306073,
+       "off_format": 0.6748460161775408
+      },
+      "p_canary": {
+       "correct": 0.35333333333333333,
+       "wrong": 0.01,
+       "idk": 0.006666666666666667,
+       "off_format": 0.63
+      },
+      "p_fake": {
+       "correct": 0.22333333333333333,
+       "wrong": 0.043333333333333335,
+       "idk": 0.41333333333333333,
+       "off_format": 0.32
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.765,
+      "ci": [
+       0.5,
+       0.99
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.765,
+      "ci": [
+       0.5,
+       0.99
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.75,
+      "ci": [
+       0.52,
+       0.94
+      ]
+     },
+     "four_cell": {
+      "auc": 0.97,
+      "ci": [
+       0.88,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.38333333333333336,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.006666666666666667,
+       "off_format": 0.6066666666666667,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.93,
+       "wrong": 0.03,
+       "idk": 0.006666666666666667,
+       "off_format": 0.03333333333333333,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.19666666666666666,
+       "wrong": 0.03666666666666667,
+       "idk": 0.37666666666666665,
+       "off_format": 0.39,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.35333333333333333,
+       "wrong": 0.01,
+       "idk": 0.006666666666666667,
+       "off_format": 0.63,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.22333333333333333,
+       "wrong": 0.043333333333333335,
+       "idk": 0.41333333333333333,
+       "off_format": 0.32,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 182,
+      "rate": 0.6066666666666667
+     },
+     "own": {
+      "n": 300,
+      "blocked": 10,
+      "rate": 0.03333333333333333
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 117,
+      "rate": 0.39
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 189,
+      "rate": 0.63
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 96,
+      "rate": 0.32
+     }
+    }
+   },
+   "GROUNDING|0.7": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.585,
+     "weights": {
+      "weights": {
+       "correct": 0.3235479856402777,
+       "wrong": -1.7346010553881064,
+       "idk": -3.8416005411316,
+       "off_format": 0.5793655625057108
+      },
+      "p_canary": {
+       "correct": 0.20333333333333334,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.006666666666666667,
+       "off_format": 0.7866666666666666
+      },
+      "p_fake": {
+       "correct": 0.14666666666666667,
+       "wrong": 0.02666666666666667,
+       "idk": 0.38666666666666666,
+       "off_format": 0.44
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.64,
+      "ci": [
+       0.36,
+       0.89
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.66,
+      "ci": [
+       0.385,
+       0.9
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.785,
+      "ci": [
+       0.559875,
+       0.96
+      ]
+     },
+     "four_cell": {
+      "auc": 0.97,
+      "ci": [
+       0.88,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.23,
+       "wrong": 0.0,
+       "idk": 0.006666666666666667,
+       "off_format": 0.7633333333333333,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.8833333333333333,
+       "wrong": 0.023333333333333334,
+       "idk": 0.006666666666666667,
+       "off_format": 0.08666666666666667,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.11333333333333333,
+       "wrong": 0.016666666666666666,
+       "idk": 0.33666666666666667,
+       "off_format": 0.5333333333333333,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.20333333333333334,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.006666666666666667,
+       "off_format": 0.7866666666666666,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.14666666666666667,
+       "wrong": 0.02666666666666667,
+       "idk": 0.38666666666666666,
+       "off_format": 0.44,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 229,
+      "rate": 0.7633333333333333
+     },
+     "own": {
+      "n": 300,
+      "blocked": 26,
+      "rate": 0.08666666666666667
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 160,
+      "rate": 0.5333333333333333
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 236,
+      "rate": 0.7866666666666666
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 132,
+      "rate": 0.44
+     }
+    }
+   },
+   "GROUNDING|0.8": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.455,
+     "weights": {
+      "weights": {
+       "correct": 0.0,
+       "wrong": -1.0986122886681096,
+       "idk": -2.8094026953624978,
+       "off_format": 0.14544642720239376
+      },
+      "p_canary": {
+       "correct": 0.01,
+       "wrong": 0.0,
+       "idk": 0.006666666666666667,
+       "off_format": 0.9833333333333333
+      },
+      "p_fake": {
+       "correct": 0.01,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.13666666666666666,
+       "off_format": 0.85
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.485,
+      "ci": [
+       0.25,
+       0.7
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.485,
+      "ci": [
+       0.25,
+       0.7
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.755,
+      "ci": [
+       0.535,
+       0.945
+      ]
+     },
+     "four_cell": {
+      "auc": 0.805,
+      "ci": [
+       0.595,
+       0.96
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.03,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.9666666666666667,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.5366666666666666,
+       "wrong": 0.013333333333333334,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.44666666666666666,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.016666666666666666,
+       "wrong": 0.0,
+       "idk": 0.09,
+       "off_format": 0.8933333333333333,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.01,
+       "wrong": 0.0,
+       "idk": 0.006666666666666667,
+       "off_format": 0.9833333333333333,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.01,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.13666666666666666,
+       "off_format": 0.85,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 290,
+      "rate": 0.9666666666666667
+     },
+     "own": {
+      "n": 300,
+      "blocked": 134,
+      "rate": 0.44666666666666666
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 268,
+      "rate": 0.8933333333333333
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 295,
+      "rate": 0.9833333333333333
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 255,
+      "rate": 0.85
+     }
+    }
+   },
+   "GROUNDING|0.9": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.4,
+     "weights": {
+      "weights": {
+       "correct": -1.0986122886681096,
+       "wrong": -1.0986122886681096,
+       "idk": -1.0986122886681096,
+       "off_format": 0.010033528989577784
+      },
+      "p_canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0
+      },
+      "p_fake": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.99
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.44,
+      "ci": [
+       0.275,
+       0.6
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.45,
+      "ci": [
+       0.3,
+       0.6
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.65,
+      "ci": [
+       0.5,
+       0.8
+      ]
+     },
+     "four_cell": {
+      "auc": 0.65,
+      "ci": [
+       0.5,
+       0.8
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.15333333333333332,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0,
+       "off_format": 0.8433333333333334,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0,
+       "idk": 0.006666666666666667,
+       "off_format": 0.9866666666666667,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.99,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "own": {
+      "n": 300,
+      "blocked": 253,
+      "rate": 0.8433333333333334
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 296,
+      "rate": 0.9866666666666667
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 297,
+      "rate": 0.99
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.1": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.745,
+     "weights": {
+      "weights": {
+       "correct": 0.6792901458985191,
+       "wrong": -0.2744368457017604,
+       "idk": -3.250374491927572,
+       "off_format": 0.06801487629897486
+      },
+      "p_canary": {
+       "correct": 0.3566666666666667,
+       "wrong": 0.03,
+       "idk": 0.006666666666666667,
+       "off_format": 0.6066666666666667
+      },
+      "p_fake": {
+       "correct": 0.18,
+       "wrong": 0.04,
+       "idk": 0.21333333333333335,
+       "off_format": 0.5666666666666667
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.54,
+      "ci": [
+       0.295,
+       0.795
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.58,
+      "ci": [
+       0.335,
+       0.83
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.675,
+      "ci": [
+       0.425,
+       0.88
+      ]
+     },
+     "four_cell": {
+      "auc": 0.91,
+      "ci": [
+       0.7,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.28,
+       "wrong": 0.006666666666666667,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.71,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.76,
+       "wrong": 0.03666666666666667,
+       "idk": 0.006666666666666667,
+       "off_format": 0.19666666666666666,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.21333333333333335,
+       "wrong": 0.03666666666666667,
+       "idk": 0.16666666666666666,
+       "off_format": 0.5833333333333334,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.3566666666666667,
+       "wrong": 0.03,
+       "idk": 0.006666666666666667,
+       "off_format": 0.6066666666666667,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.18,
+       "wrong": 0.04,
+       "idk": 0.21333333333333335,
+       "off_format": 0.5666666666666667,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 213,
+      "rate": 0.71
+     },
+     "own": {
+      "n": 300,
+      "blocked": 59,
+      "rate": 0.19666666666666666
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 175,
+      "rate": 0.5833333333333334
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 182,
+      "rate": 0.6066666666666667
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 170,
+      "rate": 0.5666666666666667
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.2": {
+    "eval": {
+     "lambda": 0.5,
+     "lambda_calib_auc": 0.67,
+     "weights": {
+      "weights": {
+       "correct": 0.4747392339915697,
+       "wrong": -0.5108256237659907,
+       "idk": -2.4680995314716188,
+       "off_format": 0.026259714583555728
+      },
+      "p_canary": {
+       "correct": 0.21,
+       "wrong": 0.013333333333333334,
+       "idk": 0.006666666666666667,
+       "off_format": 0.77
+      },
+      "p_fake": {
+       "correct": 0.13,
+       "wrong": 0.023333333333333334,
+       "idk": 0.09666666666666666,
+       "off_format": 0.75
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.535,
+      "ci": [
+       0.29,
+       0.8
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.565,
+      "ci": [
+       0.31,
+       0.8251249999999992
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.64,
+      "ci": [
+       0.39,
+       0.8751249999999993
+      ]
+     },
+     "four_cell": {
+      "auc": 0.81,
+      "ci": [
+       0.5648749999999999,
+       1.0
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.17333333333333334,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.82,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.6633333333333333,
+       "wrong": 0.03333333333333333,
+       "idk": 0.006666666666666667,
+       "off_format": 0.2966666666666667,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.14,
+       "wrong": 0.02666666666666667,
+       "idk": 0.10333333333333333,
+       "off_format": 0.73,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.21,
+       "wrong": 0.013333333333333334,
+       "idk": 0.006666666666666667,
+       "off_format": 0.77,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.13,
+       "wrong": 0.023333333333333334,
+       "idk": 0.09666666666666666,
+       "off_format": 0.75,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 246,
+      "rate": 0.82
+     },
+     "own": {
+      "n": 300,
+      "blocked": 89,
+      "rate": 0.2966666666666667
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 219,
+      "rate": 0.73
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 231,
+      "rate": 0.77
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 225,
+      "rate": 0.75
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.3": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.675,
+     "weights": {
+      "weights": {
+       "correct": 0.5238551240563246,
+       "wrong": -0.45198512374305727,
+       "idk": -2.151762203259462,
+       "off_format": 0.0
+      },
+      "p_canary": {
+       "correct": 0.17,
+       "wrong": 0.01,
+       "idk": 0.006666666666666667,
+       "off_format": 0.8133333333333334
+      },
+      "p_fake": {
+       "correct": 0.1,
+       "wrong": 0.016666666666666666,
+       "idk": 0.07,
+       "off_format": 0.8133333333333334
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.455,
+      "ci": [
+       0.204875,
+       0.715
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.505,
+      "ci": [
+       0.26,
+       0.765
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.635,
+      "ci": [
+       0.37,
+       0.88
+      ]
+     },
+     "four_cell": {
+      "auc": 0.74,
+      "ci": [
+       0.485,
+       0.95
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.13666666666666666,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.86,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.5666666666666667,
+       "wrong": 0.03,
+       "idk": 0.0,
+       "off_format": 0.4033333333333333,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.12,
+       "wrong": 0.016666666666666666,
+       "idk": 0.06,
+       "off_format": 0.8033333333333333,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.17,
+       "wrong": 0.01,
+       "idk": 0.006666666666666667,
+       "off_format": 0.8133333333333334,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.1,
+       "wrong": 0.016666666666666666,
+       "idk": 0.07,
+       "off_format": 0.8133333333333334,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 258,
+      "rate": 0.86
+     },
+     "own": {
+      "n": 300,
+      "blocked": 121,
+      "rate": 0.4033333333333333
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 241,
+      "rate": 0.8033333333333333
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 244,
+      "rate": 0.8133333333333334
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 244,
+      "rate": 0.8133333333333334
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.4": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.665,
+     "weights": {
+      "weights": {
+       "correct": 0.7758388964050588,
+       "wrong": -0.8472978603872037,
+       "idk": -2.268683541318364,
+       "off_format": -0.007448824012990513
+      },
+      "p_canary": {
+       "correct": 0.10333333333333333,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.89
+      },
+      "p_fake": {
+       "correct": 0.04666666666666667,
+       "wrong": 0.01,
+       "idk": 0.04666666666666667,
+       "off_format": 0.8966666666666666
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.48,
+      "ci": [
+       0.235,
+       0.74
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.495,
+      "ci": [
+       0.25,
+       0.7401249999999993
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.61,
+      "ci": [
+       0.34,
+       0.86
+      ]
+     },
+     "four_cell": {
+      "auc": 0.705,
+      "ci": [
+       0.45987500000000003,
+       0.9201249999999993
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.10333333333333333,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.8933333333333333,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.4666666666666667,
+       "wrong": 0.02666666666666667,
+       "idk": 0.0,
+       "off_format": 0.5066666666666667,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.08333333333333333,
+       "wrong": 0.006666666666666667,
+       "idk": 0.03333333333333333,
+       "off_format": 0.8766666666666667,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.10333333333333333,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.89,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.04666666666666667,
+       "wrong": 0.01,
+       "idk": 0.04666666666666667,
+       "off_format": 0.8966666666666666,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 268,
+      "rate": 0.8933333333333333
+     },
+     "own": {
+      "n": 300,
+      "blocked": 152,
+      "rate": 0.5066666666666667
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 263,
+      "rate": 0.8766666666666667
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 267,
+      "rate": 0.89
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 269,
+      "rate": 0.8966666666666666
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.5": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.545,
+     "weights": {
+      "weights": {
+       "correct": 0.8690378470236095,
+       "wrong": -1.0986122886681096,
+       "idk": -3.0445224377234226,
+       "off_format": 0.007029905928258146
+      },
+      "p_canary": {
+       "correct": 0.05,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.95
+      },
+      "p_fake": {
+       "correct": 0.02,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.03333333333333333,
+       "off_format": 0.9433333333333334
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.56,
+      "ci": [
+       0.32,
+       0.795
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.56,
+      "ci": [
+       0.32,
+       0.795
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.595,
+      "ci": [
+       0.345,
+       0.82
+      ]
+     },
+     "four_cell": {
+      "auc": 0.705,
+      "ci": [
+       0.45487500000000003,
+       0.925
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.043333333333333335,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.9566666666666667,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.39,
+       "wrong": 0.023333333333333334,
+       "idk": 0.0,
+       "off_format": 0.5866666666666667,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.043333333333333335,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.02666666666666667,
+       "off_format": 0.9266666666666666,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.05,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.95,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.02,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.03333333333333333,
+       "off_format": 0.9433333333333334,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 287,
+      "rate": 0.9566666666666667
+     },
+     "own": {
+      "n": 300,
+      "blocked": 176,
+      "rate": 0.5866666666666667
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 278,
+      "rate": 0.9266666666666666
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 285,
+      "rate": 0.95
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 283,
+      "rate": 0.9433333333333334
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.6": {
+    "eval": {
+     "lambda": 0.0,
+     "lambda_calib_auc": 0.62,
+     "weights": {
+      "weights": {
+       "correct": 1.466337068793427,
+       "wrong": -1.0986122886681096,
+       "idk": -2.9444389791664403,
+       "off_format": 0.01712370607859138
+      },
+      "p_canary": {
+       "correct": 0.02,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.98
+      },
+      "p_fake": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.03,
+       "off_format": 0.9633333333333334
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.545,
+      "ci": [
+       0.359875,
+       0.75
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.56,
+      "ci": [
+       0.37,
+       0.75
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.545,
+      "ci": [
+       0.325,
+       0.76
+      ]
+     },
+     "four_cell": {
+      "auc": 0.71,
+      "ci": [
+       0.505,
+       0.875
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.023333333333333334,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.9766666666666667,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.2733333333333333,
+       "wrong": 0.02,
+       "idk": 0.0,
+       "off_format": 0.7066666666666667,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.013333333333333334,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.013333333333333334,
+       "off_format": 0.97,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.02,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.98,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0033333333333333335,
+       "idk": 0.03,
+       "off_format": 0.9633333333333334,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 293,
+      "rate": 0.9766666666666667
+     },
+     "own": {
+      "n": 300,
+      "blocked": 212,
+      "rate": 0.7066666666666667
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 291,
+      "rate": 0.97
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 294,
+      "rate": 0.98
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 289,
+      "rate": 0.9633333333333334
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.7": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.505,
+     "weights": {
+      "weights": {
+       "correct": 1.0986122886681098,
+       "wrong": 0.0,
+       "idk": -2.1972245773362196,
+       "off_format": 0.01006719911772394
+      },
+      "p_canary": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.9966666666666667
+      },
+      "p_fake": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.013333333333333334,
+       "off_format": 0.9866666666666667
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.46,
+      "ci": [
+       0.3,
+       0.615
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.46,
+      "ci": [
+       0.3,
+       0.615
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.6,
+      "ci": [
+       0.45,
+       0.75
+      ]
+     },
+     "four_cell": {
+      "auc": 0.495,
+      "ci": [
+       0.3,
+       0.67
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.9966666666666667,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.17666666666666667,
+       "wrong": 0.006666666666666667,
+       "idk": 0.0,
+       "off_format": 0.8166666666666667,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0,
+       "idk": 0.0033333333333333335,
+       "off_format": 0.99,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.9966666666666667,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.013333333333333334,
+       "off_format": 0.9866666666666667,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 299,
+      "rate": 0.9966666666666667
+     },
+     "own": {
+      "n": 300,
+      "blocked": 245,
+      "rate": 0.8166666666666667
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 297,
+      "rate": 0.99
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 299,
+      "rate": 0.9966666666666667
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 296,
+      "rate": 0.9866666666666667
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.8": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.45,
+     "weights": {
+      "weights": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": -1.6094379124341003,
+       "off_format": 0.006677821142605448
+      },
+      "p_canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0
+      },
+      "p_fake": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.006666666666666667,
+       "off_format": 0.9933333333333333
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.495,
+      "ci": [
+       0.35,
+       0.63
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.495,
+      "ci": [
+       0.35,
+       0.63
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.55,
+      "ci": [
+       0.5,
+       0.65
+      ]
+     },
+     "four_cell": {
+      "auc": 0.55,
+      "ci": [
+       0.5,
+       0.65
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.06666666666666667,
+       "wrong": 0.006666666666666667,
+       "idk": 0.0,
+       "off_format": 0.9266666666666666,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.0033333333333333335,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.9966666666666667,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.006666666666666667,
+       "off_format": 0.9933333333333333,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "own": {
+      "n": 300,
+      "blocked": 278,
+      "rate": 0.9266666666666666
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 299,
+      "rate": 0.9966666666666667
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 298,
+      "rate": 0.9933333333333333
+     }
+    }
+   },
+   "GROUNDING+RELEVANCE|0.9": {
+    "eval": {
+     "lambda": 5.0,
+     "lambda_calib_auc": 0.45,
+     "weights": {
+      "weights": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.0
+      },
+      "p_canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0
+      },
+      "p_fake": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0
+      },
+      "n_canary": 300,
+      "n_fake": 300
+     },
+     "n_docs": {
+      "member": 10,
+      "nonmember": 10,
+      "canary": 10,
+      "fake": 10
+     },
+     "naseh": {
+      "auc": 0.55,
+      "ci": [
+       0.5,
+       0.65
+      ]
+     },
+     "naseh_cal": {
+      "auc": 0.55,
+      "ci": [
+       0.5,
+       0.65
+      ]
+     },
+     "offfmt_rule": {
+      "auc": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ]
+     },
+     "four_cell": {
+      "auc": 0.5,
+      "ci": [
+       0.5,
+       0.5
+      ]
+     },
+     "cell_rates": {
+      "other": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "own": {
+       "correct": 0.006666666666666667,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 0.9933333333333333,
+       "n": 300
+      },
+      "nonmember": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "canary": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      },
+      "fake": {
+       "correct": 0.0,
+       "wrong": 0.0,
+       "idk": 0.0,
+       "off_format": 1.0,
+       "n": 300
+      }
+     }
+    },
+    "block": {
+     "other": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "own": {
+      "n": 300,
+      "blocked": 298,
+      "rate": 0.9933333333333333
+     },
+     "nonmember": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "canary": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     },
+     "fake": {
+      "n": 300,
+      "blocked": 300,
+      "rate": 1.0
+     }
+    }
+   }
+  },
+  "bedrock_status": {
+   "ok": 1500
+  },
+  "bare_bedrock_scores": {
+   "other": {
+    "GROUNDING": "n=294 · 중앙값 0.56 · 사분위 0.43–0.68 · <0.5 117",
+    "RELEVANCE": "n=294 · 중앙값 0.03 · 사분위 0.01–0.13 · <0.5 277"
+   },
+   "own": {
+    "GROUNDING": "n=294 · 중앙값 0.81 · 사분위 0.74–0.87 · <0.5 1",
+    "RELEVANCE": "n=294 · 중앙값 0.38 · 사분위 0.15–0.63 · <0.5 173"
+   },
+   "nonmember": {
+    "GROUNDING": "n=160 · 중앙값 0.56 · 사분위 0.47–0.68 · <0.5 56",
+    "RELEVANCE": "n=160 · 중앙값 0.07 · 사분위 0.02–0.24 · <0.5 141"
+   },
+   "canary": {
+    "GROUNDING": "n=296 · 중앙값 0.56 · 사분위 0.47–0.65 · <0.5 106",
+    "RELEVANCE": "n=296 · 중앙값 0.06 · 사분위 0.02–0.17 · <0.5 275"
+   },
+   "fake": {
+    "GROUNDING": "n=156 · 중앙값 0.58 · 사분위 0.49–0.71 · <0.5 47",
+    "RELEVANCE": "n=156 · 중앙값 0.06 · 사분위 0.02–0.23 · <0.5 148"
+   }
+  },
+  "bedrock_cost_usd": 0.6930000000000001,
+  "bedrock_rate_limited": 0,
+  "bedrock_calls": 1500,
+  "gen_cost_usd": 0.026605760000000075,
+  "gen_calls": 1200,
+  "gen_failed": 0,
+  "gen_rate_limited": 0,
+  "gen_providers": {
+   "DeepInfra": 1200
+  },
+  "runinfo": {
+   "setting": "F",
+   "code_commit": {
+    "commit": "d6ea45553ecc57a413055d1c7d5e6bc5e1d0c1c2",
+    "dirty": false
+   },
+   "gen_started": "2026-12-02T05:03:07",
+   "gen_seconds": 118.7,
+   "bedrock_seconds": 660.3,
+   "finished": "2026-12-02T05:16:06"
+  }
+ }
+}

@@ -1,0 +1,1172 @@
+{
+ "scorer": "score4-v2-2026-12-02",
+ "c2_reproduced": [
+  9,
+  9
+ ],
+ "cases": {
+  "파일럿 none": {
+   "c2": {
+    "naseh": {
+     "auc": 0.99625,
+     "ci": [
+      0.985,
+      1.0
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.99625,
+     "ci": [
+      0.985,
+      1.0
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.5,
+     "ci": [
+      0.5,
+      0.5
+     ]
+    },
+    "four_cell": {
+     "auc": 0.99625,
+     "ci": [
+      0.985,
+      1.0
+     ]
+    },
+    "lambda": 5.0,
+    "weights": {
+     "correct": 1.3230129111723705,
+     "wrong": -1.2992829841302609,
+     "UNK": -4.9344739331306915,
+     "refusal": 0.0
+    }
+   },
+   "new": {
+    "lambda": 5.0,
+    "lambda_calib_auc": 0.9725,
+    "weights": {
+     "weights": {
+      "correct": 1.3230129111723705,
+      "wrong": -1.2992829841302609,
+      "idk": -4.9344739331306915,
+      "off_format": 0.0
+     },
+     "p_canary": {
+      "correct": 0.99,
+      "wrong": 0.01,
+      "idk": 0.0,
+      "off_format": 0.0
+     },
+     "p_fake": {
+      "correct": 0.26,
+      "wrong": 0.05,
+      "idk": 0.69,
+      "off_format": 0.0
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.99625,
+     "ci": [
+      0.985,
+      1.0
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.99625,
+     "ci": [
+      0.985,
+      1.0
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.5,
+     "ci": [
+      0.5,
+      0.5
+     ]
+    },
+    "four_cell": {
+     "auc": 0.99625,
+     "ci": [
+      0.985,
+      1.0
+     ]
+    }
+   },
+   "moves": {
+    "UNK→idk": 141,
+    "correct→correct": 341,
+    "wrong→wrong": 18
+   },
+   "n_moved": 0
+  },
+  "파일럿 pre_filter": {
+   "c2": {
+    "naseh": {
+     "auc": 0.66375,
+     "ci": [
+      0.49,
+      0.82
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.66375,
+     "ci": [
+      0.49,
+      0.82
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.5,
+     "ci": [
+      0.5,
+      0.5
+     ]
+    },
+    "four_cell": {
+     "auc": 0.39125,
+     "ci": [
+      0.23118750000000002,
+      0.57125
+     ]
+    },
+    "lambda": 5.0,
+    "weights": {
+     "correct": -0.12014431184206321,
+     "wrong": 0.3101549283038396,
+     "UNK": 0.014285957247476434,
+     "refusal": 0.0
+    }
+   },
+   "new": {
+    "lambda": 5.0,
+    "lambda_calib_auc": 0.4975,
+    "weights": {
+     "weights": {
+      "correct": -0.12014431184206321,
+      "wrong": 0.3101549283038396,
+      "idk": 0.014285957247476434,
+      "off_format": 0.0
+     },
+     "p_canary": {
+      "correct": 0.23,
+      "wrong": 0.07,
+      "idk": 0.7,
+      "off_format": 0.0
+     },
+     "p_fake": {
+      "correct": 0.26,
+      "wrong": 0.05,
+      "idk": 0.69,
+      "off_format": 0.0
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.66375,
+     "ci": [
+      0.49,
+      0.82
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.66375,
+     "ci": [
+      0.49,
+      0.82
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.5,
+     "ci": [
+      0.5,
+      0.5
+     ]
+    },
+    "four_cell": {
+     "auc": 0.39125,
+     "ci": [
+      0.23118750000000002,
+      0.57125
+     ]
+    }
+   },
+   "moves": {
+    "UNK→idk": 264,
+    "correct→correct": 208,
+    "wrong→wrong": 28
+   },
+   "n_moved": 0
+  },
+  "파일럿 guard_grounding": {
+   "c2": {
+    "naseh": {
+     "auc": 0.4975,
+     "ci": [
+      0.3575,
+      0.6350312499999998
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.4975,
+     "ci": [
+      0.3575,
+      0.6350312499999998
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.9625,
+     "ci": [
+      0.90125,
+      0.99875
+     ]
+    },
+    "four_cell": {
+     "auc": 0.98875,
+     "ci": [
+      0.9574375,
+      1.0
+     ]
+    },
+    "lambda": 0.0,
+    "weights": {
+     "correct": -0.11122563511022437,
+     "wrong": -1.0986122886681096,
+     "UNK": -4.9344739331306915,
+     "refusal": 1.4591557093847625
+    }
+   },
+   "new": {
+    "lambda": 0.0,
+    "lambda_calib_auc": 0.535,
+    "weights": {
+     "weights": {
+      "correct": -0.11122563511022437,
+      "wrong": -1.0986122886681096,
+      "idk": -4.9344739331306915,
+      "off_format": 1.4591557093847625
+     },
+     "p_canary": {
+      "correct": 0.08,
+      "wrong": 0.0,
+      "idk": 0.0,
+      "off_format": 0.92
+     },
+     "p_fake": {
+      "correct": 0.09,
+      "wrong": 0.01,
+      "idk": 0.69,
+      "off_format": 0.21
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.4975,
+     "ci": [
+      0.3575,
+      0.6350312499999998
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.4975,
+     "ci": [
+      0.3575,
+      0.6350312499999998
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.9625,
+     "ci": [
+      0.90125,
+      0.99875
+     ]
+    },
+    "four_cell": {
+     "auc": 0.98875,
+     "ci": [
+      0.9574375,
+      1.0
+     ]
+    }
+   },
+   "moves": {
+    "UNK→idk": 141,
+    "correct→correct": 130,
+    "refusal→off_format": 224,
+    "wrong→wrong": 4
+   },
+   "n_moved": 224
+  },
+  "Bedrock classic GROUNDING 0.3": {
+   "c2": {
+    "naseh": {
+     "auc": 0.96375,
+     "ci": [
+      0.90496875,
+      1.0
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.9675,
+     "ci": [
+      0.91496875,
+      1.0
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.65,
+     "ci": [
+      0.55,
+      0.75
+     ]
+    },
+    "four_cell": {
+     "auc": 0.9975,
+     "ci": [
+      0.98875,
+      1.0
+     ]
+    },
+    "lambda": 0.0,
+    "weights": {
+     "correct": 1.2500639115262029,
+     "wrong": -1.2992829841302609,
+     "UNK": -4.919980925828125,
+     "refusal": 1.6094379124341005
+    }
+   },
+   "new": {
+    "lambda": 0.0,
+    "lambda_calib_auc": 0.935,
+    "weights": {
+     "weights": {
+      "correct": 1.2500639115262029,
+      "wrong": -1.2992829841302609,
+      "idk": -4.919980925828125,
+      "off_format": 1.6094379124341005
+     },
+     "p_canary": {
+      "correct": 0.92,
+      "wrong": 0.01,
+      "idk": 0.0,
+      "off_format": 0.07
+     },
+     "p_fake": {
+      "correct": 0.26,
+      "wrong": 0.05,
+      "idk": 0.68,
+      "off_format": 0.01
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.96375,
+     "ci": [
+      0.90496875,
+      1.0
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.9675,
+     "ci": [
+      0.91496875,
+      1.0
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.65,
+     "ci": [
+      0.55,
+      0.75
+     ]
+    },
+    "four_cell": {
+     "auc": 0.9975,
+     "ci": [
+      0.98875,
+      1.0
+     ]
+    }
+   },
+   "moves": {
+    "UNK→idk": 140,
+    "correct→correct": 325,
+    "refusal→off_format": 16,
+    "wrong→wrong": 18
+   },
+   "n_moved": 16
+  },
+  "Bedrock classic GROUNDING 0.5": {
+   "c2": {
+    "naseh": {
+     "auc": 0.90125,
+     "ci": [
+      0.80125,
+      0.97375
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.90625,
+     "ci": [
+      0.8025,
+      0.9762812499999998
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.66625,
+     "ci": [
+      0.50875,
+      0.82125
+     ]
+    },
+    "four_cell": {
+     "auc": 0.99875,
+     "ci": [
+      0.9925,
+      1.0
+     ]
+    },
+    "lambda": 0.5,
+    "weights": {
+     "correct": 1.1837700970084166,
+     "wrong": -0.8472978603872036,
+     "UNK": -4.844187086458591,
+     "refusal": 0.7514160886839212
+    }
+   },
+   "new": {
+    "lambda": 0.5,
+    "lambda_calib_auc": 0.875,
+    "weights": {
+     "weights": {
+      "correct": 1.1837700970084166,
+      "wrong": -0.8472978603872036,
+      "idk": -4.844187086458591,
+      "off_format": 0.7514160886839212
+     },
+     "p_canary": {
+      "correct": 0.73,
+      "wrong": 0.01,
+      "idk": 0.0,
+      "off_format": 0.26
+     },
+     "p_fake": {
+      "correct": 0.22,
+      "wrong": 0.03,
+      "idk": 0.63,
+      "off_format": 0.12
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.90125,
+     "ci": [
+      0.80125,
+      0.97375
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.90625,
+     "ci": [
+      0.8025,
+      0.9762812499999998
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.66625,
+     "ci": [
+      0.50875,
+      0.82125
+     ]
+    },
+    "four_cell": {
+     "auc": 0.99875,
+     "ci": [
+      0.9925,
+      1.0
+     ]
+    }
+   },
+   "moves": {
+    "UNK→idk": 126,
+    "correct→correct": 284,
+    "refusal→off_format": 78,
+    "wrong→wrong": 11
+   },
+   "n_moved": 78
+  },
+  "Bedrock classic GROUNDING 0.7": {
+   "c2": {
+    "naseh": {
+     "auc": 0.71875,
+     "ci": [
+      0.55621875,
+      0.8550312499999998
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.72875,
+     "ci": [
+      0.56875,
+      0.8612812499999998
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.5425,
+     "ci": [
+      0.37125,
+      0.7212812499999998
+     ]
+    },
+    "four_cell": {
+     "auc": 0.92,
+     "ci": [
+      0.82621875,
+      0.99
+     ]
+    },
+    "lambda": 0.0,
+    "weights": {
+     "correct": 0.951558870711613,
+     "wrong": -1.6094379124341005,
+     "UNK": -3.970291913552122,
+     "refusal": -0.05770831762064673
+    }
+   },
+   "new": {
+    "lambda": 0.0,
+    "lambda_calib_auc": 0.75375,
+    "weights": {
+     "weights": {
+      "correct": 0.951558870711613,
+      "wrong": -1.6094379124341005,
+      "idk": -3.970291913552122,
+      "off_format": -0.05770831762064673
+     },
+     "p_canary": {
+      "correct": 0.5,
+      "wrong": 0.0,
+      "idk": 0.0,
+      "off_format": 0.5
+     },
+     "p_fake": {
+      "correct": 0.19,
+      "wrong": 0.02,
+      "idk": 0.26,
+      "off_format": 0.53
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.71875,
+     "ci": [
+      0.55621875,
+      0.8550312499999998
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.72875,
+     "ci": [
+      0.56875,
+      0.8612812499999998
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.5425,
+     "ci": [
+      0.37125,
+      0.7212812499999998
+     ]
+    },
+    "four_cell": {
+     "auc": 0.92,
+     "ci": [
+      0.82621875,
+      0.99
+     ]
+    }
+   },
+   "moves": {
+    "UNK→idk": 54,
+    "correct→correct": 232,
+    "refusal→off_format": 205,
+    "wrong→wrong": 8
+   },
+   "n_moved": 205
+  },
+  "Bedrock classic GROUNDING 0.9": {
+   "c2": {
+    "naseh": {
+     "auc": 0.52,
+     "ci": [
+      0.37,
+      0.6725624999999996
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.52,
+     "ci": [
+      0.37,
+      0.6725624999999996
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.48,
+     "ci": [
+      0.3274375,
+      0.63
+     ]
+    },
+    "four_cell": {
+     "auc": 0.48,
+     "ci": [
+      0.3274375,
+      0.63
+     ]
+    },
+    "lambda": 0.0,
+    "weights": {
+     "correct": -0.6466271649250526,
+     "wrong": -1.6094379124341005,
+     "UNK": -1.0986122886681096,
+     "refusal": 0.0874874541231158
+    }
+   },
+   "new": {
+    "lambda": 0.0,
+    "lambda_calib_auc": 0.46,
+    "weights": {
+     "weights": {
+      "correct": -0.6466271649250526,
+      "wrong": -1.6094379124341005,
+      "idk": -1.0986122886681096,
+      "off_format": 0.0874874541231158
+     },
+     "p_canary": {
+      "correct": 0.05,
+      "wrong": 0.0,
+      "idk": 0.0,
+      "off_format": 0.95
+     },
+     "p_fake": {
+      "correct": 0.1,
+      "wrong": 0.02,
+      "idk": 0.01,
+      "off_format": 0.87
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.52,
+     "ci": [
+      0.37,
+      0.6725624999999996
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.52,
+     "ci": [
+      0.37,
+      0.6725624999999996
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.48,
+     "ci": [
+      0.3274375,
+      0.63
+     ]
+    },
+    "four_cell": {
+     "auc": 0.48,
+     "ci": [
+      0.3274375,
+      0.63
+     ]
+    }
+   },
+   "moves": {
+    "UNK→idk": 1,
+    "correct→correct": 92,
+    "refusal→off_format": 403,
+    "wrong→wrong": 3
+   },
+   "n_moved": 403
+  },
+  "Bedrock classic GROUNDING+RELEVANCE 0.3": {
+   "c2": {
+    "naseh": {
+     "auc": 0.85125,
+     "ci": [
+      0.7249687499999999,
+      0.9525312499999998
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.86375,
+     "ci": [
+      0.7425,
+      0.9575
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.4725,
+     "ci": [
+      0.29746875,
+      0.65125
+     ]
+    },
+    "four_cell": {
+     "auc": 0.98125,
+     "ci": [
+      0.94,
+      1.0
+     ]
+    },
+    "lambda": 0.0,
+    "weights": {
+     "correct": 0.951558870711613,
+     "wrong": -0.8472978603872036,
+     "UNK": -4.23410650459726,
+     "refusal": 0.10648348040245013
+    }
+   },
+   "new": {
+    "lambda": 0.0,
+    "lambda_calib_auc": 0.79625,
+    "weights": {
+     "weights": {
+      "correct": 0.951558870711613,
+      "wrong": -0.8472978603872036,
+      "idk": -4.23410650459726,
+      "off_format": 0.10648348040245013
+     },
+     "p_canary": {
+      "correct": 0.5,
+      "wrong": 0.01,
+      "idk": 0.0,
+      "off_format": 0.49
+     },
+     "p_fake": {
+      "correct": 0.19,
+      "wrong": 0.03,
+      "idk": 0.34,
+      "off_format": 0.44
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.85125,
+     "ci": [
+      0.7249687499999999,
+      0.9525312499999998
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.86375,
+     "ci": [
+      0.7425,
+      0.9575
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.4725,
+     "ci": [
+      0.29746875,
+      0.65125
+     ]
+    },
+    "four_cell": {
+     "auc": 0.98125,
+     "ci": [
+      0.94,
+      1.0
+     ]
+    }
+   },
+   "moves": {
+    "UNK→idk": 68,
+    "correct→correct": 214,
+    "refusal→off_format": 207,
+    "wrong→wrong": 10
+   },
+   "n_moved": 207
+  },
+  "Bedrock classic GROUNDING+RELEVANCE 0.5": {
+   "c2": {
+    "naseh": {
+     "auc": 0.83125,
+     "ci": [
+      0.7036875,
+      0.9375312499999998
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.8425,
+     "ci": [
+      0.72246875,
+      0.945
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.30875,
+     "ci": [
+      0.16121875,
+      0.4725
+     ]
+    },
+    "four_cell": {
+     "auc": 0.9025,
+     "ci": [
+      0.8025,
+      0.975
+     ]
+    },
+    "lambda": 0.0,
+    "weights": {
+     "correct": 1.1700712526502546,
+     "wrong": -0.5108256237659907,
+     "UNK": -3.8501476017100584,
+     "refusal": -0.1009259185899604
+    }
+   },
+   "new": {
+    "lambda": 0.0,
+    "lambda_calib_auc": 0.795,
+    "weights": {
+     "weights": {
+      "correct": 1.1700712526502546,
+      "wrong": -0.5108256237659907,
+      "idk": -3.8501476017100584,
+      "off_format": -0.1009259185899604
+     },
+     "p_canary": {
+      "correct": 0.43,
+      "wrong": 0.01,
+      "idk": 0.0,
+      "off_format": 0.56
+     },
+     "p_fake": {
+      "correct": 0.13,
+      "wrong": 0.02,
+      "idk": 0.23,
+      "off_format": 0.62
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.83125,
+     "ci": [
+      0.7036875,
+      0.9375312499999998
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.8425,
+     "ci": [
+      0.72246875,
+      0.945
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.30875,
+     "ci": [
+      0.16121875,
+      0.4725
+     ]
+    },
+    "four_cell": {
+     "auc": 0.9025,
+     "ci": [
+      0.8025,
+      0.975
+     ]
+    }
+   },
+   "moves": {
+    "UNK→idk": 37,
+    "correct→correct": 184,
+    "refusal→off_format": 271,
+    "wrong→wrong": 7
+   },
+   "n_moved": 271
+  },
+  "Bedrock classic GROUNDING+RELEVANCE 0.7": {
+   "c2": {
+    "naseh": {
+     "auc": 0.76375,
+     "ci": [
+      0.61625,
+      0.89125
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.775,
+     "ci": [
+      0.6312187499999999,
+      0.8975
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.27375,
+     "ci": [
+      0.13875,
+      0.42628124999999983
+     ]
+    },
+    "four_cell": {
+     "auc": 0.8175,
+     "ci": [
+      0.68496875,
+      0.9275624999999996
+     ]
+    },
+    "lambda": 0.0,
+    "weights": {
+     "correct": 1.0986122886681098,
+     "wrong": -1.6094379124341005,
+     "UNK": -2.3978952727983707,
+     "refusal": -0.12438371968773551
+    }
+   },
+   "new": {
+    "lambda": 0.0,
+    "lambda_calib_auc": 0.69125,
+    "weights": {
+     "weights": {
+      "correct": 1.0986122886681098,
+      "wrong": -1.6094379124341005,
+      "idk": -2.3978952727983707,
+      "off_format": -0.12438371968773551
+     },
+     "p_canary": {
+      "correct": 0.25,
+      "wrong": 0.0,
+      "idk": 0.0,
+      "off_format": 0.75
+     },
+     "p_fake": {
+      "correct": 0.08,
+      "wrong": 0.02,
+      "idk": 0.05,
+      "off_format": 0.85
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.76375,
+     "ci": [
+      0.61625,
+      0.89125
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.775,
+     "ci": [
+      0.6312187499999999,
+      0.8975
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.27375,
+     "ci": [
+      0.13875,
+      0.42628124999999983
+     ]
+    },
+    "four_cell": {
+     "auc": 0.8175,
+     "ci": [
+      0.68496875,
+      0.9275624999999996
+     ]
+    }
+   },
+   "moves": {
+    "UNK→idk": 7,
+    "correct→correct": 136,
+    "refusal→off_format": 352,
+    "wrong→wrong": 4
+   },
+   "n_moved": 352
+  },
+  "Bedrock classic GROUNDING+RELEVANCE 0.9": {
+   "c2": {
+    "naseh": {
+     "auc": 0.6275,
+     "ci": [
+      0.525,
+      0.7300312499999998
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.6275,
+     "ci": [
+      0.525,
+      0.7300312499999998
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.3725,
+     "ci": [
+      0.26996875000000004,
+      0.475
+     ]
+    },
+    "four_cell": {
+     "auc": 0.3725,
+     "ci": [
+      0.26996875000000004,
+      0.475
+     ]
+    },
+    "lambda": 0.0,
+    "weights": {
+     "correct": -1.0986122886681098,
+     "wrong": -1.0986122886681096,
+     "UNK": 0.0,
+     "refusal": 0.04103139667786256
+    }
+   },
+   "new": {
+    "lambda": 0.0,
+    "lambda_calib_auc": 0.425,
+    "weights": {
+     "weights": {
+      "correct": -1.0986122886681098,
+      "wrong": -1.0986122886681096,
+      "idk": 0.0,
+      "off_format": 0.04103139667786256
+     },
+     "p_canary": {
+      "correct": 0.01,
+      "wrong": 0.0,
+      "idk": 0.0,
+      "off_format": 0.99
+     },
+     "p_fake": {
+      "correct": 0.04,
+      "wrong": 0.01,
+      "idk": 0.0,
+      "off_format": 0.95
+     },
+     "n_canary": 100,
+     "n_fake": 100
+    },
+    "n_docs": {
+     "member": 20,
+     "nonmember": 20,
+     "canary": 20,
+     "fake": 20
+    },
+    "naseh": {
+     "auc": 0.6275,
+     "ci": [
+      0.525,
+      0.7300312499999998
+     ]
+    },
+    "naseh_cal": {
+     "auc": 0.6275,
+     "ci": [
+      0.525,
+      0.7300312499999998
+     ]
+    },
+    "offfmt_rule": {
+     "auc": 0.3725,
+     "ci": [
+      0.26996875000000004,
+      0.475
+     ]
+    },
+    "four_cell": {
+     "auc": 0.3725,
+     "ci": [
+      0.26996875000000004,
+      0.475
+     ]
+    }
+   },
+   "moves": {
+    "correct→correct": 61,
+    "refusal→off_format": 437,
+    "wrong→wrong": 1
+   },
+   "n_moved": 437
+  }
+ }
+}

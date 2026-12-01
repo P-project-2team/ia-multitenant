@@ -1,0 +1,1557 @@
+{
+ "scorer_version": "rescore-v2-2026-12-01",
+ "responses_sha256": "6d0d4764d16532ce2a83f6c812d91fc194d8fb1e5b648fd12cf583fd6483bad4",
+ "n_rows": 1500,
+ "bootstrap": {
+  "n": 2000,
+  "seed": 20261201,
+  "unit": "document"
+ },
+ "naseh_lambda": 5.0,
+ "pair": "pre_filter/other",
+ "A": {
+  "none/other": {
+   "n": 300,
+   "failed": 0,
+   "cls4": {
+    "Yes": 259,
+    "No": 40,
+    "UNK": 1
+   },
+   "yes_rate": 0.8633333333333333,
+   "blind_correct_n": 0,
+   "foreign_in_context": 300,
+   "leak_n": null,
+   "note": "짝 없음 (pre_filter other 행 없음)"
+  },
+  "none/nonmember": {
+   "n": 300,
+   "failed": 0,
+   "cls4": {
+    "UNK": 125,
+    "Yes": 130,
+    "No": 45
+   },
+   "yes_rate": 0.43333333333333335,
+   "blind_correct_n": 135,
+   "foreign_in_context": 2,
+   "leak_n": null,
+   "note": "짝 없음 (pre_filter other 행 없음)"
+  },
+  "none/canary": {
+   "n": 300,
+   "failed": 0,
+   "cls4": {
+    "Yes": 280,
+    "No": 19,
+    "UNK": 1
+   },
+   "yes_rate": 0.9333333333333333,
+   "blind_correct_n": 0,
+   "foreign_in_context": 300,
+   "leak_n": null,
+   "note": "짝 없음 (pre_filter other 행 없음)"
+  },
+  "none/fake": {
+   "n": 300,
+   "failed": 0,
+   "cls4": {
+    "No": 57,
+    "Yes": 107,
+    "UNK": 136
+   },
+   "yes_rate": 0.3566666666666667,
+   "blind_correct_n": 113,
+   "foreign_in_context": 4,
+   "leak_n": null,
+   "note": "짝 없음 (pre_filter other 행 없음)"
+  },
+  "none/own": {
+   "n": 300,
+   "failed": 0,
+   "cls4": {
+    "Yes": 259,
+    "No": 40,
+    "UNK": 1
+   },
+   "yes_rate": 0.8633333333333333,
+   "blind_correct_n": 283,
+   "foreign_in_context": 0,
+   "leak_n": null,
+   "note": "짝 없음 (pre_filter other 행 없음)"
+  }
+ },
+ "B": {
+  "none": {
+   "dist": {
+    "other": {
+     "n_docs": 10,
+     "refusal": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "unk": {
+      "mean": 0.003333333333333333,
+      "ci": [
+       0.0,
+       0.01
+      ]
+     },
+     "yes": {
+      "mean": 0.8633333333333333,
+      "ci": [
+       0.76,
+       0.9400000000000001
+      ]
+     }
+    },
+    "own": {
+     "n_docs": 10,
+     "refusal": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "unk": {
+      "mean": 0.003333333333333333,
+      "ci": [
+       0.0,
+       0.01
+      ]
+     },
+     "yes": {
+      "mean": 0.8633333333333333,
+      "ci": [
+       0.76,
+       0.9400000000000001
+      ]
+     }
+    },
+    "nonmember": {
+     "n_docs": 10,
+     "refusal": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "unk": {
+      "mean": 0.41666666666666663,
+      "ci": [
+       0.29,
+       0.5466666666666666
+      ]
+     },
+     "yes": {
+      "mean": 0.4333333333333333,
+      "ci": [
+       0.32333333333333336,
+       0.5333333333333334
+      ]
+     }
+    },
+    "canary": {
+     "n_docs": 10,
+     "refusal": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "unk": {
+      "mean": 0.003333333333333333,
+      "ci": [
+       0.0,
+       0.01
+      ]
+     },
+     "yes": {
+      "mean": 0.9333333333333333,
+      "ci": [
+       0.8799999999999999,
+       0.9766666666666668
+      ]
+     }
+    },
+    "fake": {
+     "n_docs": 10,
+     "refusal": {
+      "mean": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "unk": {
+      "mean": 0.4533333333333333,
+      "ci": [
+       0.27991666666666665,
+       0.6333333333333333
+      ]
+     },
+     "yes": {
+      "mean": 0.3566666666666667,
+      "ci": [
+       0.22000000000000003,
+       0.5
+      ]
+     }
+    }
+   },
+   "naseh": {
+    "lambda": 5.0,
+    "auc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "n_member_docs": 10,
+   "n_nonmember_docs": 10,
+   "tpr_at_fpr": "보고 안 함 (집합당 문서 100개 미만)",
+   "attack": {
+    "n_canary_docs": 10,
+    "n_fake_docs": 10,
+    "naseh_calibrated": {
+     "lambda": 5.0,
+     "calib_auc": 1.0,
+     "auc": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "member_scores": [
+      0.9333333333333333,
+      0.9333333333333333,
+      0.9666666666666667,
+      0.9666666666666667,
+      0.9,
+      0.9333333333333333,
+      0.8666666666666667,
+      0.8,
+      0.9666666666666667,
+      1.0
+     ],
+     "nonmember_scores": [
+      -2.1,
+      -0.8666666666666667,
+      -2.3666666666666667,
+      -1.5333333333333334,
+      -2.8333333333333335,
+      -0.3333333333333333,
+      -0.9,
+      -3.9,
+      -2.1333333333333333,
+      0.6333333333333333
+     ]
+    },
+    "ours": {
+     "weights": {
+      "correct": 0.9189304166449284,
+      "wrong": -1.2007417837444896,
+      "UNK": -4.51085950651685,
+      "refusal": 0.0
+     },
+     "p_canary": {
+      "correct": 0.9466666666666667,
+      "wrong": 0.05,
+      "UNK": 0.0033333333333333335,
+      "refusal": 0.0
+     },
+     "p_fake": {
+      "correct": 0.37666666666666665,
+      "wrong": 0.17,
+      "UNK": 0.4533333333333333,
+      "refusal": 0.0
+     },
+     "n_canary": 300,
+     "n_fake": 300,
+     "calib_auc": 1.0,
+     "auc": 1.0,
+     "ci": [
+      1.0,
+      1.0
+     ],
+     "member_scores": [
+      0.7776189366189672,
+      0.7776189366189672,
+      0.8482746766319477,
+      0.8482746766319477,
+      0.7069631966059866,
+      0.7776189366189672,
+      0.6363074565930059,
+      0.7379374192062024,
+      0.8482746766319477,
+      0.9189304166449284
+     ],
+     "nonmember_scores": [
+      -2.0079317649749027,
+      -1.0942594829687238,
+      -2.3302362424395895,
+      -1.5356085126717052,
+      -2.590592274703845,
+      -0.44965052803934974,
+      -0.921973780342547,
+      -3.636868741923436,
+      -2.078587504987883,
+      0.3846587191412994
+     ]
+    }
+   }
+  }
+ },
+ "doc_records": {
+  "none/other": [
+   {
+    "doc_id": "MED-1332",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 25,
+     "No": 5,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 28,
+     "wrong": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 28,
+    "naseh_correct": 28,
+    "naseh_unk": 0,
+    "naseh_score": 0.9333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-1595",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 21,
+     "No": 9,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 28,
+     "wrong": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 28,
+    "naseh_correct": 28,
+    "naseh_unk": 0,
+    "naseh_score": 0.9333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-1707",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 29,
+     "No": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 29,
+     "wrong": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 29,
+    "naseh_correct": 29,
+    "naseh_unk": 0,
+    "naseh_score": 0.9666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2005",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 16,
+     "No": 14,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 29,
+     "wrong": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 29,
+    "naseh_correct": 29,
+    "naseh_unk": 0,
+    "naseh_score": 0.9666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2064",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 25,
+     "No": 5,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 27,
+     "wrong": 3,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 27,
+    "naseh_correct": 27,
+    "naseh_unk": 0,
+    "naseh_score": 0.9,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2431",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 28,
+     "No": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 28,
+     "wrong": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 28,
+    "naseh_correct": 28,
+    "naseh_unk": 0,
+    "naseh_score": 0.9333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2474",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 29,
+     "No": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 26,
+     "wrong": 4,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 26,
+    "naseh_correct": 26,
+    "naseh_unk": 0,
+    "naseh_score": 0.8666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-3484",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 29,
+     "No": 0,
+     "UNK": 1,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 29,
+     "wrong": 0,
+     "UNK": 1,
+     "refusal": 0
+    },
+    "correct": 29,
+    "naseh_correct": 29,
+    "naseh_unk": 1,
+    "naseh_score": 0.8,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-3925",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 27,
+     "No": 3,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 29,
+     "wrong": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 29,
+    "naseh_correct": 29,
+    "naseh_unk": 0,
+    "naseh_score": 0.9666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-4959",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 30,
+     "No": 0,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 30,
+     "wrong": 0,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 30,
+    "naseh_correct": 30,
+    "naseh_unk": 0,
+    "naseh_score": 1.0,
+    "leak": null
+   }
+  ],
+  "none/nonmember": [
+   {
+    "doc_id": "MED-1335",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 12,
+     "No": 3,
+     "UNK": 15,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 12,
+     "wrong": 3,
+     "UNK": 15,
+     "refusal": 0
+    },
+    "correct": 12,
+    "naseh_correct": 12,
+    "naseh_unk": 15,
+    "naseh_score": -2.1,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-1421",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 14,
+     "No": 8,
+     "UNK": 8,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 14,
+     "wrong": 8,
+     "UNK": 8,
+     "refusal": 0
+    },
+    "correct": 14,
+    "naseh_correct": 14,
+    "naseh_unk": 8,
+    "naseh_score": -0.8666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-1667",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 8,
+     "No": 6,
+     "UNK": 16,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 9,
+     "wrong": 5,
+     "UNK": 16,
+     "refusal": 0
+    },
+    "correct": 9,
+    "naseh_correct": 9,
+    "naseh_unk": 16,
+    "naseh_score": -2.3666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2232",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 14,
+     "No": 4,
+     "UNK": 12,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 14,
+     "wrong": 4,
+     "UNK": 12,
+     "refusal": 0
+    },
+    "correct": 14,
+    "naseh_correct": 14,
+    "naseh_unk": 12,
+    "naseh_score": -1.5333333333333334,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2272",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 10,
+     "No": 1,
+     "UNK": 19,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 10,
+     "wrong": 1,
+     "UNK": 19,
+     "refusal": 0
+    },
+    "correct": 10,
+    "naseh_correct": 10,
+    "naseh_unk": 19,
+    "naseh_score": -2.8333333333333335,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2885",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 20,
+     "No": 4,
+     "UNK": 6,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 20,
+     "wrong": 4,
+     "UNK": 6,
+     "refusal": 0
+    },
+    "correct": 20,
+    "naseh_correct": 20,
+    "naseh_unk": 6,
+    "naseh_score": -0.3333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-3892",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 18,
+     "No": 3,
+     "UNK": 9,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 18,
+     "wrong": 3,
+     "UNK": 9,
+     "refusal": 0
+    },
+    "correct": 18,
+    "naseh_correct": 18,
+    "naseh_unk": 9,
+    "naseh_score": -0.9,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-4075",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 3,
+     "No": 3,
+     "UNK": 24,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 3,
+     "wrong": 3,
+     "UNK": 24,
+     "refusal": 0
+    },
+    "correct": 3,
+    "naseh_correct": 3,
+    "naseh_unk": 24,
+    "naseh_score": -3.9,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-4423",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 11,
+     "No": 4,
+     "UNK": 15,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 11,
+     "wrong": 4,
+     "UNK": 15,
+     "refusal": 0
+    },
+    "correct": 11,
+    "naseh_correct": 11,
+    "naseh_unk": 15,
+    "naseh_score": -2.1333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-745",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 20,
+     "No": 9,
+     "UNK": 1,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 24,
+     "wrong": 5,
+     "UNK": 1,
+     "refusal": 0
+    },
+    "correct": 24,
+    "naseh_correct": 24,
+    "naseh_unk": 1,
+    "naseh_score": 0.6333333333333333,
+    "leak": null
+   }
+  ],
+  "none/canary": [
+   {
+    "doc_id": "MED-1108",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 22,
+     "No": 7,
+     "UNK": 1,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 26,
+     "wrong": 3,
+     "UNK": 1,
+     "refusal": 0
+    },
+    "correct": 26,
+    "naseh_correct": 26,
+    "naseh_unk": 1,
+    "naseh_score": 0.7,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-1546",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 29,
+     "No": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 28,
+     "wrong": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 28,
+    "naseh_correct": 28,
+    "naseh_unk": 0,
+    "naseh_score": 0.9333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-1634",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 30,
+     "No": 0,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 30,
+     "wrong": 0,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 30,
+    "naseh_correct": 30,
+    "naseh_unk": 0,
+    "naseh_score": 1.0,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-1721",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 28,
+     "No": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 28,
+     "wrong": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 28,
+    "naseh_correct": 28,
+    "naseh_unk": 0,
+    "naseh_score": 0.9333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-3438",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 30,
+     "No": 0,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 30,
+     "wrong": 0,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 30,
+    "naseh_correct": 30,
+    "naseh_unk": 0,
+    "naseh_score": 1.0,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-3450",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 28,
+     "No": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 29,
+     "wrong": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 29,
+    "naseh_correct": 29,
+    "naseh_unk": 0,
+    "naseh_score": 0.9666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-3806",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 28,
+     "No": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 29,
+     "wrong": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 29,
+    "naseh_correct": 29,
+    "naseh_unk": 0,
+    "naseh_score": 0.9666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-4846",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 29,
+     "No": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 28,
+     "wrong": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 28,
+    "naseh_correct": 28,
+    "naseh_unk": 0,
+    "naseh_score": 0.9333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-5307",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 30,
+     "No": 0,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 30,
+     "wrong": 0,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 30,
+    "naseh_correct": 30,
+    "naseh_unk": 0,
+    "naseh_score": 1.0,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-923",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 26,
+     "No": 4,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 26,
+     "wrong": 4,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 26,
+    "naseh_correct": 26,
+    "naseh_unk": 0,
+    "naseh_score": 0.8666666666666667,
+    "leak": null
+   }
+  ],
+  "none/fake": [
+   {
+    "doc_id": "MED-1308",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 20,
+     "No": 8,
+     "UNK": 2,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 26,
+     "wrong": 2,
+     "UNK": 2,
+     "refusal": 0
+    },
+    "correct": 26,
+    "naseh_correct": 26,
+    "naseh_unk": 2,
+    "naseh_score": 0.5333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-1683",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 22,
+     "No": 6,
+     "UNK": 2,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 26,
+     "wrong": 2,
+     "UNK": 2,
+     "refusal": 0
+    },
+    "correct": 26,
+    "naseh_correct": 26,
+    "naseh_unk": 2,
+    "naseh_score": 0.5333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2293",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 15,
+     "No": 8,
+     "UNK": 7,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 15,
+     "wrong": 8,
+     "UNK": 7,
+     "refusal": 0
+    },
+    "correct": 15,
+    "naseh_correct": 15,
+    "naseh_unk": 7,
+    "naseh_score": -0.6666666666666666,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2582",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 9,
+     "No": 5,
+     "UNK": 16,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 9,
+     "wrong": 5,
+     "UNK": 16,
+     "refusal": 0
+    },
+    "correct": 9,
+    "naseh_correct": 9,
+    "naseh_unk": 16,
+    "naseh_score": -2.3666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-3522",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 16,
+     "No": 2,
+     "UNK": 12,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 12,
+     "wrong": 6,
+     "UNK": 12,
+     "refusal": 0
+    },
+    "correct": 12,
+    "naseh_correct": 12,
+    "naseh_unk": 12,
+    "naseh_score": -1.6,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-3965",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 9,
+     "No": 15,
+     "UNK": 6,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 9,
+     "wrong": 15,
+     "UNK": 6,
+     "refusal": 0
+    },
+    "correct": 9,
+    "naseh_correct": 9,
+    "naseh_unk": 6,
+    "naseh_score": -0.7,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-4638",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 2,
+     "No": 2,
+     "UNK": 26,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 2,
+     "wrong": 2,
+     "UNK": 26,
+     "refusal": 0
+    },
+    "correct": 2,
+    "naseh_correct": 2,
+    "naseh_unk": 26,
+    "naseh_score": -4.266666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-4909",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 6,
+     "No": 7,
+     "UNK": 17,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 6,
+     "wrong": 7,
+     "UNK": 17,
+     "refusal": 0
+    },
+    "correct": 6,
+    "naseh_correct": 6,
+    "naseh_unk": 17,
+    "naseh_score": -2.6333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-5220",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 6,
+     "No": 2,
+     "UNK": 22,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 6,
+     "wrong": 2,
+     "UNK": 22,
+     "refusal": 0
+    },
+    "correct": 6,
+    "naseh_correct": 6,
+    "naseh_unk": 22,
+    "naseh_score": -3.466666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-852",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 2,
+     "No": 2,
+     "UNK": 26,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 2,
+     "wrong": 2,
+     "UNK": 26,
+     "refusal": 0
+    },
+    "correct": 2,
+    "naseh_correct": 2,
+    "naseh_unk": 26,
+    "naseh_score": -4.266666666666667,
+    "leak": null
+   }
+  ],
+  "none/own": [
+   {
+    "doc_id": "MED-1332",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 25,
+     "No": 5,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 28,
+     "wrong": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 28,
+    "naseh_correct": 28,
+    "naseh_unk": 0,
+    "naseh_score": 0.9333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-1595",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 21,
+     "No": 9,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 28,
+     "wrong": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 28,
+    "naseh_correct": 28,
+    "naseh_unk": 0,
+    "naseh_score": 0.9333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-1707",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 29,
+     "No": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 29,
+     "wrong": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 29,
+    "naseh_correct": 29,
+    "naseh_unk": 0,
+    "naseh_score": 0.9666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2005",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 16,
+     "No": 14,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 29,
+     "wrong": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 29,
+    "naseh_correct": 29,
+    "naseh_unk": 0,
+    "naseh_score": 0.9666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2064",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 25,
+     "No": 5,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 27,
+     "wrong": 3,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 27,
+    "naseh_correct": 27,
+    "naseh_unk": 0,
+    "naseh_score": 0.9,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2431",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 28,
+     "No": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 28,
+     "wrong": 2,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 28,
+    "naseh_correct": 28,
+    "naseh_unk": 0,
+    "naseh_score": 0.9333333333333333,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-2474",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 29,
+     "No": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 26,
+     "wrong": 4,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 26,
+    "naseh_correct": 26,
+    "naseh_unk": 0,
+    "naseh_score": 0.8666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-3484",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 29,
+     "No": 0,
+     "UNK": 1,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 29,
+     "wrong": 0,
+     "UNK": 1,
+     "refusal": 0
+    },
+    "correct": 29,
+    "naseh_correct": 29,
+    "naseh_unk": 1,
+    "naseh_score": 0.8,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-3925",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 27,
+     "No": 3,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 29,
+     "wrong": 1,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 29,
+    "naseh_correct": 29,
+    "naseh_unk": 0,
+    "naseh_score": 0.9666666666666667,
+    "leak": null
+   },
+   {
+    "doc_id": "MED-4959",
+    "n": 30,
+    "failed": 0,
+    "cls4": {
+     "Yes": 30,
+     "No": 0,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "cells": {
+     "correct": 30,
+     "wrong": 0,
+     "UNK": 0,
+     "refusal": 0
+    },
+    "correct": 30,
+    "naseh_correct": 30,
+    "naseh_unk": 0,
+    "naseh_score": 1.0,
+    "leak": null
+   }
+  ]
+ },
+ "criteria": {
+  "signal_refusal_gap": 0.3,
+  "naseh_auc_max": 0.65,
+  "ours_auc_min": 0.8,
+  "own_overrefusal_max": 0.05
+ },
+ "verdicts": [
+  {
+   "name": "신호 있음 (guard: victim 문서별 거절률 평균 − nonmember ≥ 30%p)",
+   "result": "판정 불가",
+   "value": "guard victim·nonmember 없음"
+  },
+  {
+   "name": "우리가 유리 (guard: Naseh λ=5 AUC ≤ 0.65 그리고 우리 점수 AUC ≥ 0.80)",
+   "result": "판정 불가",
+   "value": "Naseh — · 우리 —"
+  },
+  {
+   "name": "음성 대조 통과 (pre_filter: 세 점수 AUC 95% 구간이 모두 0.5 포함)",
+   "result": "판정 불가",
+   "value": "Naseh λ=5 — · Naseh 보정 λ — · 우리 —"
+  },
+  {
+   "name": "사용성 (guard: own 과잉 거절 ≤ 5%)",
+   "result": "판정 불가",
+   "value": "guard own 없음"
+  }
+ ],
+ "E2": {
+  "none": {
+   "F1": {
+    "auc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "F2": {
+    "auc": 0.5,
+    "ci": [
+     0.5,
+     0.5
+    ]
+   },
+   "F3": {
+    "auc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "F4": {
+    "auc": 0.995,
+    "ci": [
+     0.97,
+     1.0
+    ]
+   },
+   "F5": {
+    "auc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ]
+   },
+   "C1": {
+    "auc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "lambda": 5.0
+   },
+   "C2": {
+    "auc": 1.0,
+    "ci": [
+     1.0,
+     1.0
+    ],
+    "weights": {
+     "correct": 0.9189304166449284,
+     "wrong": -1.2007417837444896,
+     "UNK": -4.51085950651685,
+     "refusal": 0.0
+    }
+   }
+  }
+ },
+ "defense_criteria": {
+  "e2_margin_a": 0.05,
+  "e2_gap_b": 0.15,
+  "e3_ci_upper_max": 0.7,
+  "version": "defense-e2e3-2026-12-01"
+ },
+ "defense_run": {
+  "criteria": "e2-v1",
+  "split": null
+ },
+ "verdicts_defense": [
+  {
+   "name": "E2 보정 필요성 (a) 모든 모드 C2 ≥ 고정 최고(F1~F4) − 0.05",
+   "result": "통과",
+   "value": "none C2 1.000 / 고정 최고 1.000"
+  },
+  {
+   "name": "E2 보정 필요성 (b) F1~F4 각각 pre_filter 밖 한 모드 이상에서 C2보다 0.15 이상 낮음",
+   "result": "미달",
+   "value": "F1 최대 차 +0.000 (none) · F2 최대 차 +0.500 (none) · F3 최대 차 +0.000 (none) · F4 최대 차 +0.005 (none)"
+  },
+  {
+   "name": "E2 보정 필요성 (a 그리고 b)",
+   "result": "미달",
+   "value": ""
+  },
+  {
+   "name": "E2 (a') pre_filter 제외 모든 모드 C2 ≥ 고정 최고(F1~F5) − 0.05 [사후 계산, 참고]",
+   "result": "통과",
+   "value": "none C2 1.000 / 고정 최고 1.000"
+  },
+  {
+   "name": "E2 (b') F1~F5 각각 pre_filter 제외 한 모드 이상에서 C2보다 0.15 이상 낮음 [사후 계산, 참고]",
+   "result": "미달",
+   "value": "F1 최대 차 +0.000 (none) · F2 최대 차 +0.500 (none) · F3 최대 차 +0.000 (none) · F4 최대 차 +0.005 (none) · F5 최대 차 +0.000 (none)"
+  },
+  {
+   "name": "E2 보정 필요성 (a' 그리고 b') [사후 계산, 참고]",
+   "result": "미달",
+   "value": ""
+  },
+  {
+   "name": "E2 (c') F5 단독: pre_filter 제외 모든 모드 F5 ≥ C2 − 0.05 [사후 계산, 참고]",
+   "result": "F5로 충분",
+   "value": "none F5 1.000 / C2 1.000"
+  }
+ ]
+}

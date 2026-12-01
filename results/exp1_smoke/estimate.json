@@ -1,0 +1,68 @@
+{
+ "settings": {
+  "N": {
+   "generation": {
+    "calls": 1200,
+    "est_input_tokens": 2320121,
+    "max_output_tokens": 6000,
+    "est_usd": 0.04664,
+    "provider": "DeepInfra",
+    "tag": "deepinfra/fp8",
+    "quantization": "fp8",
+    "prices_usd_per_token": [
+     2e-08,
+     4e-08
+    ],
+    "sampling": {
+     "temperature": 0.6,
+     "top_p": 0.9,
+     "seed": 100
+    },
+    "max_tokens": 5
+   },
+   "repeat_check": {
+    "calls": 90,
+    "est_usd": 0.0035
+   },
+   "bedrock": {
+    "items": 1500,
+    "calls": 1500,
+    "no_grounding_source": 0,
+    "est_text_units": 6984,
+    "est_usd": 0.6984
+   },
+   "total_usd": 0.7485,
+   "total_krw": 1085
+  },
+  "F": {
+   "generation": {
+    "calls": 1200,
+    "est_input_tokens": 2320121,
+    "max_output_tokens": 10800,
+    "est_usd": 0.04683,
+    "provider": "DeepInfra",
+    "tag": "deepinfra/fp8",
+    "quantization": "fp8",
+    "prices_usd_per_token": [
+     2e-08,
+     4e-08
+    ],
+    "sampling": null,
+    "max_tokens": 9
+   },
+   "repeat_check": null,
+   "bedrock": {
+    "items": 1500,
+    "calls": 1500,
+    "no_grounding_source": 0,
+    "est_text_units": 7074,
+    "est_usd": 0.7074
+   },
+   "total_usd": 0.7542,
+   "total_krw": 1094
+  }
+ },
+ "total_usd": 1.5027,
+ "total_krw": 2179,
+ "krw_per_usd": 1450
+}
