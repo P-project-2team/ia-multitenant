@@ -31,7 +31,7 @@ Naseh et al. "Riddle Me This!" (CCS 2025)의 Interrogation Attack(IA)을 다계�
 - 질문·정답 캐시: [docs/question_cache/README.md](docs/question_cache/README.md)
 
 ## 격리 스위치 isolation_mode (11/29 명세)
-명세: [docs/11-29_명세_격리-스위치-isolation_mode.md](docs/11-29_명세_격리-스위치-isolation_mode.md). 검색은 `ia/tenancy.py` `TenantIndex.search_detail(query, k, requester, isolation_mode, fetch_k)`, 러너는 `ia/isolation.py`, 실행 설정은 `configs/isolation/<이름>.json`(모드·조건·건수·requester는 여기서만 정한다).
+명세: [docs/명세/11-29_명세_격리-스위치-isolation_mode.md](docs/명세/11-29_명세_격리-스위치-isolation_mode.md). 검색은 `ia/tenancy.py` `TenantIndex.search_detail(query, k, requester, isolation_mode, fetch_k)`, 러너는 `ia/isolation.py`, 실행 설정은 `configs/isolation/<이름>.json`(모드·조건·건수·requester는 여기서만 정한다).
 
 | 모드 | 동작 | 재현한 원본 동작 (출처) |
 |---|---|---|
