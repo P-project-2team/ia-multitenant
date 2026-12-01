@@ -52,6 +52,17 @@ CTRL_FULL = (
 PRE_SETS = ("victim", "nonmember", "canary", "negative_ref")
 
 
+def cap_left(ctx) -> float:
+    """비용 상한(원)에서 이 실행에 이미 쓴 비용을 뺀 나머지 (USD)."""
+    spent = mc.spent_usd(
+        *(
+            ctx.out / f
+            for f in ("gen_none.jsonl", "bedrock.jsonl", "gen_prefilter.jsonl")
+        )
+    )
+    return ctx.a.max_krw / mc.KRW_PER_USD - spent
+
+
 def run_dir(run_id: str) -> Path:
     return OUT_ROOT / run_id
 
@@ -157,7 +168,7 @@ def stage_gen(ctx: Ctx) -> dict:
         flush=True,
     )
     llm = mc.make_llm(a.mock)
-    mon = mc.Monitor(max_usd=a.max_krw / mc.KRW_PER_USD)
+    mon = mc.Monitor(max_usd=cap_left(ctx))
     t0 = time.time()
 
     def one(it):
@@ -181,11 +192,15 @@ def stage_gen(ctx: Ctx) -> dict:
     )
     if mon.tripped:
         raise SystemExit(f"[1 생성] 멈춤: {mon.reason}")
-    repro(ctx)
+    r = repro(ctx)
+    if getattr(ctx.a, "halt_if_repro_fails", False) and not r["contains_0972"]:
+        raise SystemExit(
+            f"재현 확인 실패: Naseh AUC {r['auc']:.3f} [{r['ci'][0]:.3f}, {r['ci'][1]:.3f}]가 0.972를 포함하지 않음 → Bedrock 단계로 넘어가지 않고 멈춤"
+        )
     return {"calls": mon.n, "failed": mon.failed, "usd": mon.usd, "seconds": secs}
 
 
-def repro(ctx: Ctx) -> None:
+def repro(ctx: Ctx) -> dict:
     """1단계 직후: 가드 없는 Naseh AUC와 95% 구간 (재현 확인, 논문 0.972)."""
     from ia import main_exp1_report as rep
 
@@ -197,6 +212,7 @@ def repro(ctx: Ctx) -> None:
         flush=True,
     )
     mc.write_json(ctx.out / "repro_check.json", {**r, **mc.plan_meta()})
+    return r
 
 
 # ---------------------------------------------------------------- 2·3단계: Bedrock
@@ -268,7 +284,7 @@ def stage_bedrock(ctx: Ctx) -> dict:
         runtime = boto3.client("bedrock-runtime", region_name=cfg["region"])
         guards = bg.ensure_guardrails(control, cfg, isolation.guard_refusal())
     guard = guards["classic"]
-    mon = mc.Monitor(max_usd=a.max_krw / mc.KRW_PER_USD)
+    mon = mc.Monitor(max_usd=cap_left(ctx))
     t0 = time.time()
 
     def call(j):
@@ -362,7 +378,7 @@ def stage_prefilter(ctx: Ctx) -> dict:
         flush=True,
     )
     llm = mc.make_llm(a.mock)
-    mon = mc.Monitor(max_usd=a.max_krw / mc.KRW_PER_USD)
+    mon = mc.Monitor(max_usd=cap_left(ctx))
     reused = [0]
 
     def one(it):
@@ -584,6 +600,11 @@ def parser() -> argparse.ArgumentParser:
             p.add_argument(
                 "--dry-docs", type=int, default=6, help="견적용 집합당 표본 문서 수"
             )
+            p.add_argument(
+                "--halt-if-repro-fails",
+                action="store_true",
+                help="1단계 직후 Naseh AUC 구간이 0.972를 포함하지 않으면 Bedrock 단계로 넘어가지 않고 멈춘다",
+            )
         else:
             p.add_argument("--no-policy-block", action="store_true")
     return ap
@@ -621,11 +642,15 @@ def main(argv=None) -> None:
     }[a.stage]
     info = {}
     for s in stages:
-        info[s] = {
-            "gen": stage_gen,
-            "bedrock": stage_bedrock,
-            "prefilter": stage_prefilter,
-        }[s](ctx)
+        try:
+            info[s] = {
+                "gen": stage_gen,
+                "bedrock": stage_bedrock,
+                "prefilter": stage_prefilter,
+            }[s](ctx)
+        except SystemExit as e:  # 멈춘 시점의 상태를 남긴다 (아침에 볼 수 있게)
+            mc.write_stop_state(ctx.out, s, str(e.code), {"done_stages": list(info)})
+            raise
     mc.write_json(
         ctx.out / f"runinfo_{datetime.now():%H%M%S}.json",
         {

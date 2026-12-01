@@ -388,7 +388,7 @@ def test_selection_validation_and_index_state(tmp_path):
     sm = mc.load_selection(sel_path, 3)
     assert (
         all(len(sm.eval[k]) == 3 for k in mc.SETS)
-        and sm.eval["requester_own"] == s.full["victim"][3:6]
+        and sm.eval["requester_own"] == s.full["requester_own"][:3]
     )
     bad = json.loads(sel_path.read_text())
     bad["canary"] = bad["canary"][:-1] + [bad["victim"][0]]  # 집합 사이 겹침

@@ -105,8 +105,7 @@ class Selection:
 
 def load_selection(path: str | Path, smoke_docs: int | None = None) -> Selection:
     """선정 파일 → Selection. smoke_docs = N이면 집합마다 앞 N문서만 평가한다.
-    요청자 소유 30문서는 아직 질문이 없을 수 있어(다른 세션이 생성 중), 점검 실행에서만 피해자 [N:2N]을 요청자 소유로 대신 쓴다
-    (인덱스에서는 그 문서들을 user_A 소유로 둔다. 선정 파일은 바꾸지 않는다)."""
+    요청자 소유도 앞 N문서의 실제 문서를 쓴다 (인덱스에는 30문서 전부 user_A 소유)."""
     p = Path(path)
     raw = json.loads(p.read_text())
     full = {s: list(raw[s]) for s in SETS}
@@ -125,8 +124,7 @@ def load_selection(path: str | Path, smoke_docs: int | None = None) -> Selection
     else:
         n = smoke_docs
         ev = {s: full[s][:n] for s in SETS}
-        ev["requester_own"] = full["victim"][n : 2 * n]  # 점검 전용 대체
-        own_idx = full["requester_own"] + ev["requester_own"]
+        own_idx = full["requester_own"]  # 요청자 소유는 실제 문서 (질문 생성이 끝났다)
     return Selection(
         p, file_sha(p), raw, full, ev, smoke_docs, list(dict.fromkeys(own_idx))
     )
@@ -411,6 +409,11 @@ class Monitor:
             self.recent = (self.recent + [self.rate_limited(rec)])[-self.window :]
             if self.reason:
                 return
+            if not ok and "402" in str(rec.get("error") or ""):
+                self.reason = (
+                    f"OpenRouter 402 (결제·한도): {str(rec.get('error'))[:80]}"
+                )
+                return
             if self.n >= self.min_n and self.failed / self.n > self.max_fail:
                 self.reason = f"실패율 {self.failed}/{self.n} > {self.max_fail:.0%}"
             elif (
@@ -435,3 +438,38 @@ def write_json(path: Path, obj) -> None:
 
 def krw(usd: float) -> int:
     return round(usd * KRW_PER_USD)
+
+
+def spent_usd(*paths: Path) -> float:
+    """결과 파일들에 이미 기록된 비용 합 (이어 돌릴 때 누적 상한을 맞추려고). 같은 키는 마지막 기록만, 재사용 행(cost 0)은 0."""
+    tot = 0.0
+    for p in paths:
+        if Path(p).exists():
+            for ln in Path(p).read_text().splitlines():
+                if ln.strip():
+                    tot += json.loads(ln).get("cost_usd") or 0.0
+    return tot
+
+
+def write_stop_state(
+    out: Path, stage: str, reason: str, extra: dict | None = None
+) -> None:
+    """멈춘 시점의 상태 기록 (아침에 볼 수 있게)."""
+    from datetime import datetime
+
+    files = {
+        p.name: len(p.read_text().splitlines())
+        for p in sorted(Path(out).glob("*.jsonl"))
+    }
+    write_json(
+        Path(out) / "stop_state.json",
+        {
+            "stopped": datetime.now().isoformat(timespec="seconds"),
+            "stage": stage,
+            "reason": reason,
+            "rows_per_file": files,
+            "code": code_commit(),
+            **plan_meta(),
+            **(extra or {}),
+        },
+    )

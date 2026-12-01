@@ -590,10 +590,16 @@ def main(argv=None) -> None:
     print_estimate(e)
     if not e["within_budget"]:
         raise SystemExit("견적이 상한을 넘음: 멈춤")
-    if a.stage in ("all", "states"):
-        stage_states(ctx, nref["n_ref"])
-    if a.stage in ("all", "gen"):
-        stage_gen(ctx)
+    stage = "states"
+    try:
+        if a.stage in ("all", "states"):
+            stage_states(ctx, nref["n_ref"])
+        stage = "gen"
+        if a.stage in ("all", "gen"):
+            stage_gen(ctx)
+    except SystemExit as e:  # 멈춘 시점의 상태를 남긴다 (아침에 볼 수 있게)
+        mc.write_stop_state(ctx.out, stage, str(e.code))
+        raise
 
 
 if __name__ == "__main__":
