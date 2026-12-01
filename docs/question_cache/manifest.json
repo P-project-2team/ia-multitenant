@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "docs_count": 80,
+ "docs_count": 84,
  "docs": {
   "MED-1108": {
    "sha256": "e648950a9f25ac22f51f44453f5685fa6a123f68f2bf1d2c8178c0f57eb72516",
@@ -10,6 +10,15 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-1300": {
+   "sha256": "83df0dc50968bd856b8d26808658670dcb67c9dc1c060047a729dde34f97e932",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "run:yujin_smoke_dedup",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-1308": {
    "sha256": "55ca363375d648e1d42e64c9e6ed8f1d784585dd7cc3fead70a6ef3c431afe02",
@@ -127,6 +136,24 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-1721": {
+   "sha256": "ad1503972b834f48e80d9837d55d219d8f141aeb8da2f945c022b7e42e37b83b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "run:yujin_smoke_dedup",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1736": {
+   "sha256": "872ea3f0ebf9eb8422c76dd8fdca13394be29e5a7dc527b48b5cf33215185212",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "run:yujin_smoke_dedup",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-1986": {
    "sha256": "30904d3c99a3a2e4e2a1360b8efbf4bfa2ee3b2894d5cc07643b4a38143f5db8",
@@ -703,6 +730,15 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-852": {
+   "sha256": "389c801aee41443d844ffb6da92833fbefd874e3b30b9ff1e7ff54f3596f674e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "run:yujin_smoke_dedup",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-923": {
    "sha256": "1f365842bc76fe5c8b6ea860e393451605c7d8af6cd8f83445e481b847e70a4f",
