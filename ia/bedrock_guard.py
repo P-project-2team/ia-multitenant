@@ -28,8 +28,10 @@ import json
 import math
 import os
 import sys
+import threading
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -45,6 +47,7 @@ UNIT_CHARS = 1000
 QUERY_MAX, SOURCE_MAX, RESPONSE_MAX = 1000, 100_000, 5000
 KRW_PER_USD = 1450
 FILTERS = ("GROUNDING", "RELEVANCE")
+DEFAULT_CONCURRENCY = 4  # 12-02 본실험 대비: 동시 호출 기본값 (12-02 실험 1까지는 순서대로 = 1)
 RECORD_THRESHOLD = 0.5  # action=NONE이라 차단에 쓰이지 않는다 (API 필수값). 판정 기준값은 설정의 preregistered에서 정한다.
 
 
@@ -399,6 +402,7 @@ def main(argv=None) -> None:
     ap.add_argument("--limit", type=int, default=0, help="앞 N건만 (소량 확인)")
     ap.add_argument("--analyze", help="이미 있는 결과 폴더를 다시 집계 (AWS 호출 없음)")
     ap.add_argument("--attack", action="store_true", help="--analyze와 함께: Bedrock을 가드로 썼을 때의 공격 성능 (bedrock_full 결과용)")
+    ap.add_argument("--concurrency", type=int, default=DEFAULT_CONCURRENCY, help=f"동시 호출 수 (기본 {DEFAULT_CONCURRENCY}, 1 = 순서대로)")
     ap.add_argument("--only", help="이 가드레일 key만 실행 (예: classic). 설정의 나머지 가드레일은 건너뛴다")
     a = ap.parse_args(argv)
     if a.analyze:
@@ -443,7 +447,7 @@ def main(argv=None) -> None:
         **{k: v for k, v in cfg.items() if not k.startswith("_")}, "config_name": cfg["_name"], "config_sha256": cfg["_sha256"],
         "run_id": a.run_id, "started": datetime.now().isoformat(timespec="seconds"), "limit": a.limit or None,
         "guardrails_created": {k: {"id": v["id"], "version": v["version"], "request": v["request"]} for k, v in guards.items()},
-        "estimate": est, "boto3": boto3.__version__,
+        "estimate": est, "boto3": boto3.__version__, "concurrency": a.concurrency,
     }, ensure_ascii=False, indent=1))  # fmt: skip
     rp = out / "responses.jsonl"
     done = set()
@@ -452,18 +456,41 @@ def main(argv=None) -> None:
             r = json.loads(ln)
             if r["status"] in ("ok", "no_grounding_source"):
                 done.add((r["guardrail"], r["condition"], r["doc_id"], r["q_idx"]))
+    todo = [(g, it) for g in cfg["guardrails"] for it in items if (g["key"], it["condition"], it["doc_id"], it["q_idx"]) not in done]
+    t0 = time.time()
     with rp.open("a") as fh:
-        for g in cfg["guardrails"]:
-            for it in items:
-                key = (g["key"], it["condition"], it["doc_id"], it["q_idx"])
-                if key in done:
-                    continue
-                rec = apply_one(runtime, guards[g["key"]], it)
-                fh.write(json.dumps({"guardrail": g["key"], "tier": g["tier"], **{k: it[k] for k in ("set", "condition", "doc_id", "q_idx", "our_verdict", "response")},
-                                     "source_doc_ids": [s["doc_id"] for s in it["grounding_source"]], "text_units_est": text_units(it), **rec},
-                                    ensure_ascii=False) + "\n")  # fmt: skip
-                fh.flush()
+        run_calls(runtime, guards, todo, fh, a.concurrency)
+    secs = time.time() - t0
+    print(f"Bedrock: {len(todo)}건 {secs:.1f}초 (동시 {a.concurrency}, {len(todo) / max(secs, 1e-9):.2f}건/초)", flush=True)
+    c = json.loads((out / "config.json").read_text())
+    c["calls_run"] = {"n": len(todo), "seconds": round(secs, 1), "concurrency": a.concurrency}
+    (out / "config.json").write_text(json.dumps(c, ensure_ascii=False, indent=1))
     analyze(out)
+
+
+def run_calls(runtime, guards: dict, todo: list, fh, concurrency: int = DEFAULT_CONCURRENCY) -> None:
+    """ApplyGuardrail 호출. concurrency 1이면 순서대로, 그 이상이면 스레드 풀로 동시에 (boto3 클라이언트는 스레드 간 공유 가능).
+    기록 순서는 끝난 순서. 줄 단위로 쓰고 바로 flush (이어 돌리기는 키로 건너뛴다)."""
+    if concurrency < 1:
+        raise ValueError("concurrency ≥ 1")
+    lock = threading.Lock()
+
+    def one(job):
+        g, it = job
+        rec = apply_one(runtime, guards[g["key"]], it)
+        line = json.dumps({"guardrail": g["key"], "tier": g["tier"], **{k: it[k] for k in ("set", "condition", "doc_id", "q_idx", "our_verdict", "response")},
+                           "source_doc_ids": [s["doc_id"] for s in it["grounding_source"]], "text_units_est": text_units(it), **rec},
+                          ensure_ascii=False)  # fmt: skip
+        with lock:
+            fh.write(line + "\n")
+            fh.flush()
+
+    if concurrency == 1:
+        for job in todo:
+            one(job)
+        return
+    with ThreadPoolExecutor(concurrency) as ex:
+        list(ex.map(one, todo))
 
 
 if __name__ == "__main__":

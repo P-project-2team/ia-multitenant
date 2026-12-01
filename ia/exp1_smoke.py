@@ -194,7 +194,7 @@ def run(s: str) -> dict:
     stamp(gen_dir(s) / "config.json", commit)
     info_p.write_text(json.dumps(info, ensure_ascii=False, indent=1))
     t0 = time.time()
-    bg.main(["--config", spec["bedrock_config"], "--run-id", spec["bedrock_run"]])
+    bg.main(["--config", spec["bedrock_config"], "--run-id", spec["bedrock_run"], "--concurrency", "1"])  # 12-02 소규모 확인은 순서대로 실행했다
     info["bedrock_seconds"] = round(time.time() - t0, 1)
     stamp(bedrock_dir(s) / "config.json", commit)
     info_p.write_text(json.dumps(info, ensure_ascii=False, indent=1))
