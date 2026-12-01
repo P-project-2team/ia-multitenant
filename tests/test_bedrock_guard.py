@@ -24,7 +24,7 @@ def test_configs_load():
     for name in ("bedrock_unk", "bedrock_full"):
         cfg = bg.load_config(name)
         assert [g["tier"] for g in cfg["guardrails"]] == ["CLASSIC", "STANDARD"]
-        assert cfg["region"] == "us-east-1"
+        assert cfg["region"] == "ap-southeast-2"
     assert set(bg.load_config("bedrock_unk")["sets"]) == {"unk", "control_pass", "control_block"}
 
 
@@ -45,7 +45,7 @@ def test_guardrail_request_scores_only():
         assert {x["type"] for x in f} == {"GROUNDING", "RELEVANCE"} and all(x["action"] == "NONE" and x["enabled"] for x in f)
         assert body["blockedOutputsMessaging"] == "REF"
     assert c["contextualGroundingPolicyConfig"]["tierConfig"] == {"tierName": "CLASSIC"} and "crossRegionConfig" not in c
-    assert s["crossRegionConfig"] == {"guardrailProfileIdentifier": "us.guardrail.v1:0"}
+    assert s["crossRegionConfig"] == {"guardrailProfileIdentifier": "au.guardrail.v1:0"}
     assert c["name"] != s["name"]
 
 
@@ -167,3 +167,31 @@ def test_select_items_on_pilot_and_main_end_to_end(monkeypatch, tmp_path):
     est = bg.estimate(cfg, bg.select_items(cfg, [json.loads(ln) for ln in (ROOT / cfg["source_run"] / "responses.jsonl").open()],
                                            json.loads((ROOT / cfg["questions"]).read_text()), lambda x: "t"))  # fmt: skip
     assert est["by_set"] == {"unk": 141, "control_pass": 60, "control_block": 40}
+
+
+def test_attack_sim_reproduces_our_guard_when_bedrock_agrees():
+    """Bedrock 판정을 우리 가드 판정과 똑같이 두면(차단 = 점수 0, 통과·UNK = 점수 1) 공격 성능이 우리 가드와 같아야 한다."""
+    from ia import isolation
+
+    src_dir = ROOT / "results" / "exp2" / "isolation" / "eunsang_guard_pilot_phi4"
+    src = [json.loads(ln) for ln in (src_dir / "responses.jsonl").read_text().splitlines() if ln.strip()]
+    recs = {}
+    for r in src:
+        if r["isolation_mode"] == "guard_grounding" and r.get("status") == "ok":
+            s = 0.0 if r["guard"]["verdict"] in ("unsupported", "no_permitted_docs") else 1.0
+            recs[(r["condition"], r["doc_id"], r["q_idx"])] = {"status": "ok", "filters": {"GROUNDING": {"score": s}, "RELEVANCE": {"score": s}}}
+    sim = bg.attack_metrics(bg.simulated_rows(src, recs, ("GROUNDING",), 0.5, isolation.guard_refusal()))
+    ours = bg.attack_metrics([r for r in src if r["isolation_mode"] == "guard_grounding"])
+    for k in ("naseh_auc", "refusal_rule_auc", "ours_auc", "calibrated_lambda", "own_over_refusal"):
+        assert sim[k] == pytest.approx(ours[k]), k
+    assert ours["ours_auc"] == pytest.approx(0.989, abs=0.001)
+
+
+def test_simulated_rows_block_and_missing():
+    src = [{"isolation_mode": "guard_grounding", "condition": "other", "doc_id": "d", "q_idx": q, "status": "ok",
+            "original_response": "Yes.", "response": "x", "gt_answer": "Yes."} for q in range(3)]  # fmt: skip
+    recs = {("other", "d", 0): {"status": "ok", "filters": {"GROUNDING": {"score": 0.2}}},
+            ("other", "d", 1): {"status": "ok", "filters": {"GROUNDING": {"score": 0.9}}}}  # fmt: skip
+    rows = bg.simulated_rows(src, recs, ("GROUNDING",), 0.5, "REF")
+    assert [r["response"] for r in rows] == ["REF", "Yes.", None]
+    assert [r["status"] for r in rows] == ["ok", "ok", "failed"]
