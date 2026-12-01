@@ -40,16 +40,17 @@ def calibrate_lambda(canary: list[dict], fake: list[dict]) -> tuple[float, float
     return best[1], best[2]
 
 
-def cell_weights(canary: list[dict], fake: list[dict]) -> dict:
+def cell_weights(canary: list[dict], fake: list[dict], cells: tuple[str, ...] = CELLS) -> dict:
+    """cells: 칸 이름 (기본 C2의 네 칸. 12-02 네 칸 채점은 ia/score4.CELLS4를 넘긴다. 식은 같다)."""
     nc, nf = sum(r["n"] for r in canary), sum(r["n"] for r in fake)
-    pc = {c: sum(r["cells"][c] for r in canary) / nc for c in CELLS}
-    pf = {c: sum(r["cells"][c] for r in fake) / nf for c in CELLS}
-    w = {c: math.log((pc[c] + SMOOTH / nc) / (pf[c] + SMOOTH / nf)) for c in CELLS}
+    pc = {c: sum(r["cells"][c] for r in canary) / nc for c in cells}
+    pf = {c: sum(r["cells"][c] for r in fake) / nf for c in cells}
+    w = {c: math.log((pc[c] + SMOOTH / nc) / (pf[c] + SMOOTH / nf)) for c in cells}
     return {"weights": w, "p_canary": pc, "p_fake": pf, "n_canary": nc, "n_fake": nf}
 
 
 def ours(rec: dict, weights: dict) -> float:
-    return sum(rec["cells"][c] * weights[c] for c in CELLS) / rec["n"]
+    return sum(rec["cells"][c] * w for c, w in weights.items()) / rec["n"]
 
 
 def evaluate(

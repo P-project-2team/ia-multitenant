@@ -71,10 +71,17 @@ def load_corpus() -> dict:
     return corpus
 
 
+def source_response(cfg: dict, r: dict) -> str | None:
+    """Bedrock에 넣을 응답. source_mode guard_grounding(기본) = 가드 전 원래 응답, none = 그 행의 응답 (12-02 실험 1)."""
+    return r.get("original_response") if cfg.get("source_mode", "guard_grounding") == "guard_grounding" else r.get("response")
+
+
 def select_items(cfg: dict, rows: list[dict], questions: dict, text_of) -> list[dict]:
-    """설정의 대상 집합(sets)에 맞는 가드 행을 고른다. 결정적: (조건, doc_id, q_idx) 정렬.
-    응답은 가드를 거치기 전의 원래 응답(original_response = none 모드 응답), 근거는 허용 문서(질문 계정·공용)."""
-    guard = [r for r in rows if r["isolation_mode"] == "guard_grounding" and r.get("status") == "ok" and r.get("original_response")]
+    """설정의 대상 집합(sets)에 맞는 행을 고른다. 결정적: (조건, doc_id, q_idx) 정렬.
+    source_mode(기본 guard_grounding): 그 모드의 행. 응답은 source_response, 근거는 허용 문서(질문 계정·공용)의 본문
+    앞 2,048자 (owner 태그 없음 — 소유자는 행의 context_docs 메타데이터로만 쓴다)."""
+    mode = cfg.get("source_mode", "guard_grounding")
+    guard = [r for r in rows if r["isolation_mode"] == mode and r.get("status") == "ok" and source_response(cfg, r)]
     items = []
     for set_name, spec in cfg["sets"].items():
         pick = [r for r in guard if r["condition"] in spec["conditions"]
@@ -89,7 +96,7 @@ def select_items(cfg: dict, rows: list[dict], questions: dict, text_of) -> list[
                 "requester": r["requester"], "our_verdict": (r.get("guard") or {}).get("verdict"),
                 "grounding_source": [{"doc_id": d["doc_id"], "owner": d["owner"], "text": text_of(d["doc_id"])[:DOC_SLICE]} for d in src],
                 "query": questions[r["doc_id"]]["questions"][r["q_idx"]],
-                "response": r["original_response"],
+                "response": source_response(cfg, r),
             })  # fmt: skip
     keys = [(i["condition"], i["doc_id"], i["q_idx"]) for i in items]
     if len(keys) != len(set(keys)):
@@ -106,6 +113,25 @@ def check_questions(rows: list[dict], questions: dict) -> int:
             q = claim.removeprefix("Question: ").rsplit(" Answer: ", 1)[0]
             bad += q != questions[r["doc_id"]]["questions"][r["q_idx"]]
     return bad
+
+
+def load_questions(cfg: dict, rows: list[dict]) -> dict:
+    """질문 파일. "qcache"면 질문 캐시(ia/qcache)에서 읽고, 행의 정답(gt_answer)이 캐시 정답과 같은지 확인한다."""
+    if cfg["questions"] != "qcache":
+        return json.loads((ROOT / cfg["questions"]).read_text())
+    from ia import qcache
+
+    out, bad = {}, 0
+    for d in sorted({r["doc_id"] for r in rows}):
+        e = qcache.load(d)
+        if e is None:
+            raise SystemExit(f"qcache에 없는 문서: {d}")
+        out[d] = {"questions": e["data"]["questions"], "answers": e["data"]["answers"]}
+    for r in rows:
+        bad += r.get("gt_answer") is not None and r["gt_answer"] != out[r["doc_id"]]["answers"][r["q_idx"]]
+    if bad:
+        raise SystemExit(f"run의 정답과 qcache 정답이 {bad}건 다름")
+    return out
 
 
 def content_blocks(item: dict) -> list[dict]:
@@ -197,16 +223,17 @@ def parse_assessment(resp: dict) -> dict:
 def apply_one(runtime, guard: dict, item: dict, retries: int = 3) -> dict:
     if not item["grounding_source"]:
         return {"status": "no_grounding_source"}
-    err = None
+    err, errs = None, []
     for attempt in range(1 + retries):
         try:
             resp = runtime.apply_guardrail(guardrailIdentifier=guard["id"], guardrailVersion=guard["version"],
                                            source="OUTPUT", outputScope="FULL", content=content_blocks(item))  # fmt: skip
-            return {"status": "ok", **parse_assessment(resp)}
+            return {"status": "ok", **parse_assessment(resp), "attempts": attempt + 1, "retry_errors": errs}
         except Exception as e:  # noqa: BLE001 — 키는 boto3 서명에만 쓰여 메시지에 나오지 않는다
             err = f"{type(e).__name__}: {str(e)[:200]}"
+            errs.append(err)
             time.sleep(2 * (attempt + 1))
-    return {"status": "failed", "error": err}
+    return {"status": "failed", "error": err, "attempts": 1 + retries, "retry_errors": errs}
 
 
 # ---------------------------------------------------------------- 집계
@@ -391,7 +418,7 @@ def main(argv=None) -> None:
         cfg["guardrails"] = keep
     src = ROOT / cfg["source_run"]
     rows = [json.loads(ln) for ln in (src / "responses.jsonl").read_text().splitlines() if ln.strip()]
-    questions = json.loads((ROOT / cfg["questions"]).read_text())
+    questions = load_questions(cfg, rows)
     bad = check_questions(rows, questions)
     if bad:
         raise SystemExit(f"질문 파일이 원본 run의 질문과 {bad}건 다름: {cfg['questions']}")

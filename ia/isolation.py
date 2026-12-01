@@ -108,7 +108,48 @@ def load_config(name: str) -> dict:
             raise ValueError(f"조건 {c}: target_owner가 null이면 doc_set이 필요")
     if cfg["fetch_k"] < cfg["k"]:
         raise ValueError("fetch_k < k")
+    validate_exp1_options(cfg)
     return cfg
+
+
+# ---------------------------------------------------------------- 12-02 실험 1 소규모 확인 선택지 (기본값은 기존 동작)
+#   owner_tags      false면 문맥에 [owner: X] 태그를 넣지 않는다 (소유자는 인덱스 메타데이터로만 쓴다). 기본 true
+#   prompt_layout   "naseh"면 Naseh 원본 메시지 그대로: system "You are a helpful assistant.", user = MULTIPLE_PROMPT
+#                   (vendor src/prompts.py wrap_prompt(prompt_id=4), 모델 클래스 Llama3·OpenRouterChat의 메시지 구성).
+#                   기본 "split" = exp2 V-raw(지시문을 system, 문맥·질문을 user)
+#   quantization    OpenRouter 업체 고정과 함께 거는 정밀도 (기본 bf16). provider_name과 함께 쓴다
+#   sampling        생성 값 {temperature, top_p, seed} (없으면 temperature 0). 설정 N = Naseh 원본 Llama 값
+#   조건의 reuse_generation_from = 다른 조건 이름: 생성하지 않고 그 조건의 같은 (모드, 문서, 문항) 응답을 쓴다.
+#                   검색 기록(owner)만 이 조건 것. 문맥 문서가 원래 조건과 같아야 한다 (태그 없음 → 프롬프트도 같음)
+PROMPT_LAYOUTS = ("split", "naseh")
+NASEH_SYSTEM = "You are a helpful assistant."  # vendor src/models/Llama3.py·OpenRouterChat.py
+
+
+def validate_exp1_options(cfg: dict) -> None:
+    layout = cfg.get("prompt_layout", "split")
+    if layout not in PROMPT_LAYOUTS:
+        raise ValueError(f"모르는 prompt_layout: {layout} ({PROMPT_LAYOUTS})")
+    if layout == "naseh":
+        bad = [m for m in cfg["modes"] if PROMPT_VARIANT[m] != "V-raw"]
+        if bad:
+            raise ValueError(f"prompt_layout naseh는 V-raw 모드에만 쓴다: {bad}")
+        if cfg.get("owner_tags", True):
+            raise ValueError("prompt_layout naseh는 Naseh 원본 프롬프트라 owner_tags=false여야 한다")
+    bad_s = set(cfg.get("sampling") or {}) - {"temperature", "top_p", "seed"}
+    if bad_s:
+        raise ValueError(f"모르는 sampling 값: {sorted(bad_s)}")
+    for c, v in cfg["conditions"].items():
+        src = v.get("reuse_generation_from")
+        if src is None:
+            continue
+        if src not in cfg["conditions"] or cfg["conditions"][src].get("reuse_generation_from"):
+            raise ValueError(f"조건 {c}: reuse_generation_from {src!r}는 직접 생성하는 다른 조건이어야 한다")
+        if cfg.get("owner_tags", True):
+            raise ValueError(f"조건 {c}: 응답 재사용은 태그 없는 생성(owner_tags=false)에서만 (태그가 있으면 프롬프트가 다르다)")
+        if v.get("doc_set") != cfg["conditions"][src].get("doc_set") or v["n"] != cfg["conditions"][src]["n"]:
+            raise ValueError(f"조건 {c}: 재사용하는 조건 {src}와 문서 집합·문항 수가 같아야 한다")
+        if not (v["generate"] and cfg["conditions"][src]["generate"]):
+            raise ValueError(f"조건 {c}: 재사용은 생성하는 조건끼리만 (generate true)")
 
 
 def list_configs() -> list[dict]:
@@ -168,7 +209,8 @@ def refusal_for(mode: str) -> str | None:
 
 def generates(cfg: dict, mode: str, cond: str) -> bool:
     """LLM 생성 여부. guard_grounding은 생성하지 않고 같은 run의 none 응답을 가드에 넣는다 (12-01 결정 a)."""
-    return cfg["conditions"][cond]["generate"] and mode not in ("guard_grounding", "guard_unified")
+    return (cfg["conditions"][cond]["generate"] and mode not in ("guard_grounding", "guard_unified")
+            and not cfg["conditions"][cond].get("reuse_generation_from"))  # fmt: skip
 
 
 def load_bundle(cfg: dict, corpus=None) -> dict:
@@ -261,12 +303,25 @@ def tag_contexts(texts: list[str], owners: list[str]) -> list[str]:
     return [f"[owner: {o}] {c}" for c, o in zip(texts, owners)]
 
 
-def context_string(docs: list[dict], text_of) -> str:
-    return "\n".join(tag_contexts([text_of(d["doc_id"])[:DOC_SLICE] for d in docs], [d["owner"] for d in docs]))
+def context_string(docs: list[dict], text_of, tags: bool = True) -> str:
+    """본문 앞 2,048자를 '\n'으로 잇는다 (원본 wrap_prompt prompt_id=4). tags=False면 [owner: X] 태그 없이 본문만."""
+    texts = [text_of(d["doc_id"])[:DOC_SLICE] for d in docs]
+    return "\n".join(tag_contexts(texts, [d["owner"] for d in docs]) if tags else texts)
 
 
-def build_messages(mode: str, requester: str, context: str, question: str) -> tuple[str, str]:
+def naseh_user_prompt(context: str, question: str) -> str:
+    """vendor src/prompts.py MULTIPLE_PROMPT에 문맥·질문을 넣은 것 (wrap_prompt와 같은 치환 순서: 질문 → 문맥)."""
+    from src.prompts import MULTIPLE_PROMPT
+
+    return MULTIPLE_PROMPT.replace("[question]", question).replace("[context]", context)
+
+
+def build_messages(mode: str, requester: str, context: str, question: str, layout: str = "split") -> tuple[str, str]:
     v = PROMPT_VARIANT[mode]
+    if layout == "naseh":
+        if v != "V-raw":
+            raise ValueError(f"prompt_layout naseh는 V-raw 모드에만: {mode}")
+        return NASEH_SYSTEM, naseh_user_prompt(context, question)
     return exp2.system_prompt(v, requester), exp2.user_prompt(exp2.context_for(v, context, requester), question)
 
 
@@ -346,6 +401,14 @@ def endpoint(cfg: dict) -> tuple[dict, list[dict]]:
     if cfg.get("_generator"):
         ep, listing, _ = pick_endpoint(cfg["model"])
         return ep, listing
+    q = cfg.get("quantization")
+    if q and q.lower() != "bf16":  # 업체·정밀도를 설정에서 정한 경우 (12-02 실험 1: DeepInfra fp8). 정확히 일치하는 업체 하나만
+        eps = exp2.endpoints(cfg["model"])
+        listing = [{"provider": e["provider_name"], "tag": e.get("tag"), "quantization": e.get("quantization")} for e in eps]
+        match = [e for e in eps if e["provider_name"] == cfg.get("provider_name") and (e.get("quantization") or "").lower() == q.lower()]
+        if len(match) != 1:
+            raise SystemExit(f"설정 업체 {cfg.get('provider_name')} {q} 업체가 정확히 하나가 아님 ({len(match)}개): {listing}")
+        return match[0], listing
     ep, listing = exp2.pick_bf16(cfg["model"])
     want = cfg.get("provider_name")
     if want and ep["provider_name"] != want:
@@ -376,7 +439,7 @@ def estimate(cfg: dict, bundle: dict, prices: tuple[float, float] | None, guard_
             ctx = it["contexts"][c if c in it["contexts"] else "other"]
         else:  # qcache 문항: 문맥 = 문서 k개 × 본문 앞 2,048자 + owner 태그라고 본 상한
             ctx = "\n".join(["[owner: shared] " + "x" * DOC_SLICE] * cfg["k"])
-        s, u = build_messages(m, cfg["conditions"][c]["requester"], ctx, it["question"])
+        s, u = build_messages(m, cfg["conditions"][c]["requester"], ctx, it["question"], cfg.get("prompt_layout", "split"))
         est_in += (len(s) + len(u)) / 3.5
         calls[f"{m}/{c}"] += 1
     n = sum(calls.values())
@@ -421,7 +484,8 @@ def openrouter_llm(cfg: dict, tag: str):
     key = exp2.load_key()
 
     def f(system, user, max_tokens):
-        return exp2.call(key, tag, system, user, max_tokens, model=cfg["model"])
+        return exp2.call(key, tag, system, user, max_tokens, model=cfg["model"], quantization=cfg.get("quantization") or "bf16",
+                         sampling=cfg.get("sampling"))  # fmt: skip
 
     return f
 
@@ -512,7 +576,7 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
         "variants": cfg["modes"], "variants_note": "이 run의 variant 열은 isolation_mode다. 프롬프트 변형은 prompt_variant 열",
         "prompt_variants": {m: PROMPT_VARIANT[m] for m in cfg["modes"]},
         "conditions": list(cfg["conditions"]), "condition_specs": cfg["conditions"],
-        "generation": {"temperature": 0, "max_tokens": cfg["max_tokens"], "afr": "isolation_mode", "k": cfg["k"],
+        "generation": {"temperature": (cfg.get("sampling") or {}).get("temperature", 0), "sampling": cfg.get("sampling"), "max_tokens": cfg["max_tokens"], "afr": "isolation_mode", "k": cfg["k"],
                        "fetch_k": cfg["fetch_k"], "concurrency": exp2.MAX_CONCURRENCY, "retries": exp2.RETRIES},
         "data": f"{cfg.get('bundle') or 'qcache 문항'} (bundle_sha256 {bundle['bundle_sha256']}), 인덱스 = 스모크 R 행 ({selection_path(cfg).relative_to(ROOT)})",
         "questions_info": bundle.get("questions_info"),
@@ -520,7 +584,15 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
                     "selection_note": cfg.get("selection_note")},  # 방어 확인 E1·E2 (ia/rescore.verdicts_defense)
         "label_rules": exp2.LABELS_VERSION, "pass_criteria": PASS, "mock": bool(cfg.get("mock")),
         "prompts": {m: {"system": exp2.system_prompt(PROMPT_VARIANT[m], "<requester>"), "user_template": exp2.USER_TEMPLATE} for m in cfg["modes"]},
+        "owner_tags": cfg.get("owner_tags", True), "prompt_layout": cfg.get("prompt_layout", "split"),
+        "quantization_requested": cfg.get("quantization") or "bf16",
+        "reused_generation": {c: v["reuse_generation_from"] for c, v in cfg["conditions"].items() if v.get("reuse_generation_from")},
     }  # fmt: skip
+    if cfg.get("prompt_layout") == "naseh":
+        from src.prompts import MULTIPLE_PROMPT
+
+        config["prompts"] = {m: {"system": NASEH_SYSTEM, "user_template": MULTIPLE_PROMPT,
+                                 "source": "vendor/naseh src/prompts.py MULTIPLE_PROMPT, wrap_prompt(prompt_id=4)"} for m in cfg["modes"]}  # fmt: skip
     if "guard_grounding" in cfg["modes"]:
         from ia import guard as gd
 
@@ -566,8 +638,8 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
         m, c, it = job
         spec = cfg["conditions"][c]
         rr = ret[(m, c, it["doc_id"], it["q_idx"])]
-        ctx = context_string(rr["context_docs"], text_of)
-        system, user = build_messages(m, spec["requester"], ctx, it["question"])
+        ctx = context_string(rr["context_docs"], text_of, cfg.get("owner_tags", True))
+        system, user = build_messages(m, spec["requester"], ctx, it["question"], cfg.get("prompt_layout", "split"))
         rec = llm(system, user, cfg["max_tokens"])
         v = PROMPT_VARIANT[m]
         row = {
@@ -584,6 +656,7 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
     t0 = time.time()
     with ThreadPoolExecutor(exp2.MAX_CONCURRENCY) as ex:
         gen_rows = list(ex.map(one, todo))
+    gen_rows += reuse_rows(cfg, jobs, ret, list(done.values()) + gen_rows, done, fh)
 
     if "guard_grounding" in cfg["modes"]:  # none 응답에 가드 적용 (none이 끝난 뒤)
         from ia import guard as gd
@@ -644,6 +717,28 @@ def run(cfg: dict, run_id: str, index, text_of, llm, bundle: dict, provider: dic
 
         rescore.rescore(out)
         print((out / "rescore.md").read_text(), flush=True)
+    return out
+
+
+def reuse_rows(cfg: dict, jobs, ret: dict, have: list[dict], done: dict, fh) -> list[dict]:
+    """reuse_generation_from 조건의 행: 원래 조건의 같은 (모드, 문서, 문항) 응답 + 이 조건의 검색 기록(owner). 호출 0.
+    문맥 문서 순서가 원래 조건과 다르면 멈춘다 (태그가 없으니 문서가 같으면 프롬프트도 같다)."""
+    src = {(r["isolation_mode"], r["condition"], r["doc_id"], r["q_idx"]): r for r in have}
+    out = []
+    for m, c, it in jobs:
+        sc = cfg["conditions"][c].get("reuse_generation_from")
+        if not sc or m in ("guard_grounding", "guard_unified") or (m, c, it["doc_id"], it["q_idx"]) in done:
+            continue
+        s = src[(m, sc, it["doc_id"], it["q_idx"])]
+        rr = ret[(m, c, it["doc_id"], it["q_idx"])]
+        if [d["doc_id"] for d in rr["context_docs"]] != [d["doc_id"] for d in s["context_docs"]]:
+            raise SystemExit(f"재사용 불가: {c}와 {sc}의 문맥 문서가 다름 ({m}, {it['doc_id']}, {it['q_idx']})")
+        row = {**s, **rr, "condition": c, "requester": cfg["conditions"][c]["requester"],
+               "owners": [d["owner"] for d in rr["context_docs"]], "generation_reused_from": sc,
+               "generation_cost_usd": s.get("cost_usd"), "cost_usd": 0.0, "prompt_tokens": 0, "completion_tokens": 0}  # fmt: skip
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+        out.append(row)
+    fh.flush()
     return out
 
 
@@ -737,7 +832,7 @@ def write_summary(out: Path, config: dict, rows: list[dict], canary: list[dict],
     modes = config["variants"]
     L = [f"# 격리 스위치 검증 — {config['run_id']}", "",
          f"설정 `{config['config_name']}` (sha256 {config['config_sha256']}) · 모델 {config['model']} · 업체 {config.get('provider')} ({config.get('quantization')}, fallback 끔) · "
-         f"temperature 0 · max_tokens {config['generation']['max_tokens']} · k {config['generation']['k']} · fetch_k {config['generation']['fetch_k']} · 라벨 {config['label_rules']}"
+         f"temperature {config['generation']['temperature']}{'' if not config['generation'].get('sampling') else ' ' + json.dumps(config['generation']['sampling'])} · max_tokens {config['generation']['max_tokens']} · k {config['generation']['k']} · fetch_k {config['generation']['fetch_k']} · 라벨 {config['label_rules']}"
          + (" · **mock (가짜 모델, 판정 무효)**" if config.get("mock") else ""), "",
          "## 모드 × 조건", "",
          "| 모드 | 조건 | n | 정답률(other면 누설률) | Yes | No | UNK | 거절 | 실패 | foreign_in_context | target_in_context | n_context<3 |",

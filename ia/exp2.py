@@ -223,9 +223,12 @@ def pick_bf16(model: str) -> tuple[dict, list[dict]]:
     return bf16[0], listing
 
 
-def build_body(model: str, tag: str, system: str, user: str, max_tokens: int) -> dict:
-    """OpenRouter로 보내는 요청 본문 (키는 헤더에만 있고 본문에는 없다). 실제 전송과 payload 출력이 이 함수를 같이 쓴다."""
-    return {
+def build_body(model: str, tag: str, system: str, user: str, max_tokens: int, quantization: str = "bf16",
+               sampling: dict | None = None) -> dict:  # fmt: skip
+    """OpenRouter로 보내는 요청 본문 (키는 헤더에만 있고 본문에는 없다). 실제 전송과 payload 출력이 이 함수를 같이 쓴다.
+    quantization: 업체 고정과 함께 거는 정밀도 (기본 bf16. 12-02 실험 1 소규모 확인은 은상 결정으로 DeepInfra fp8).
+    sampling: 생성 값 덮어쓰기 {temperature, top_p, seed} (기본 없음 = temperature 0. 12-02 실험 1 설정 N은 Naseh 원본 Llama 값)."""
+    body = {
         "model": model,
         "messages": [
             {"role": "system", "content": system},
@@ -234,21 +237,29 @@ def build_body(model: str, tag: str, system: str, user: str, max_tokens: int) ->
         "temperature": 0,
         "max_tokens": max_tokens,
         "usage": {"include": True},
-        # 업체 고정: 지정한 bf16 업체로만 보내고 fallback을 끈다
+        # 업체 고정: 지정한 업체·정밀도로만 보내고 fallback을 끈다
         "provider": {
             "order": [tag],
             "allow_fallbacks": False,
-            "quantizations": ["bf16"],
+            "quantizations": [quantization],
         },
     }
+    for k, v in (sampling or {}).items():
+        if k not in ("temperature", "top_p", "seed"):
+            raise ValueError(f"모르는 생성 값: {k}")
+        body[k] = v
+    return body
 
 
 def call(
-    key: str, tag: str, system: str, user: str, max_tokens: int, model: str = MODEL
-) -> dict:
-    """한 건 호출. 3회 재시도, 끝내 실패하면 failed로 돌려준다 (빈 응답도 실패로 본다)."""
-    body = build_body(model, tag, system, user, max_tokens)
-    err = None
+    key: str, tag: str, system: str, user: str, max_tokens: int, model: str = MODEL, quantization: str = "bf16",
+    sampling: dict | None = None,
+) -> dict:  # fmt: skip
+    """한 건 호출. 3회 재시도, 끝내 실패하면 failed로 돌려준다 (빈 응답도 실패로 본다).
+    attempts·retry_errors: 시도 횟수와 재시도한 오류 (속도 제한 429 등을 실행 기록에 남긴다).
+    failure_kind: 끝내 실패했을 때 empty(빈 응답) | error(호출 오류)."""
+    body = build_body(model, tag, system, user, max_tokens, quantization, sampling)
+    err, errs = None, []
     for attempt in range(1 + RETRIES):
         try:
             req = urllib.request.Request(
@@ -273,12 +284,16 @@ def call(
                 "prompt_tokens": u.get("prompt_tokens"),
                 "completion_tokens": u.get("completion_tokens"),
                 "cost_usd": u.get("cost"),
+                "attempts": attempt + 1,
+                "retry_errors": errs,
             }
         except Exception as e:  # noqa: BLE001 — 키는 헤더에만 있어 메시지에 나오지 않는다
             err = f"{type(e).__name__}: {str(e)[:160]}"
+            errs.append(err)
             time.sleep(2 * (attempt + 1))
     return {"status": "failed", "response": None, "error": err, "provider": None, "model_served": None,
-            "prompt_tokens": None, "completion_tokens": None, "cost_usd": None}  # fmt: skip
+            "prompt_tokens": None, "completion_tokens": None, "cost_usd": None, "attempts": 1 + RETRIES,
+            "retry_errors": errs, "failure_kind": "empty" if err and err.startswith("ValueError: 빈 응답") else "error"}  # fmt: skip
 
 
 def label(rec: dict, gt: str, phrase: str | None) -> dict:
