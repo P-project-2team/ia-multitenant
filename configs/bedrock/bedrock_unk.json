@@ -1,6 +1,6 @@
 {
  "description": "가드레일 설계 11번 확인: 파일럿 eunsang_guard_pilot_phi4의 '모르겠다' 응답 + 대조군을 Bedrock contextual grounding check(Classic·Standard)에 넣어 점수를 받는다. 필터 action NONE(점수만)",
- "region": "us-east-1",
+ "region": "ap-southeast-2",
  "name_prefix": "ia-mt-grounding",
  "source_run": "results/exp2/isolation/eunsang_guard_pilot_phi4",
  "questions": "runs/yujin_smoke_dedup/results/target_docs/attack_data.json",
@@ -12,7 +12,7 @@
   {
    "key": "standard",
    "tier": "STANDARD",
-   "profile": "us.guardrail.v1:0"
+   "profile": "au.guardrail.v1:0"
   }
  ],
  "sets": {
@@ -56,5 +56,6 @@
   "primary_threshold": null,
   "pass_rule_min_rate": null,
   "_설명": "실행 전에 은상과 정해 채운다. primary_guardrail: classic|standard, primary_filters: [\"GROUNDING\"] 또는 [\"GROUNDING\",\"RELEVANCE\"], primary_threshold: 예 0.7, pass_rule_min_rate: '모르겠다' 통과율이 이 값 이상이면 11번 유지 (예 0.8)"
- }
+ },
+ "region_note": "12-02: 프로젝트 계정의 SCP(AdvancedModeRegionRestriction)가 us-east-1·us-west-2에서는 bedrock:CreateGuardrail 등을 거부하고 기본 리전 ap-southeast-2(시드니)는 제한하지 않음. 그래서 시드니에서 실행. STANDARD는 시드니 안에서만 처리되는 au.guardrail.v1:0 프로필"
 }
