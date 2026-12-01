@@ -2,7 +2,7 @@
 
 문서마다 GPT를 한 번만 불러 만든 결과를 모든 실험 조건이 재사용한다. 구현은 `ia/qcache.py`, 사용은 `ia/smoke.py`의 `attack-data` 단계.
 
-- 캐시 본문(`data/cache/questions/<문서ID>.json`)은 `data/`가 gitignore 대상이라 **레포에 없다.** 레포에는 문서 ID별 파일 해시만 `manifest.json`으로 커밋한다.
+- 캐시 본문(`data/cache/questions/<문서ID>.json`)은 `data/`가 gitignore 대상이지만, 12/02 은상 결정으로 `data/cache/questions/`만 예외로 커밋한다(비공개 레포). 본실험 530문서 = 선정 파일 `share/isolation/selection_main_12-02.json`의 문서. 문서 ID별 파일 해시는 `manifest.json`.
 - 확인: `python -m ia.qcache verify` — 로컬 캐시가 manifest와 같은지(해시) 본다.
 - 갱신: 캐시가 바뀌면 `python -m ia.qcache manifest`로 다시 만들어 커밋한다.
 - 캐시가 있으면 API를 부르지 않는다. 다시 만들려면 `--regenerate`를 명시하고, 캐시에 없는 문서를 새로 만들 때는 견적을 먼저 출력하고 `--confirm-generate` 없이는 멈춘다.
