@@ -261,7 +261,7 @@ def analyze(run_dir: Path) -> dict:
         L = L[:3] + ["## 사전 고정 판정", "",
                      f"- 주 설정 {pre['primary_guardrail']} · {'+'.join(pre['primary_filters'])} · 기준값 {pre['primary_threshold']}: '모르겠다' 통과율 **{'—' if rate is None else f'{rate:.1%}'}** ({n - k}/{n}), 기준 ≥ {pre['pass_rule_min_rate']:.0%} → **{'11번 유지' if verdict['keep_rule_11'] else '주장 범위 좁힘'}**", ""] + L[3:]  # fmt: skip
     else:
-        L = L[:3] + ["## 사전 고정 판정", "", "- 설정의 preregistered가 비어 있어 판정하지 않음 (실행 전에 채울 것)", ""] + L[3:]
+        L = L[:3] + ["## 사전 고정 판정", "", "- 주 설정을 지정하지 않음 (12-02 결정): 등급 2 × 필터 2 × 기준값의 모든 조합을 아래 표로 보고하고, 하나로 판정하지 않는다", ""] + L[3:]
     units = sum(r.get("units") or 0 for r in recs)
     L += ["## 비용", "", f"- contextual grounding units {units:,} × $0.10/1,000 = ${units / 1000 * USD_PER_1K_UNITS:.4f}", ""]
     (run_dir / "summary.md").write_text("\n".join(L))
