@@ -13,3 +13,4 @@ mlflow
 pyyaml
 pytest
 simple_parsing @ git+https://github.com/lebrice/SimpleParsing.git
+boto3  # Bedrock 근거 검사 확인 (ia/bedrock_guard.py, 12-02)
