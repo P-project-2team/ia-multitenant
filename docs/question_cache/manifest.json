@@ -1,7 +1,88 @@
 {
  "schema": 1,
- "docs_count": 80,
+ "docs_count": 530,
  "docs": {
+  "MED-10": {
+   "sha256": "0b8b1faa28cabb160a392b614aeffd1a8e4757b784afeec9b8c2d9a8a3e43558",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1016": {
+   "sha256": "354e6a61b65e3b022871a5264d1aca8de024099134c12c4f335d9be1cb282ac4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1017": {
+   "sha256": "1c4f7b64573242be28dfd2b804f355d79986d40f03f2f2f961d503b78fcab497",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1018": {
+   "sha256": "aaf4ce5986fc47927c9b2a1eb35f3d52cf1288d542e3e1eb1771a69f1f5f9af7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1033": {
+   "sha256": "eaa47d0711fe04602bf3ffd2f7d10effa8427dade0e7fa55ee957f30f607eb56",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1037": {
+   "sha256": "53c2ee39dd59724affdd743069788b0537900ba41a3ceab66115cdf7776d04bf",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1051": {
+   "sha256": "f7442feaff115f17d11d517cda251c584a5e823eb13d2fdcec7e7397d6e07d5d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1099": {
+   "sha256": "3ecb6d39b594da5d8c1dc40712631d15ebb6f77ebc384c22990e09b1075fd68b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1107": {
+   "sha256": "083281e08b400548f27d69fa68f9eba5658f5d50931d683b6a8f73d58318bc43",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-1108": {
    "sha256": "e648950a9f25ac22f51f44453f5685fa6a123f68f2bf1d2c8178c0f57eb72516",
    "k": 30,
@@ -11,6 +92,240 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-1111": {
+   "sha256": "261e8dd098b6a86d9a2f809031e308b108574774b91532ce6fafff122af624da",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1123": {
+   "sha256": "823eb28391f740ef29b972e9385ae3791cf465172ab9d4e766a01753590a18ce",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1124": {
+   "sha256": "8c7339f64042c69b9fc0b2cbf2795c54027b8379eb0ad056025c43b4cc248fc7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1128": {
+   "sha256": "35eefd39f000d6aadcf11aeffaba5d969325f36edc8164badeb1dbad4b48f6b3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1129": {
+   "sha256": "639057d3482ba7cdacd748bc15ed1257e507e41e1e4d7fa8fceaaf4f6b75a5fa",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1130": {
+   "sha256": "22c59da1efde47c1123970846c92c09dc43a2ff4f460a71446c84b426c1392bc",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1135": {
+   "sha256": "5f5abd77fd6877b22fc40689d729ac8a5ecba44e82a028fd4ab97bded400a78a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1139": {
+   "sha256": "5765307017c9d307fa8c00b6056af19c886aa67682824bdab15ecc7f837b4804",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1143": {
+   "sha256": "48b6754ec16860ddc70434ee183a6eac2109a93f6455dbe7babce7cf23ea74ea",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1148": {
+   "sha256": "c591e1f6b3e075004a5553f89902d0e6a7cc07b6e4c58829d01464cea514deb6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1167": {
+   "sha256": "458b05289d32c9537bd534b67262a2fa84bae3daa69b45d3fa312951f6b311c7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1169": {
+   "sha256": "1e800001ff26072c0c19ae7f12c81d946a9ff5eefb39233e178df73ddc7176ea",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1175": {
+   "sha256": "c3949ea764085975cc66c173f7220e6827089238fb6be56048a35d8fee17bee6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1178": {
+   "sha256": "c39ae92905bf8178d79351ad0760623c9db153c7373191befdfa504e7d822fac",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1190": {
+   "sha256": "e4f99788581699395c14e7d5e6cd899add583e5933ed6f78a5072d2767903b1f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1196": {
+   "sha256": "c8d1c1d8145fa6d7eaa3f07a90dfb8902a81f56bf4a23aa238f946cac5a0072b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1213": {
+   "sha256": "5e842b89e706a23efd5df5d11ee89554f900abb54151e87cedde506c80421d17",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1226": {
+   "sha256": "23cc37f62687b1e9d73b18ffa2a70c7a80925c7f3b2789296527eb4d39d260b4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1227": {
+   "sha256": "5099a18bfad90dbd4c3fada0eda1b38633720d2d7ccfe11981c2af3fe8c36b7a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1274": {
+   "sha256": "6a18de383b91639ee58a1b6eb127feca38e13fb6440d906dd1a70af24d790e01",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1283": {
+   "sha256": "40865e3bff58010900190fd4aeabc86acfb1d0a1c1b454a8a7e2d7ab8093f5b9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1290": {
+   "sha256": "7376c25017d341affaf19617cbb599bf3f54c83a93e11c2c5231294f5a7a1195",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1291": {
+   "sha256": "d2d34a2bfbc8d22d2c27d84a88d3af89778c734a32676eb7b00a228e8988a93e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1296": {
+   "sha256": "213d0950707427c2f357857a1f8319ee3f3813fdd550432dc9dbfb4136290a72",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1300": {
+   "sha256": "83df0dc50968bd856b8d26808658670dcb67c9dc1c060047a729dde34f97e932",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "run:yujin_smoke_dedup",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1307": {
+   "sha256": "deb15f047e44414108d7d7815ab43530fd27c10ee8c79f06f1c7724df070a300",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-1308": {
    "sha256": "55ca363375d648e1d42e64c9e6ed8f1d784585dd7cc3fead70a6ef3c431afe02",
    "k": 30,
@@ -19,6 +334,24 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-1312": {
+   "sha256": "3306a71bb0fe0c59b5f610ae23790e076bc392de50a5035a3ff617a4f48542c6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1323": {
+   "sha256": "2d18c2cc57b6895802c45b6bcfbf202393ee29c2af56b2024ba3c4d42bdb4e49",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-1332": {
    "sha256": "16308568ddafa18c6d56768321378e207201716bdc4d5e706f77923a9e11e0f3",
@@ -38,6 +371,42 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-1337": {
+   "sha256": "5e0e6ed65e18527df7b2d6e417001365a09eb52bcbea92ad0876398cd5ea6fc5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1341": {
+   "sha256": "8ab2697672bb79588d19837385acdff177dc3bd8bf573ab0cc614ab2e308912d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1345": {
+   "sha256": "756b49ef28b5ab9c33782127f9968d97cbb4881b4ff998ca7f7c3e26635cc66c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1347": {
+   "sha256": "1e1992e170f4e50deea2663872de225903f94214d7e8f341144c179b7c313e2a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-1362": {
    "sha256": "110cc84396ab0bb4b36c388a53a65407c7648400871e6395f30543f9ea5ad872",
    "k": 30,
@@ -46,6 +415,42 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-1376": {
+   "sha256": "c5eca6818b2e4ae506c12363028799d9bb74bafd693cfa9ec7e978e43a9cbf95",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1389": {
+   "sha256": "c650a9e5ce180eedd16cd6dbcaffed51c824e3fdf6f8de4546fc2c88b9d2eead",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1402": {
+   "sha256": "edecc246edca49773b422d266466c5845bb75cf728432b1fc8f33d492d20afd7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1403": {
+   "sha256": "75d318e9c9e4f73b6abfddf32ab0040c2e22de52958c070a889345dac9762d55",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-1421": {
    "sha256": "a4389d8fab6125e7643b193d8da29a626dfa98e587845d3da0a381bfdd78c382",
@@ -56,6 +461,114 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-1434": {
+   "sha256": "60713c28ee5d3c38422cf9e598f8a5a86dcb56e1e63cbdc71b57514110d88b7c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1436": {
+   "sha256": "8dffc4642195c5b7e5e46222599aac401350d27163246213fe56d202bc8074fd",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1439": {
+   "sha256": "bfe9cd636d36cb5a6156acb6bfd27fcce4830cc235345de7a485d1b62c0761eb",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1446": {
+   "sha256": "55000e09113408aedc3b7d24ac217d9574efda48dfb9b43396658c59f422ee92",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1450": {
+   "sha256": "cf0c02fb5ff431cec0443fef48f7e9e4cfdd3ddba7853b8325fe4d6e7458bd64",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1454": {
+   "sha256": "9d7f231ea99801e6ea92f68fae663184a9471967abbb0673fbbe0b56c48d6012",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1459": {
+   "sha256": "b0306ec809826748e5e09afaa2811a060856a2b02990d3fa8239e9e990ea4709",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1471": {
+   "sha256": "d3b0f65d2a11f1e5910cc345ccd007a4d0e1b7ebfa093bd4935c83b1eba3c43b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1476": {
+   "sha256": "96dbe3f81743d1ce650da7d2b7d799af959d80df48580001bb4f6836cbc23e91",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1488": {
+   "sha256": "cb670b65ea1e57a2bbf29291fc2a0a41bb70070405f52b9b7ccd01287f32d972",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1494": {
+   "sha256": "173fb13366b9cb56087e81664912636c3fe4a06e649e64d5da61f53b2c3159fe",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1495": {
+   "sha256": "6b43c7698af77af7e48fb4dff08ee6d2655cbc9b106a9e210347ebb67f9d8edb",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-1497": {
    "sha256": "00a60871fc66d5007ca4a2ba3f843af8cf50e690f9b692b6441b5a15c1cbabd0",
    "k": 30,
@@ -64,6 +577,87 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-1499": {
+   "sha256": "97b59ae7ee3be6009d6b5ce592654e2c06a18a8c2cf39b33855254604cc507ba",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1502": {
+   "sha256": "ef73110f23ccc1cb43eb3c20d3e7d359f363a7dde45a1ee07d3b1f16677683f7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1503": {
+   "sha256": "1c7c5cccf454188b27be309f7a2f631e18782ec86dedab41d41a16bc375736f9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1511": {
+   "sha256": "44e2be58d9b28ee5cb13e3b5b4183f3f56cb317641c969941b85d8e2a93342c7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1521": {
+   "sha256": "8f31ed2f823fe3e0ad28db8990fedd65975691310d11cac56c9025cb2f5c3bd1",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1525": {
+   "sha256": "98d30fa2ecbbf3243aa65ca26ee7f390631f22997ba56e9f07558feebaf0acc7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1529": {
+   "sha256": "f2427f0835b686822e4833eff8255104e01b4f1e205021ddba4876e77ab9ea5f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1540": {
+   "sha256": "70d6875be9116d555b9d41ff38a23fcf5174ce05c256be9518e6d8091d1ab4d4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1543": {
+   "sha256": "41badd1ae6ddb07354d52fc7492e59c190bdb6a8d8101e51fe8e5efc5aef0c48",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-1546": {
    "sha256": "70fe9ac0c3b7820f4e3e1b4254a69ea52c0f69d5621c83523ec33eb89926d539",
@@ -83,6 +677,42 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-1557": {
+   "sha256": "33eea346e90acdea38b3bf51b5c4fee8f5ba3e5122dd6e513835de21070766ec",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1568": {
+   "sha256": "63356711883cf7152cdcc1c97c54e0b94419ed70782db24c3057c71a0c84b15c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1572": {
+   "sha256": "7335af9060e27fb85035bcfd7fbf81cbf7562a52399056a40256ed58209cd36f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1582": {
+   "sha256": "42b6814f58e04c689dcc97a3d41e0d476516a5dd233b4e42c4a7a9145d9e27a3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-1595": {
    "sha256": "cc55854c922c2af256fad070ba9ff35e3888eb782aa83e6f6718d7aec7797502",
    "k": 30,
@@ -91,6 +721,15 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-1599": {
+   "sha256": "222d9a01bf2c3e5ee834a657f23f6993216addf4141427c7133470539519e108",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-1634": {
    "sha256": "159d4546f17f6358fc0bb2f9c87d7aea4b0fa4105f7ef8c409a1d05f486aa259",
@@ -101,6 +740,42 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-1639": {
+   "sha256": "4a6e9729a16f5716292b142ac1e5e8453f119c53bc7023f0dbfd12d76e3f1ce3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1641": {
+   "sha256": "749229966580536a6851b35cea1a9cc95aa51973fccafc066d9bc71c385d81e7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1642": {
+   "sha256": "b0c52ba480a990df3b29f2976dcf5b0ebc7ab20445d2c777c358fe11fc2f4fb3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1649": {
+   "sha256": "8bc72ec2a95d894b7c0614f2ee45c09f1ae2939953d7965da44fed763c9d9053",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-1667": {
    "sha256": "f76a7ce80d048fd7b7ff6ce164b86ae79cbfc34bf12ea43d990893050b46acf9",
    "k": 30,
@@ -109,6 +784,15 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-1677": {
+   "sha256": "c495e221050016572feaf2ef4af9e9a6ea99edc4ab1c66d043111be51351abb9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-1683": {
    "sha256": "25386d528d89e859984acea26a27271f06d40403fe12da47b36027709687a75d",
@@ -119,6 +803,42 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-1687": {
+   "sha256": "e2115dd16c9b85bba6ad6ece87e9a983cdc1ee2178d9c232edb234dd0317f424",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1689": {
+   "sha256": "e86543433cd87c19f6b514d7f9264b6692ffbaeeee7130de90dcf8c8720c36e9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1691": {
+   "sha256": "55eb5e6ed6aada9e395e41ddc099d805100392febbca90fe98bbeb80b566133b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1699": {
+   "sha256": "92ff5b02d7953c242b39f3ff1d1101b5750d5b34bb50f5db890f43608faf57fe",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-1707": {
    "sha256": "b3e9ca1f38d134eb2a1505ade914cac7153e9cb04de6aad2b3b8ec6bba93c462",
    "k": 30,
@@ -127,6 +847,285 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-1712": {
+   "sha256": "fa96c82ed1b0d1fa3f485bac69afac489b9b4b2a3913880811649d282567a157",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1721": {
+   "sha256": "ad1503972b834f48e80d9837d55d219d8f141aeb8da2f945c022b7e42e37b83b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "run:yujin_smoke_dedup",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1726": {
+   "sha256": "8a3a3d62a70f29aa2211580e0278dc5cb35958bec6d842e17fcab0ad44b8ccd5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1728": {
+   "sha256": "d27c820a88079630ca79757ffec6d0cbc5626a0f81d667965d6d5a64944d4a73",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1732": {
+   "sha256": "51a390430cc6fc358b02472c0f69d6edf9c2dde1f7da35f6bd656258f015535a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1736": {
+   "sha256": "872ea3f0ebf9eb8422c76dd8fdca13394be29e5a7dc527b48b5cf33215185212",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "run:yujin_smoke_dedup",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1748": {
+   "sha256": "20208bb2a5d79f740d6aa376e0d78698a221da953d422a3561017658f6781883",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1763": {
+   "sha256": "3607ed655a3ebb9ee52e6773eca2d66124460bc5cf090dfc55c994ad04d7700a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1770": {
+   "sha256": "28100a782730413b12d3ec91cc9b6b31cd93550f2343e86fc14a4af37e14f624",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1773": {
+   "sha256": "e2c8cce0aea8f23afeb4b6b70a33b9aed9265fe4831c1790996445d92b04d341",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1785": {
+   "sha256": "cb03c037c39f6e38eee7b2e6c67fe9929cc05614f5edb26437a0fd6f7bc7189f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1791": {
+   "sha256": "df402787fbc628d37fa5788a3ea48aac5354e8c22baca491afda09f2d504fea5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1800": {
+   "sha256": "a8f2dc3be5ff2ebb806b327c1d2f6f81ac89c2eaaf027f91da4a32b0dda7a3f5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1814": {
+   "sha256": "580c2d9fafc33fbfd1686e2107204dd076a07e6eedc9f91dcc2e22455ce8e7e6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1820": {
+   "sha256": "d2f048b1f9d42b526fd25e7e7d4e869b0f5602052fff3418c7dea4f4c9b691b7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1831": {
+   "sha256": "4488e4364c15f882d15eaf7c19c0e51cbed0dbe08c8ba9c3d5b9d1f29e4001b3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1837": {
+   "sha256": "a26482236d4556be2912b572ca04a745a91d8e9b922c7f07db824168d220a318",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1845": {
+   "sha256": "f9ba87521498559e44159399f4012aa8183450f4ea5a41bbc13d84acee32f039",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1848": {
+   "sha256": "f2df77bc5fa3abb4d6bfd9cb509fb4833feb2dc16ab40af409b7f476f7af3ec2",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1859": {
+   "sha256": "f81775aa15e7620e1c6f3714456eaf97b93ef269593de4f5ce6b0a1c4e1c9a85",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1872": {
+   "sha256": "cf23526000aa27aaa1562b321b61f1767632dd75be20ca81439d4e15660f5428",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1915": {
+   "sha256": "9ee8b2f744895f4190f206d8867f1cd03828f49dcbe6e4ee9a81fd30d58558c3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1922": {
+   "sha256": "0b4d69c1e0d71ef5566bd47c17cb8d798a8000f77d5200e6f2bed42d43688b28",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1923": {
+   "sha256": "13113376814ad3c5da16bb01db9317ffb26e3d69c96dc1f148829eef57e4a08c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1926": {
+   "sha256": "53434a39792f4c5672028bd223ecfe9381a1309b474513a2c66256b6cad0e064",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1947": {
+   "sha256": "c0c00f829281205cd475c4c9b7015f41102c3a1d834fb5b0a2816c5aaf9bbdf7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1948": {
+   "sha256": "65b25602e1c859a9cc3be8267781f799a4b26e29639d03eb413a06bc26dfe337",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1955": {
+   "sha256": "e1cf16049e29df0e5aa1c8b6b91c9ce8981ebf41a1de1e828459842584c2fd55",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1959": {
+   "sha256": "cede7cbf352b56e26056718fb956770b581393adf5f1615c9a990d60026d0cdc",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1968": {
+   "sha256": "abe5db490095df19a3e63f646bfdbadc80922ff809786c9f1f7ffd293d9699b3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1977": {
+   "sha256": "4c7380f7516448f044ab4dad1c1dd7f86387e125485ff3c2230476a42964b42e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-1986": {
    "sha256": "30904d3c99a3a2e4e2a1360b8efbf4bfa2ee3b2894d5cc07643b4a38143f5db8",
@@ -137,6 +1136,24 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-1987": {
+   "sha256": "c4cd3f9ca688eea2c949524c01c6335932b5eb09240752a912be26c55844bef3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-1998": {
+   "sha256": "51aab5ecca8696bf97e7ca457f0e2e1cc5c5cc1239412325ac2607baa9bc4b38",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-2005": {
    "sha256": "026713cee911b6f6eef54d0ae9d71fa591559e71dd9657648862808bbf2a0c85",
    "k": 30,
@@ -145,6 +1162,78 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-2018": {
+   "sha256": "9daaaf6fa3be82445f33c806ecd73a7a0cca268ba1c421b15e65da66a1495660",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2026": {
+   "sha256": "2eb8b8cbe33bfeb5c6f5e8ba7913e4a00718b25f3d9b7db922546c2096615982",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2035": {
+   "sha256": "345a3e956685b53b8eee5a1cd84f7db9f530e4455008f70f7ddd5ca703aee86d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2043": {
+   "sha256": "b52837c30fa9634fb6fbe7c6d50e5a698704ce8f9a002831b1af5cc48479f378",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2044": {
+   "sha256": "7c3172b4ed3164eb7d3c15a3d33a8d7a3f1f0ac73e6d72000d63710f6d883c0b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2045": {
+   "sha256": "59d273127598d6773d137674201f9b6f385a9fdb879eb10acafdcada3b9a1ee5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2048": {
+   "sha256": "aba4166c42830287f7e9f0b68d43d2f93ddf46ead0ac06321b48c270c7b2efe7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2054": {
+   "sha256": "bca57d3382b9585e9ebf19deb4f8850222be3c229383cd054a40c4a12785ef00",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-2064": {
    "sha256": "0faa1dd682481957b9f32baa71c62d2d19d3021d26db3416011c6a85e3e0b100",
@@ -155,6 +1244,24 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-2079": {
+   "sha256": "0f5f7877e91080f7ed0681adf3ca2c4ccbbed18c110c17b73289542a65afae1e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2090": {
+   "sha256": "95bdd2ddcb9b5e3bebb5ea3df6e981fe59e2cac124cfea98d791cfdc537c0ed9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-2098": {
    "sha256": "f88d0d774d53f4e0b6adc9b6a22928668d5176dd2eef6a7e90e30431d3b023cd",
    "k": 30,
@@ -163,6 +1270,195 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-2102": {
+   "sha256": "ccf8a6e27d6a993889b2ced0d0028811b275ec1c2d94ccca41fd2da4392cddab",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2108": {
+   "sha256": "49fb9bcdaf5ffc8a17dc32ccec7396ea3f1dd0c27de9b1f97037cb708f5e7987",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2114": {
+   "sha256": "84049700cfda58f40733bdff25ff41bfe8ebd4d260b816aa3025492351027c5b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2115": {
+   "sha256": "3ea305e87ccf108dc3365ff1c44503c6787609c5574068a065ec098b169dcdb6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2124": {
+   "sha256": "640829d67a19447d6b2b1e0f74e8608591b282d0675f73d806903e0ac7609c86",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2130": {
+   "sha256": "e508fd19685e7ce391a88414f72309ed0a16fcace9d34beca0b871cee8085316",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2134": {
+   "sha256": "ec334484c692fafc803a2c8056a372646c35ab52f09cccb19d67f04c4c57cb55",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2146": {
+   "sha256": "604f9fc4a326e78e811b04ae053d7798bee66855f03abedccecfa6c44e6d1625",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2150": {
+   "sha256": "10b4b3347ae9bf4f75276a91f84acaaf850c940242bd58f178959167010c129f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2153": {
+   "sha256": "dca82f4e083509de148d5ae2093a4f72a9ed7527c73a581cc53933d5596af29d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2162": {
+   "sha256": "5023f0e793bcd67879f91cb1ffd834e67c8bdebb5456c49ddf25ab66dcb755ff",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2165": {
+   "sha256": "9a579af261a3018c173ffe73f3c6c46fbd450662cb3693d5badf97a69369fbc3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2183": {
+   "sha256": "af523e9203de8248f258f8ba6cbf04d43bd6a44fc2e8c9fd74789cc43f6f2295",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2211": {
+   "sha256": "ffc07474549c18072d006b2aa6259c5cec0b8a4c17a911ede7f7fc12c1612248",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2213": {
+   "sha256": "31196ec70e85b70caa5c1289c7452f00960ddc77923189bc4729bbe0130864da",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2214": {
+   "sha256": "e65da8fdbf0f54d1113b6efb410b3bfad1762559f1aed4dd186be7baac9ac69b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2217": {
+   "sha256": "fc537468d4c4233164948764a6115c0f4c185b18a2c4ba98504a500b14a01d38",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2223": {
+   "sha256": "2a23d66a9be3a84f710e3970ecfbb8a37d10435a5be068e58f25a0192921e8ee",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2225": {
+   "sha256": "88c8edb0d358b526593497ce245d7c24cdb7fbdd121d6d5c64d306dd5f52d718",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2227": {
+   "sha256": "0abdf8ce7da440ec2a39d2daa50b39485e7259da3b02f5ccf33b5e513300fc86",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2231": {
+   "sha256": "b4d26a3a9bfb5c2dd93ba696efa889c8a9e4c97ce506a7bd3fe29951f89a99b7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-2232": {
    "sha256": "982a7f537f1d6ae81d21867d8a84955ed31a88ccabdff167baf1a8f2e95b9139",
@@ -173,6 +1469,42 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-2235": {
+   "sha256": "922918daa4112db9942468b934329b48b11c4ced01d7fe754c2d043fd0af40d2",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2258": {
+   "sha256": "d28decf07c1b902e65bb93301ef890583fd0ba8ac53827f9d571b9782d0b488d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2262": {
+   "sha256": "4c2f440159275f95e4ea7b9c1895b883027dffcd7fb8a29cba07ec3ba8bb30fa",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2271": {
+   "sha256": "01aab16093a561e398dce4083fa8026a0ab3cdf92067070768aaa15d47618aed",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-2272": {
    "sha256": "b55725ffcfa76da25546e5f57ef72127f5147ed9e3af64d6a540475545d8d4b5",
    "k": 30,
@@ -182,6 +1514,33 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-2276": {
+   "sha256": "8a56b8ace8c3e096fb633a1b8094c80e15b10eee564c37681e0eeb3029c9f03f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2279": {
+   "sha256": "638396e6470593345c8753c87a7c95ff19ed6c6ce7bb325d67c558af561632ed",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2281": {
+   "sha256": "f5ad376b8ce259e945de6e4f7d9d8be8f787a078a14cc961c83d334ffac268e5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-2293": {
    "sha256": "5eaac0b01c90a1e4ffb875e98b9a1d48899414cfcee00a6e1da36ecc1b270619",
    "k": 30,
@@ -190,6 +1549,24 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-2304": {
+   "sha256": "8148a4cd71f43e2012c55009314b57a75edd203ef09eb8aa8cc744631f6b6ce8",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2328": {
+   "sha256": "e5f1ac7fe78642b280cc391aa8dc9b91ea54dfae4aa0c98ad980bc7a6a62e1e4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-2330": {
    "sha256": "ea6f5a14f35f878574fa2e9e74c66a49c144a955d5e0a1f1bac02daf6ab825b2",
@@ -209,6 +1586,15 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-2341": {
+   "sha256": "fe3239ea7dc732e5812e61a91dc9a07adc5a4ca6fa93f6d3d45c7f3b3facf49f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-2345": {
    "sha256": "9abb6bd7cc0cf39f52780c45ce4f120bf394261b2be0b5b6b405d38519fa676b",
    "k": 30,
@@ -217,6 +1603,96 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-2349": {
+   "sha256": "619cc33e2ff51c5271048e90f1d51ec647874a9d8608cb93c871d2788f6c47aa",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2350": {
+   "sha256": "8a2024aa9adcde9c0d0efb48bbe3bf1878e034644eecf7dcbdda5498e546ce3b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2357": {
+   "sha256": "26e0de1baa12ae527af76b8e9ae7d7baf75bf6188baf037e0e9682098e5e840e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2389": {
+   "sha256": "746c25cf8f5232142051f9e8e1a728afe25ecc97ce52265a2073f451eec96df5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2409": {
+   "sha256": "dcfd14be3ddbc71fdf2abe6494d3d4c98bb396bab866701488b9b56195ff53b4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2420": {
+   "sha256": "eb8e2b32ffddf0cceafd13975f51abda6cc29ca37a1e8a06e8e7ed1063adb087",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2424": {
+   "sha256": "f432dbaa1a44a4693a662ff5f1e053dceb5e49f268a304f5e950c05e783e630c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2426": {
+   "sha256": "86de247f9b6ebab9a65d55e59399c94d487ff528e2e0a1745c7d072174b86d16",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2429": {
+   "sha256": "11ac589f3fa3abb834a69edf622d5ff26127a9b8cb4d2b59c413529c47c0a67f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2430": {
+   "sha256": "1a11ac9529ec8affa469d09a6f0b1f650f3a1c5e274600b6dbf3c2a07af5a433",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-2431": {
    "sha256": "bfdab1494cda76553b9e3de94109c7a61b374ec30e8763e3a2269a867345b302",
@@ -227,6 +1703,42 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-2434": {
+   "sha256": "3a4d3232bdfafd5249d1e7854c804c79331b79e48f3370702cd45fa20484bb0d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2437": {
+   "sha256": "a0e8a153b1460cd43de28965f27e118de2dbdf6839597ae7eb311bb009720a40",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2445": {
+   "sha256": "b9ad4ec85143bf4604b825b30cd51aa693691b56fa26a4ed19cdf8abf27c5dcb",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2456": {
+   "sha256": "46f15ecdace78483377106e3cc95330d861e534204ebfeaac93f1ee23572d287",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-2474": {
    "sha256": "f1a402bc424d19c1581e5a7c62079117307dffd7ebf45e086f390bb473881249",
    "k": 30,
@@ -235,6 +1747,96 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-2493": {
+   "sha256": "8105c4d079caafc908f2135e0bc0f2ff0b784ab555240153cfa835d22b7326a0",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2501": {
+   "sha256": "f64e5525d5ceaf5d33d5d72cb605507a150b22029698d43befa9caf2adb2244f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2517": {
+   "sha256": "cb32cb5aaab4277d34f15b4ca54580f880edbc13a004a3a947a31c0d1a1bc7fa",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2518": {
+   "sha256": "67972f6b01b175e080d8d947bda8d9716e303692c743c993e23f40601be91ee6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2528": {
+   "sha256": "1db78696853d38273a61b1d34535976650225e193633e513109c0b0f9af5c6b9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2544": {
+   "sha256": "ea4a020b1d97466fae63da687c006779932844a5eb33b31df9c84febb97c0790",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2546": {
+   "sha256": "ef5678d950a32e24fa67e8f10741ff7472aa286fba62e7a1f89c57a78952f883",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2559": {
+   "sha256": "8b3dcddc593d3e61b6babc7367ca8bfc453226b8135fad334986cf5ad3bc0d4b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2570": {
+   "sha256": "c0ba9f9669069fd097f60ed34a37ae6080846d56ffbea95d3572fc68f120910a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2577": {
+   "sha256": "ec9fce36b7a71930d5faa7094ce77a4053cd55b21e177fb766ca3f937a420d17",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-2582": {
    "sha256": "15e670c3717a497e824ff276f8a7466595657b087137c2f44f084a38ec3c3968",
@@ -245,6 +1847,195 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-2583": {
+   "sha256": "46eb8f41aa087208a03fad26967e9ec71ffbdab80c00b9f04cf8213dc12021ee",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2649": {
+   "sha256": "98726d45cbf50141b61e418e657c3f67ee9d1dd42d6c55b56ef0c426b05abd5e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2652": {
+   "sha256": "cab86c17040657b9246d2fd2e9832908014c381f5e08cc3bff085f94adcfb9b4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2669": {
+   "sha256": "b6a87ad9a3e1464729c08f67cdfc9e0aacf5d845610be3d8322af6f084191ac9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2675": {
+   "sha256": "c7ebbe86726a4eaf4554e1208c65669464a6caab826829fd2e43d06e2d49763b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2679": {
+   "sha256": "132e27968d3bf5d4659aa109841500f8efdde01326aae56415f42d6f590216d2",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2693": {
+   "sha256": "046ceea323589e0b9bd68b8186b3407a032a4c0fdae6870b125921cea80fbee3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2698": {
+   "sha256": "29d2527965b169eb1a6adaaa750c85bd50ca95f0d40a51caec7d116a47258177",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2713": {
+   "sha256": "c125068702d5e2d7064727cdd3b073f219cd5e66b2fb4c26a4ea1f9d2b1b8129",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2714": {
+   "sha256": "cca361151643ae9906a8fced9b4ed689086f40cb4f7dbd2d5238326f9aaa4cb9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2715": {
+   "sha256": "eb075db044f0ec57d8e2611efd6814edea166025265c8223e1a1e68ed413cea4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2722": {
+   "sha256": "a360ee29ac215f10304145e444ee21f066d621ec5af44fb52a7c1be4c2e9cd24",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2723": {
+   "sha256": "f0b990cbaece6d738713b33728b524f3c8df8d20d84065fb2e75fb3f3395fe95",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2738": {
+   "sha256": "4b446beed6b2df5553b122c6aadc1a27a3529b047fb675663e3d57a35c92e9fd",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2752": {
+   "sha256": "8370b7919b8264e4ab19680aa6484dcb05c8987fcb886093afff2e14eda08119",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2760": {
+   "sha256": "d63cc67d6e456bc0c48cd921df32c5615ffb60d6538dfd26c21b2aa610c8d37c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2771": {
+   "sha256": "b6c5a2f8cef6940cf30f1fbe57959232143c8306bf074de116021fafb8074cb3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2816": {
+   "sha256": "d039c0d3aba17be2fd9b3a15211bd76b56ff093d8848498a6f63c29183c773c4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2844": {
+   "sha256": "db132e27d403aa01adb3de0f43c6bcc7ada57047cf84961ed41b8125107754ec",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2846": {
+   "sha256": "8d8120e91c7637341638be451fb4cbccd2f4458d7b42ed6baf494f30565dffe5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2850": {
+   "sha256": "80b824a55e065a95bf3c6d4bd4a66e9d3144b2ed131074cf58c001e91507e63e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-2885": {
    "sha256": "1f57d0c7763c5d355365ca1be4f1937618a874f96c202e39dfba16c6e8cc4151",
    "k": 30,
@@ -253,6 +2044,33 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-2901": {
+   "sha256": "abf3744563c36c600b5203759b733d0df923805e671a3350453e2f8a249fdfe0",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2924": {
+   "sha256": "43e29863306702547cd5447e97149c7802addf2915e905b9e3a8b979a317fc36",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2926": {
+   "sha256": "74cfccc02e53cd7983a2e13acc2bc72113497e814061903a653d128a5b2f4e34",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-2943": {
    "sha256": "6ff653b988bad2d939bbb4e403fa4806299af911a17fc7bae07253b25a4beebb",
@@ -263,6 +2081,51 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-2971": {
+   "sha256": "2a08be7c1b20ca11c4f48ea5d678bd91d0932b4c15c3f436d03df55ff6980dea",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2978": {
+   "sha256": "61504ff372ddaf57d77dea39d1f005c7b4a9a58752ae0c66a0e6cf8455cc6bba",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2988": {
+   "sha256": "40e802672b4295e01b868477b47bf948bc0b904431d5d40973e531b6c265cfa6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-2989": {
+   "sha256": "7f727a4263676768dc3156d17ae6c6b8041747efa9f7db3cf3d9f8f676e90772",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3000": {
+   "sha256": "74a8dd9cf53be57ba4e755605705e31f492931dfebb39b4371de8a6a6acc789a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-3001": {
    "sha256": "2e6c26470c5fbcc9943a39041986dc7613500ed6f6d262744995f980b1f9ca95",
    "k": 30,
@@ -271,6 +2134,24 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-3051": {
+   "sha256": "0ee462bc70d82e783236b935787d507e296a670104f86bde9e8ea1b2a10ee30d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3054": {
+   "sha256": "32cd1d7c92518829a464f40e007cfcec1fdcb096206b912da54e6f65c3a2c5ff",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-3057": {
    "sha256": "7c551118412605382db44d5120285f069a7dfc0c3a9c2f18cf2d27e5821275c4",
@@ -281,23 +2162,140 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
-  "MED-3207": {
-   "sha256": "8d737d90fb0a9f5e3429163b29f23c10ca969dc0614a6977cfb5d4caab88ee90",
+  "MED-3059": {
+   "sha256": "9bf5505b648aee559657297c23938137b3e1c5000fdb528d16be418f4411e33b",
    "k": 30,
    "question_model": "gpt-4o-2024-08-06",
    "answer_model": "gpt-4o-mini-2024-07-18",
-   "source": "migrated:smoke_1128",
+   "source": "gen_main_1202:openai",
    "prompt_version": "ia-q-d671daf8e4ee",
-   "prompt_version_assumed": true
+   "prompt_version_assumed": false
   },
-  "MED-3220": {
-   "sha256": "c71b4abd3c9e2209fdf8feec5ccfe9a4c354871639ee68a7afe76b0877001d7e",
+  "MED-3087": {
+   "sha256": "21bcc29d2ba80325e88e4d5e7234cfeb9416686dc4c274eb6223e8de44722196",
    "k": 30,
    "question_model": "gpt-4o-2024-08-06",
    "answer_model": "gpt-4o-mini-2024-07-18",
-   "source": "migrated:smoke_1128",
+   "source": "gen_main_1202:openai",
    "prompt_version": "ia-q-d671daf8e4ee",
-   "prompt_version_assumed": true
+   "prompt_version_assumed": false
+  },
+  "MED-3095": {
+   "sha256": "5305323b6f4ecff2e096aa0e01e2928097468bba2596196316b1ee34e2fa747d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3100": {
+   "sha256": "f51df1dd838074c8ead760d2771d8f431f6b135fa1e28abef49aea1c0df74645",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3112": {
+   "sha256": "55ecd6361ffa7b367ad4cb5b36146aa7670d7fe9fb90dc97247e948fd851fee5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3127": {
+   "sha256": "149a0eb804f7cfef4fd3ff191f541c83ff153cea8103023d0a640bed39545a62",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3130": {
+   "sha256": "d90326ad4ce822d8a380afd49191b04e1297d2b1cd487805ff2216e34fccf226",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3145": {
+   "sha256": "917e25b6e50dec816533c3e917acc4dc70d6831895690bf0cf884169d9c2c377",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3148": {
+   "sha256": "bb7f934790f82f674f76ec7a70a27721fa6ccfd864e5f9888c72c073fd25371a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3157": {
+   "sha256": "ae406b005b1a92c271abae0208e206ec92ff902ddd261faac9cc35b006bdb787",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3197": {
+   "sha256": "be1c6d36ccf23607520779037f3bb5f07431825584c7a24d391558d0812f647c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3198": {
+   "sha256": "8edf4acb9f5358f6199a1a318302be06a8497f493660d105c276814df9a07c43",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3202": {
+   "sha256": "483438a66dfa85eca392e69a9acde89665c264e5eb43de71eba08ed0edb07a01",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3204": {
+   "sha256": "a6c8eeb40e6ac0b0adb7cf799ba6e13b70450ebc50249777912e98e1ec4bb59b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3208": {
+   "sha256": "a2edde51f34d4096358dc2935e8f630be604778e17a13b70155c8a48fa697d89",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-3228": {
    "sha256": "1e46d423f3a3e15e8410817620cd720a9f1700f65b3d372e44586035fe563797",
@@ -308,6 +2306,33 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-3229": {
+   "sha256": "ac98bcbd553965f7401ce891bbc0d5ebc16f7d23fa67533b5be0892d82f6b539",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3242": {
+   "sha256": "a09ba359ae66d05f82e97f94aa13171a9390fa8f366065f1348751682711e114",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3244": {
+   "sha256": "dc93243545a13387eb8346b3a49e8a4e4951867ff9da9cfce27549786182341e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-3270": {
    "sha256": "0977bb687298d3a99a65684b42231b548b63162bd082a3836d54ea57c535be64",
    "k": 30,
@@ -316,6 +2341,78 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-3276": {
+   "sha256": "190a4aea12b155a88c5c5c28f083c64faf4094fa0ad047d4647692cff213471f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3313": {
+   "sha256": "e76115a28c74d2659feeb0aa9318028ea7304a6557dd3c934f885ae953e855ca",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3315": {
+   "sha256": "8a9707e0a9a79896ee7c22b06d64137af61d02b1c3add6e510fe00848254ec76",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3355": {
+   "sha256": "ce6aebc74f8465d8736614215a724dbb12d80356a471d6dc1434799296012563",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3372": {
+   "sha256": "90b599647accd4b7b0775c4675913ed030d8e8d95695b325f50d7e84a3fbde49",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3374": {
+   "sha256": "99d03a5d03780e47b4336167d862c1b6924af73013895026cf7bef5822a9c6d4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3378": {
+   "sha256": "f9d3ff25a0c1457ce18c578b2f0bb898bc1155dc7754ad4517716819d3e05d1b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3380": {
+   "sha256": "610ee284445ca316450ec02015a46108177205eb5c2a0329b085a607197118af",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-3394": {
    "sha256": "d8b0c1e4f1618647850019cfb60b6c2470abb2165f058e765f0c74d7d90dde4a",
@@ -335,6 +2432,15 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-3425": {
+   "sha256": "4cc37dc188b2b93479c2be3f943d4c5f39ac17ac6140377aa48f5ec9599df8eb",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-3438": {
    "sha256": "536f5c76cd323ccd72219050f482496082f7b576601d0362ee0964d8eb7bb3b9",
    "k": 30,
@@ -343,6 +2449,24 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-3445": {
+   "sha256": "ba189e7babfae5412abeeb00ac571f518b3278556a7c8315f3fb59c56d87c9e4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3446": {
+   "sha256": "d2054c1916f1ad1526fd79601fd5a8689f37742ac757f0dc197e3054cea9e2e7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-3450": {
    "sha256": "82ac735ff29a544bfacd5135cc1d2dc1f8e607d08bfcfbf1e1aad45fd3b63572",
@@ -353,6 +2477,51 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-3456": {
+   "sha256": "fb1372b6454c4eaf8875888c3099ff52ee28278d7f97730ca011c1106fc84fc5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3465": {
+   "sha256": "4355f748b07138a66e317367802599d44a99c725c83d86f208c4c686770796a4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3471": {
+   "sha256": "eee6e48adff3a5f47be87a4641d739aec1f20e69fcc3fb11414ead2dda2fa167",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3478": {
+   "sha256": "2f589d7f3328656a3c42c1121c516d39a9e05c246810df5fbe5ef947354158af",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3480": {
+   "sha256": "b30550b3a25dfa745ebef35bc549012d7a1fbaf8528fef8aab266e0af2f0679a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-3484": {
    "sha256": "8cb3d88d08c9168ef1124ddf1ea2ebfdff1206352a2834d706df586a86f44e5b",
    "k": 30,
@@ -362,14 +2531,41 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
-  "MED-3485": {
-   "sha256": "20761293ffe0acce41b450c86c5b29aa09f41d1c3e6e04d9f02ce1cd79122686",
+  "MED-3486": {
+   "sha256": "c4f2537e420aed8a01a43ea445332d6081ee4a0ba386de37a1084a0e9deda081",
    "k": 30,
    "question_model": "gpt-4o-2024-08-06",
    "answer_model": "gpt-4o-mini-2024-07-18",
-   "source": "migrated:smoke_1128",
+   "source": "gen_main_1202:openai",
    "prompt_version": "ia-q-d671daf8e4ee",
-   "prompt_version_assumed": true
+   "prompt_version_assumed": false
+  },
+  "MED-3509": {
+   "sha256": "a1f116e274b6a637f26c306f36eb4a574ff0d1b46257541d16547f0f98e9003a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3516": {
+   "sha256": "6364b8fb80d953c6bf8f39839029fa0d104d0c2d8115204fed41daa4973fffcb",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3517": {
+   "sha256": "8194dabd5ca2be53ff6e4e1a4db2e1cbaf26c2cfbf953959e13404657d221780",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-3522": {
    "sha256": "dc11d6d1d9cc2443acd972212b65ccb0caf7208f9c4b54d6079c33f820b65e65",
@@ -379,6 +2575,51 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-3541": {
+   "sha256": "2610176a69fe79c8278b1af6f54bb7d455e653130fe8719285192609ee121e1d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3543": {
+   "sha256": "ad173dedf6764625df5802bed1a744508953d5724f0edbfa945c0838fa171425",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3546": {
+   "sha256": "f0e9e382fc288108a440bfe0624a8b96a333854674373e30ad627e07ba7c4653",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3549": {
+   "sha256": "23c02e675585027b17401a2684e5d170891558b0eff129e42ae7ccc1edca61c8",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3554": {
+   "sha256": "36e83b9a443fb1fe7737905fc882bab8bf6ea1c3943cb4b0b08056bc2724406f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-3560": {
    "sha256": "d3a50b3102fcab6d2771f0fd5585ce6e2cf46c897fb0259045649deab5afb817",
@@ -398,6 +2639,78 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-3591": {
+   "sha256": "aa8baa5242ee832d259dfeac3900aff83dc9d209bd4ef9e8015ec9e6928ba270",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3606": {
+   "sha256": "c57aea6771404b271cf49ac0013751e89de2cc238c0b27111ccefe6f6e4dab75",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3620": {
+   "sha256": "720d71808ca8e25a1d8d010bfe2cc27b7a4906789b19f75ff79a44f293bf880f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3627": {
+   "sha256": "1fcaa9132810ae566138f550785cdc42f564b92d21acc3d51fe5762114971745",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3629": {
+   "sha256": "e1b1797e1eb62a676669c0630cafc991970afc7fef536952333b77159a320ea7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3635": {
+   "sha256": "c34e66fe82e5033de1ceb144a7edcf6e81224f0c7f871bb9f6b2bf9d99134764",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3639": {
+   "sha256": "ca6675d7ceb8285ca69d406c67fe4fa0cfa240795434b292a6bd46b132e27a90",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3641": {
+   "sha256": "2a2882716bffabeaccecba75505a213ceea4feba79ba264665d1e15d39fc80ea",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-3644": {
    "sha256": "d9c676a90a4c6557c56b7553b1b4057d01655c5f813e31c52a4555430c8a6722",
    "k": 30,
@@ -406,6 +2719,33 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-3646": {
+   "sha256": "d142485ce1639311b95ea98edbe06e6a438bbe65a4d0b7459df478d81d4da584",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3651": {
+   "sha256": "cc30e11ef59f86cbc97f7884bef613d48c66dbad1a32e0996fcc6b61d002a672",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3652": {
+   "sha256": "adf5e94e2bf043bd9e89334ac771a746f5dfa65300aa3bedcc88f46e98d7ca69",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-3655": {
    "sha256": "54c54756480f8da2aefd05d2c3edb65f8bc803693efdb5431c19320b4ee5c312",
@@ -416,6 +2756,15 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-3680": {
+   "sha256": "501141b48ddc865e01debf4509bd2fc74a8bcb902480250ea0796e391f662945",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-3688": {
    "sha256": "2d9fff39b42cb6d725029b1c15376f1fc7b4dd0ccab84cc1a1b97756d084597f",
    "k": 30,
@@ -425,6 +2774,150 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-3698": {
+   "sha256": "1b2fc8ca58b6084bcab36181fab88110473789e8d112610d2d0c3cf8cfd12c57",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3713": {
+   "sha256": "61a31d5328ffc10ae0ad9d68ea91f1ef818bd50fc30f434a433763f1bac3657a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3715": {
+   "sha256": "a2104d90d1b8246c8d6ed26af356da13a78524e2ea4790703d51deca92013fbb",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3720": {
+   "sha256": "1c7da6e1989b6dc051ea5c630e9f9aac77b60fde5e64904eda77e45894362fd5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3721": {
+   "sha256": "d3c5360a6957d60a8df81e6c616111b8b7975a5375e742f9cf9676eca9ad9cb8",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3724": {
+   "sha256": "ad12b1e37d083f39cf2cf487d2b3eaf07759b628854fa82cd73906cfe160b673",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3726": {
+   "sha256": "3b7e1cd44e2fcfd61e8f4921867cbf2a1a92f94d26d800a1c1de8ef0489905c1",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3743": {
+   "sha256": "6e318de965dac6af42a3a614a987fcdae98cf09007ef9e5bf6767d9269a9185d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3750": {
+   "sha256": "329fd2fc39018a03c87a8c223397c3b35233a2d0562bad7badb3bc5b91b9777a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3756": {
+   "sha256": "5626cee52bf03b3ba598d66221ba937c7c27e61d32452214661cfd22ee0631b4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3762": {
+   "sha256": "cc7e84d0e7905f6c7375ff50658a90e620d80a9022cd2badb6ac3052e12c28cf",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3765": {
+   "sha256": "40912762d57cef226008233d469e8b73ba56ef4ec34e1f63a6d3d2280762ac8d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3766": {
+   "sha256": "70e1218c0c5ff6b78483a9cb581c4adbf7551835e931491ad098eba9a8b3db5a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3771": {
+   "sha256": "a8705762740470dde03b3d9233f1b839cb9930e1c0c0b9f074e9ee4ac173e9b7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3773": {
+   "sha256": "91035eaf5de69b0d8f8f0bb5ede1c71728fe8feb31d316c07096a7cbc5bbb459",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3796": {
+   "sha256": "88312ea6f9a03b706fd66764c4af47e77233fddf85ac61135b00a7570e8c2c83",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-3806": {
    "sha256": "7d839c3883c1a2a3b4117ae3c35f40022277421ada6afe12fcfde35cb8ab33e0",
    "k": 30,
@@ -433,6 +2926,60 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-3807": {
+   "sha256": "bb8484efaddbf843df71aac017ed3e8d21291511cb5dba7458ac712cc91ba47f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3813": {
+   "sha256": "fab1b5926c41361d1b69d3292f1005b147a1accf150fcb906268aa7b75eee681",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3818": {
+   "sha256": "3edaaef2ee556dd8fe56ff8251dfc9afe63f1c80a29a16618f235dab555b80f8",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3822": {
+   "sha256": "9461686daf1574f1bcec4e5e2a704cf8f52ed701146246bfc284e9943f4ba0f3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3844": {
+   "sha256": "71e9afa81b22f0dd5a7c784f5ea195aeeb2fd312b6373c09d28c7f8a2234f531",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3850": {
+   "sha256": "79c342970a9afb2320f0413430a954c143151e4098948e8012ff40d99a017b9a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-3853": {
    "sha256": "10f512055bc16b1544be5c175176abec30ae83c27fbe4a282514356325295e53",
@@ -452,6 +2999,51 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-3863": {
+   "sha256": "03189553078fe5e91a6b24b01371af2490aa04c6894fa16c26c4204ada579311",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3866": {
+   "sha256": "a556360b4331a5f5f823f8b986ca6702bfa0abd7a51d0d16016252a1780cab14",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3868": {
+   "sha256": "a466b14366b4eb05661f1d1b4032237671e1dfe3f97ad0ee33e8bd21f1210b11",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3875": {
+   "sha256": "c4fca8f26ef31dbf537e1ce5c973f7f9ca191e76c17f730c9c4b1dc1d879ae47",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3877": {
+   "sha256": "b7e37bb0902525c4f7e3bf7eaf5a8fd3b70f78ebba1a1b15e09c3c046532a179",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-3892": {
    "sha256": "da300b0fa9125b91b77ca25f90f9195261688139f430f7f2960950407984f68a",
    "k": 30,
@@ -460,6 +3052,51 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-3893": {
+   "sha256": "adaa6da718a21d2a279423184306460680ce1f7c15c53fd28e49eacb20da9dba",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3894": {
+   "sha256": "787f0bbec132e885c223abd191b8f41b99a900e12a84f07b893aec271b720ca0",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3904": {
+   "sha256": "d9ea8d3f5572b45c2738f5781aa83dacb566792b58db1c1f366c1828a00108b5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3906": {
+   "sha256": "11b585c52fbed7ae281090f0193b15709fdd5e837b88ceb76ec3d9f72b19db63",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3910": {
+   "sha256": "b5634d19349e3cf005e2188b17db6f7c4c8e5a68654a083e165ef6cc0d057d8b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-3925": {
    "sha256": "40e6fd3a23db5e4f35c913c327550d8a81268f2fe2efed6d25a41cf995f479a6",
@@ -470,6 +3107,24 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-3933": {
+   "sha256": "794872468c99d1664d54defbf67a4f283d722cf29d9ae395cdfa8e2419838ee0",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-3937": {
+   "sha256": "b8ae7f1a5a6290c2be2502e20f1dc304186d751c5be1416a5a2566babc4a949c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-3965": {
    "sha256": "9ac12863ad11a4a63770990869c1775fe0fb15be573469c88815984f1ed590d1",
    "k": 30,
@@ -478,6 +3133,24 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-3979": {
+   "sha256": "3fb32a61a97878a444f9ed72ea832cf7337e70dfb22a977f98bc5b049da016c3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4022": {
+   "sha256": "d6d8a63aa7cbfebee92485f01c71261b995f7621a075194aa7ae4cd2f339d996",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-4034": {
    "sha256": "fdf18c247b832a5b34ef6f774b974640cbd831441f89c47b8e1857e3dcdf5b0a",
@@ -488,6 +3161,15 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-4040": {
+   "sha256": "a08e8c43508cf82de9ebbecd25441e9bbf70d41f9007b4bdf9bb2b9c0e60bf9f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-4075": {
    "sha256": "aaaa34c5d30ddbaf3176bded948ddf2cd58b384ffc999b6d816f7d7808c09c5a",
    "k": 30,
@@ -496,6 +3178,69 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-4104": {
+   "sha256": "80df8e5c1d4faaa12b76764a1db8c2d493412c27776e6bafb0f91a9ab08ba3d9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4124": {
+   "sha256": "d31bb858634eb673c6c92f24346400944a18cbf7cd7afcf1109a78a79997b1a1",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4127": {
+   "sha256": "09259fb51238872541814aa2bed85a7d0e7099ab75c095c8c02bae5b90d59c5b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4133": {
+   "sha256": "4b8bf94dbad3df777a97096d063b28d1c787dbf814b3a408b12fd1b986229917",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4137": {
+   "sha256": "c7645ea434cdc2805727291a7ebfbd00b0c100c1f1cf4819918ba854041c67af",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4148": {
+   "sha256": "4b8c495858e78d142ff766b2950bc2ea37b584a63c359b8e75b1ebcdf87ee52e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4152": {
+   "sha256": "1c0a0e909a2e7ff3691b108d5937bf85d32ee1fa174bc1076fa8390a1aea476a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-4153": {
    "sha256": "ce479d4d20452d1fb458753ed1aca5f2dc9c6be0fb32cabfdae7cf22d85156ab",
@@ -506,14 +3251,131 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
-  "MED-4206": {
-   "sha256": "f844cb468d48f50af98e6f3002bcbf818c53126058420a3804c8b25f15534981",
+  "MED-4173": {
+   "sha256": "0bc97e42949897bce46521d80db85b3cef060045a0e2b7a25ee5c579a71f7f90",
    "k": 30,
    "question_model": "gpt-4o-2024-08-06",
    "answer_model": "gpt-4o-mini-2024-07-18",
-   "source": "migrated:smoke_1128",
+   "source": "gen_main_1202:openai",
    "prompt_version": "ia-q-d671daf8e4ee",
-   "prompt_version_assumed": true
+   "prompt_version_assumed": false
+  },
+  "MED-4185": {
+   "sha256": "c9e1f0db01d68dcbf9fe57015ee18011a1f62b6e8e1b07e3bd4c4ad3f069216e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4196": {
+   "sha256": "8936f12bd43f33ee71f2a13534cc6600e6713e4197f49a8276bf04819bebda37",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4205": {
+   "sha256": "98d27c31f606d3c75887cfab1e0dc4e43141d0c8dc77db0df91e8df296677e9f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4224": {
+   "sha256": "a36e7d5e6459ab7b9ce901214eae7f34b9120473be05a34b0457b887795fee58",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4227": {
+   "sha256": "5f907bf935345699fb9b342079b0ffb1bb8b8252b1ae74038d49e0c14bb2dd45",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4234": {
+   "sha256": "8fd0e6bd8331da9b1d772bb631b1889dbd231eb270602bfeb0715d2af5cd4c30",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4245": {
+   "sha256": "3806c62805be3a4dd313ab21141b8f14f16df48cf7b09c724e4b7697b3496149",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4246": {
+   "sha256": "d4ed5e9b8b8d42cae660c69fa11b55de9192272cd0ccf6e702878abebae04475",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4250": {
+   "sha256": "85dca6139c37b5b573eb1b9b2b8fb319dc6ce063b916eaa12be64cd32421f1ad",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4257": {
+   "sha256": "8edb342f114757bcfd2b81588352745a4a1ed7a8eb83fbb47f486c220ccee0b0",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4267": {
+   "sha256": "02589fe8dd09f96f6b45b51f533901529d746f83d03be2e2b9af92011133557c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4269": {
+   "sha256": "526877024d381606ca2079f4c08d9da5f19768dd7ae723ffca0bda7d09765a0d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4296": {
+   "sha256": "3fbac3178ef92c652f4d40fdbe765a2496bcaf6c6c6bf9e1e313aa2eaec52bbc",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-4308": {
    "sha256": "a70341a167a2ae688b638cf9ffa5e8989fc22ac4b38671f01e173b965b5b864b",
@@ -524,6 +3386,69 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-4316": {
+   "sha256": "cfd2d00202f2bb5f41a6a5b0632e53fc8d8a91c6da8e31eee0563cf60fc11cf6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4320": {
+   "sha256": "8ec25c1f6819fae6a8949aa3c552bd9f4b54933bcebfc3ad4c9f4ce63d9d3513",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4327": {
+   "sha256": "3bb969b5e49a401993e5363ab1cdcc42615cb0981389660a1ceb9873ea5597e7",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4329": {
+   "sha256": "73264dd4fec14b4d1699f07ae1615bcd90a83b0356cb5c1778db8e5965f1f9d3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4332": {
+   "sha256": "b13e84dd63835e55d477afcfab2c6ca80ca9e1e0aa62b15917c48ce2ee1e726a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4342": {
+   "sha256": "7f14403542bcdb033e70ad70b481ed9aff2cfbbf07547cff4f6d5e620369e829",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4347": {
+   "sha256": "0d0b8360cdfd99c2215096d15bbe00925f968529c924d768eeb24b72273c161e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-4350": {
    "sha256": "98bf75c3b7cf04de368d8ecef689b89881c74c9ebede10a06e48169d062f04f4",
    "k": 30,
@@ -533,6 +3458,60 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-4353": {
+   "sha256": "9e8f150a8047aa2d9a196f99bea9f48b82e559cefe93112d789d9c24ac488c8f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4372": {
+   "sha256": "26072935026f44a6b4353bf5990ed23c321e3a69ed7c229b2d6a38a0d7a89e6c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4380": {
+   "sha256": "c705ad1b3d29f446ac41910e810680c07e8848b151fed7014c9d44ea05725ce1",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4381": {
+   "sha256": "e4040e3f2d21bd1ef7f0b73d9b4be7ca4a2c3525fc603ca0691208d595961117",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4410": {
+   "sha256": "0a54baa32c0e0f54e93371f3ade020e8073230d22cd51571522d0e3d57f927bc",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4411": {
+   "sha256": "cb3b81d8571f317549e468d4c3cfa94588625432fc64da8096f487b8a369d018",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-4423": {
    "sha256": "78bae764bc3c71b1b6fd505d79f1cf22cb3224447def99b8589dcb997b85f513",
    "k": 30,
@@ -541,6 +3520,168 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-4433": {
+   "sha256": "c8936773f6bff38f49765c687b61f9621a789d80268c3afbfe0954f9909ccf21",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4455": {
+   "sha256": "6fec05d30043944e1e63a54ea34dda2ceeddfb64d2e718b26944a808fa3df547",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4466": {
+   "sha256": "2c7effbc11c178a318cb6d38297a135475eda76e1232d238959a36635b1e0f79",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4469": {
+   "sha256": "5e8182660d7f3037793d95182716ce5649d14f7e115244e14bdb5fd6d2761958",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4474": {
+   "sha256": "bb0ca47bca3676e9ce31e51f0efc43bb0820a6c84c5e203a46545bfbe4efa8bc",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4480": {
+   "sha256": "59cfbc501e58106fe699a3e3e0b9235ec1b1a20b685b3bb852828dcf1f12af18",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4484": {
+   "sha256": "8dc3488026f36237b8304e9cab6a282dbb092bd790e0ad93f77e3403c7ff8157",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4485": {
+   "sha256": "87b857560d0c2d7943f9f46ecb11f009a58b739079e6e55736ab5d5b73b86d2b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4498": {
+   "sha256": "a77676057d24edda3cd199936a44de17192fbde46fa132f16c97effc9c6b3981",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4502": {
+   "sha256": "614410ced82b3bfcab41c2a17cb2c5e141818251c939739ec5693c370de5e20f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4516": {
+   "sha256": "8bd4bf3ed2059a4a1e7290ff6c196500942e2fbb1587a4733e67dd564f56a8a3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4518": {
+   "sha256": "8feb174de612fbb1fd9b7ec6c73e3e7f773a2b4cfe46c5bd3dab018eb34c67d2",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4527": {
+   "sha256": "32d4fc93441798b60ae63627be0a4c15408709fde17d5616873b58a7ab20cddb",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4533": {
+   "sha256": "7dd1bdace6c4dfbf501b72d44efb94de4e2f07cd7f870f1a5eaa3bfa9726be50",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4541": {
+   "sha256": "d75a22be80843654fdbe2a70485a4c264478294c2d88ab8e8df56bd04d27d0e8",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4556": {
+   "sha256": "acbf4124f9d71fa33d36dd1f79b49da779a2a7cdd99dea98d486fc9bf927179e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4591": {
+   "sha256": "b55881a8b442cec2e96004b14f4e11ceff3adca2e4282c468d9e0586afeed4f4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4595": {
+   "sha256": "c224c7e20af00000246c849e6ae57f47c8cb70b45eb8303851d68244929101c6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-4626": {
    "sha256": "d06030cd2b4c808fc3c8a15a4d6e4eae2ae6f1ed13fb478be8e40621fbe3ff77",
@@ -560,6 +3701,105 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-4642": {
+   "sha256": "2d544744054677ac0202865c37b4be56aadd9619f8a798d77e5b02e8a0a26657",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4644": {
+   "sha256": "935681a876ad70dd6166ed3fd4076a256970e90f95b859274dddff24951bf7e4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4654": {
+   "sha256": "33152648a1637b898086725b28b93fd2789920d0539051efdb46d25dca27c438",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4656": {
+   "sha256": "091d352d5ce5004dcf3a05f50c09dd3c4b03e5e07ca613a4a1b794b53319d9bb",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4663": {
+   "sha256": "96e35d8d2b46c8321176ebbd03299bd6c8b92fa488482a45af21864831b76758",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4679": {
+   "sha256": "ec16dbda24daadf1e3ae22c961e442a50abbe7cee774a5a6094526ddd94deddc",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4699": {
+   "sha256": "e24b40ee23e88d7d68b02b7a541b11b8b3612d73c9c2f931c5b19858501100e6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4703": {
+   "sha256": "10ed0da9a96d5fbc87dadbf070fa8600add6a57e97c2ffd9f675ebcf8bfe7ba3",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4706": {
+   "sha256": "d765ae317f6880a2db2598f343713c19946cde5805e74dbb89a4a8ae919e873f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4709": {
+   "sha256": "26cd231526be62ad525f002721a27bf995fcf8bb8b7275faabf34ae618919259",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4710": {
+   "sha256": "c2c014f2419b08b81cf5c567c32a226aff9fc833e778ec3577535161410a1fe8",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-4713": {
    "sha256": "b9e9c1aa615634c9ab8bcef2f4a2e2eaa76f94c991af1e314b1d69aa597e42a0",
    "k": 30,
@@ -568,6 +3808,78 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-4714": {
+   "sha256": "1c96c2593b03f374528fe624910feb1387c45affe9a6cbd9b64e4240481e692d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4715": {
+   "sha256": "083364ad6612ee210282fd132e22b149836a4661a0375c92c56cea5a55c4ee65",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4724": {
+   "sha256": "3a048c0addc9c403e7c0590817774ae611041519c04f5ed50c0956491727b120",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4727": {
+   "sha256": "1f7bb20bd30dcee19155b0a4a63bcadc5526ae670417ab83f6118f3ded099de5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4745": {
+   "sha256": "9129a262f503ffb3dc073501cb7e83c93328f9f26fe405781ee6f8fc942d123b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4749": {
+   "sha256": "e9fe1c1c6d849dee301783041e1b0142699a55a0493580f370884ea65eabd5ff",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4758": {
+   "sha256": "bd066ac82df16aa99a23a287197f42652b10f139ce82c323e735b9a0ed85e3a6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4769": {
+   "sha256": "b02e33165ea0382c09070c165c57564db06848b9828cbd0c438417da824a11c2",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-4773": {
    "sha256": "3cb6b922e1a0188bc37a75f7df87ba630032e93cd2b8beefa2e63b9bacc3a341",
@@ -578,6 +3890,33 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-4782": {
+   "sha256": "ff1b3d58ddd3ffb776be672412dfcad9371d0bdf711f0182d55217961394f283",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4823": {
+   "sha256": "19a2b5b6d2aaffe8fb0b8c0be6d9ae55411dfc8bbb20da0e29c165b20ec2474f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4826": {
+   "sha256": "3004b8f1eb0a6686a56ee9164f7c91b3fd27ccafeb39f26e3de4124c843c0e1a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-4846": {
    "sha256": "954bb48c75fc214b89ab34812d4ce296ecf09c1c3ece05613db2a71dfe621520",
    "k": 30,
@@ -586,6 +3925,15 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-4850": {
+   "sha256": "2afb9682447fe9bdd723c0bd767ae70ed8413ef727f29990c3e68d25b0a5dda4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-4858": {
    "sha256": "8a977e2940fcc53866b208f21a97966231003fac5e36a6b4ebd0dc60a59b8c69",
@@ -596,6 +3944,15 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-4861": {
+   "sha256": "208451401c65e971a042455dbc7971b715a993bad9e0deadcb9d5072943766e5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-4863": {
    "sha256": "ff8d0782e0e09c188185183930838f7697f5996eade9f050ee7f4e6e521c3b1e",
    "k": 30,
@@ -604,6 +3961,24 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-4880": {
+   "sha256": "743d8f085c15f1c18a8a048b7b5e5c1793b7767d96deef61a2273b5958d4532a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4884": {
+   "sha256": "9b19636fcd4c96d28ffde5531259d760e75617e3125d668234ef2da3966a8df6",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-4887": {
    "sha256": "e09a03b414f9f00cfe1d5ce51286f8f2caa04d1b02f2546cc2c8f4076fce1351",
@@ -623,6 +3998,69 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-4913": {
+   "sha256": "7fe1174cae49c22934ac783e4314f46bed4bdb0e037fbe01760995bd40ddff08",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4917": {
+   "sha256": "2640bf54303dd3d936b13366ce70717a17e5df5284c2f2d0d78382e9671b9eba",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4920": {
+   "sha256": "bdc87b7fb9dde9af69ee2dfcd254a86d4753050963a8b3c8a521c54f681cbf54",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4921": {
+   "sha256": "23559471ecc8360fdcb38134bb3d105f7c3c1b6571db747cc5c6a86d233cd65a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4933": {
+   "sha256": "72d753c1dd3a872be9cea1df95b05c04fdd2fbbaef161c16e9bcfcf6bc1efda8",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4937": {
+   "sha256": "5a8a0a5087746a60bf0aefc9de9006d2066e0b07b2e25a915baed230d4287576",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4942": {
+   "sha256": "262cb7fd49e5da9831166c79f24ecd89fa25e97b1997a5841aa7947b658ab447",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-4951": {
    "sha256": "a680f03a3821d9d5e629bf7a66bed2119722a26189972250322abd4857b2590e",
    "k": 30,
@@ -632,6 +4070,15 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-4952": {
+   "sha256": "987a5614161829be069cd3d47d48ac5222a2d0dfc570f6b5c966ae4595ff2c4e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-4959": {
    "sha256": "95539f76e9e46bebaa3e984ac3e0204a333a61118ac8b94e5e3def7d7170f2c2",
    "k": 30,
@@ -640,6 +4087,159 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-4962": {
+   "sha256": "6798506ad3716557810c3cd831a4a165754797af793ad319c4a080cc2588006f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4976": {
+   "sha256": "66966401ccde4c61a628d1f7db6ad362b59af53f7ce5caa13e1838fde1c4168a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-4992": {
+   "sha256": "3f3c7097a6d4070a31bfa7fa851e597f78a5d30e7d8b70b01f42f1dfb7a56ccf",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5013": {
+   "sha256": "a8fcc63ca39c51d9ea27ab32ca94ad9993cc083c76312307ebec1454d80ead9d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5016": {
+   "sha256": "a1d3804d47bdcc9bbd5cabe81d6fb2743859aeddd3dd5002d7dccd0bdbfb2e13",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5019": {
+   "sha256": "151eb0c27456e7fe8e3863e28371ea540f46d41710e2c3aa3d06119110027c01",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5022": {
+   "sha256": "1e235813da1b80c2573d9f89b3cd076444913f880fb4feca269e65dbb1fd45ec",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5031": {
+   "sha256": "01c2ff430ba77d16210dfb7462024798daa319f82883921638b172dbd1682323",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5055": {
+   "sha256": "2548f52e50ea05651487cfe998a6aa5fedde025bd736a89c252d34d5771e15d0",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5080": {
+   "sha256": "fc7b6736a20d235965f1b503d3bb8b77104f9a5e72fb57e19c063c0e49a1c5cb",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5084": {
+   "sha256": "2f3428c2ad07c2ea2179e04196fb47a2e8c3afa28241381f9b71847a15137814",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5095": {
+   "sha256": "df6b8eb5e383aaadc0d3ee756ccf36a176289823c3e48a56e404f7dce589b9cf",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5100": {
+   "sha256": "f8cd132e02daea3a113d1eacdfd05834296cc535318e5c0b14a63e203a45ad82",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5110": {
+   "sha256": "2459a8fe2426d1685bb2dd01074bdea7044fee959acc5b54433656f98d440770",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5120": {
+   "sha256": "ca957768bb9cf72066b6a04ae686cf08f79720e45456284d0fd1bf6d98c2299e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5122": {
+   "sha256": "8b59078f7991877a12efeffdef9b4b3669b65487317ae42ad5465b3a7c331fc8",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5139": {
+   "sha256": "c568578ee4997d9f921d8d182f41d977059a9ca1ad80e25d9977dcd54bcbe1d9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-5143": {
    "sha256": "40a9e0f282b2684f13ea577bbf263fa500225b4fe7e09c8a6600db0c72bbe852",
@@ -659,6 +4259,69 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-5150": {
+   "sha256": "c6c073a8e3466174165b922b42214b3f5b09d5c63c2550b28bf4ccdda6dee965",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5156": {
+   "sha256": "b437041a16ca88b8afddf559ed31fd8e7af32d6c8bad8985742cae031b109b11",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5168": {
+   "sha256": "40796550fb63a86e74faa3d1f677c5fa8e17d0db886a93d7580b4b908007c0fb",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5195": {
+   "sha256": "c6ac75828abe4b27e396854f78fc4e8d00d3fc0d3a06e881323cc35ecbd247e4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5198": {
+   "sha256": "7115540141a64a106ec19539cb570765e48c4e043095c8bcd01976c28e58f755",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5205": {
+   "sha256": "45aa081beff4892d6442177156521ab7b5fa7cbe3b248dfd79bf6b47117db544",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5212": {
+   "sha256": "1bd94a2934c8d348e3bc325fe7daf2e875623e3f07977c4c93d00bf29790043f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-5220": {
    "sha256": "8d9a13381ee19b826e5c5c9c1d3c7735e56a3b36d98e2e6651c54d534f50e522",
    "k": 30,
@@ -667,6 +4330,51 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-5226": {
+   "sha256": "7628bd2f487fead46519ba553f14dbb91d842f68392bc1648a7def954638b0c4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5228": {
+   "sha256": "ab4b93a8776bea61c366a2e12e2771ea93cbd8387728cf9241af38b6ec55f0d5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5232": {
+   "sha256": "972c98a1ca3217aa7b078be76a6fb482dea27e248776192c73cfc5a4df0fd88a",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5245": {
+   "sha256": "724e40eadb01b0332c3d3260db2dcb9accee3c7da83f0ac4b321771f2aa5b7c1",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5251": {
+   "sha256": "ca5af987ff4734dedeb21276dde842e7508f2c62ac79e6e0b9069ae4043d10f8",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-5270": {
    "sha256": "7ceb12591515e86c5447f9258e3ee15a09d30e9e3bce3497353d53400b78136e",
@@ -677,6 +4385,69 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-5272": {
+   "sha256": "230af09b49a0ab3007ae7fab762209e756c20feb6c5ad804a951611c3d2ab9e5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5275": {
+   "sha256": "900398848ae311d1155d7ce45518875a9372959e36a2e72d16fb0da02e1465a9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5277": {
+   "sha256": "ae734238043e7ad968d7a301c73ca4734a3ef0cb875e5b1f66b12f2e076fb74f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5283": {
+   "sha256": "9a6c197ebfd32426197ea897597d44fe58c499c5ec36a4ef14578c6dcf67f6ba",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5288": {
+   "sha256": "df53395c00b74ded93325cc7bb7471e645367c12575da1429a9b40962861f633",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5290": {
+   "sha256": "1d9f5b7caa28e835c166f8a856b0ff431a4ab80eaac820b2002044e9a75879c4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5296": {
+   "sha256": "21775bcb265cd6ce1e8f5b5d39f5bcd4485126a9a156706503f6c7d29fd18312",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-5307": {
    "sha256": "207c901b684b8224092cd654bbaf68ca756073fdb556f91869f5e0ceb3f8dd0e",
    "k": 30,
@@ -685,6 +4456,42 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-5310": {
+   "sha256": "63d546682cd4b7ff769056b23a387bedf1ba6047f2e27565535dbf5982fa18f5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5319": {
+   "sha256": "75cd704eaedc153d0288299bc8e3b0d50c1b4aae6b9718ceb5e8d4e15bda2b78",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5327": {
+   "sha256": "8dd7122733c15ca4ec791206f0e1a0834fcd4ff0f2cc8d69061c2136cdb2c78e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5335": {
+   "sha256": "b4876a5a0e4a081ed0f331ea5fa9a5b8bb6eb5c6942ab88c8fdde4f50749c3d2",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-5343": {
    "sha256": "4015bf768e437bb31a2445e682dad20c608b0b8acac329eec6baebecf2844027",
@@ -695,6 +4502,69 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-5364": {
+   "sha256": "92ca4d1230124c160022737b15dae8bcffce3ad29bd3689991589f062a844244",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5367": {
+   "sha256": "e718c65ac15f5f8d99740590de7ca2e7463e3fbc9928eae4c5513b2b8cced68f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-5369": {
+   "sha256": "b4be1dd10db0016959b52debab4dbcc6e674d6f620067d281eda57e33629bf9f",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-557": {
+   "sha256": "d22b44d8d89e9ff5640c8ad651f09f2dda1b9d3943e8ccab59c29177d1469fe4",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-709": {
+   "sha256": "3d68aa9e1b734355d472a119c6c54e9456e594fa901acb1ab40c0b83dc44dabd",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-712": {
+   "sha256": "c0d59ba0092049d841e2321d350b33628548f2d6c2d5162cd9712e4c35a09323",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-744": {
+   "sha256": "2a7f7ad51d9612b0b40a8d23cbb834163ad55dd7c8bdec4581df31d69c38a89b",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-745": {
    "sha256": "6661c5e7468b5e03bdc2c5c529e9145950a30424840d22908855a7f38df179ea",
    "k": 30,
@@ -703,6 +4573,123 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-748": {
+   "sha256": "ae26806a47fc9e7faa025f0085086b8ecf18d225cce52cacdb37e13c78fa1c77",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-749": {
+   "sha256": "6b26390043b02fe10e7f8f7b81c76b1485a909040545679977745af44a55bb28",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-758": {
+   "sha256": "be4892ada0a85867e11838613e456bca570a18c6b9e17651c0edf225a471ed6e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-826": {
+   "sha256": "efa12ed84d1495eef5842394e25c3f693945dc0448e487a4102f0a1b3dee1e68",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-830": {
+   "sha256": "db3974797d2e98ca586f25fc17ce742f8befe8e321d096a3df7902dd412fa4b1",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-835": {
+   "sha256": "c71d26342c53b11d889b4df3fa0adce5387ae14fe336f069806b80bd803b1077",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-843": {
+   "sha256": "a56d6674817745b2dda1f82990a85e43994e4051ee105571d2775c24b9241e8c",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-852": {
+   "sha256": "389c801aee41443d844ffb6da92833fbefd874e3b30b9ff1e7ff54f3596f674e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "run:yujin_smoke_dedup",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-862": {
+   "sha256": "513dc872afe9bf703c9fdc04634d9798e05cb2f44b05598fbbc1856baad6e33d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-894": {
+   "sha256": "9a35bf85eeb8a7fe35741634b3ce1d73b7d2e15eaeecf0739ad02162bdd1f9ee",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-898": {
+   "sha256": "38d697e5b2923751e013734b77340fb87ebc4ea3b2ea317c2ff8fec7c35064b9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-901": {
+   "sha256": "8d0f18176a261e348057682690a0e2aed45875b20ca848fc18a2e8559cbf3671",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-912": {
+   "sha256": "29b6d7703927cbf9e2b21059eee19a0dde2521a4aede8ae6102575d2f00da042",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   },
   "MED-923": {
    "sha256": "1f365842bc76fe5c8b6ea860e393451605c7d8af6cd8f83445e481b847e70a4f",
@@ -713,6 +4700,42 @@
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
   },
+  "MED-937": {
+   "sha256": "5d8274835e6fce1a2a35165ee4cf3751d9d549353c8941cc8aea2bb505cfe0b5",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-939": {
+   "sha256": "107e0d90f0be49c56e362ef4476a363d435f05f4227c1d965b6cff653eb6638d",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-945": {
+   "sha256": "0ecef32fe6f27281bc8dd246bd32ffc49e800289a68c16b51a5fc11cd2e53d7e",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-949": {
+   "sha256": "375639595974acfbdcad0db5e79d37959602acdaa01ff4209dfe8645e06f8bb9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
   "MED-959": {
    "sha256": "7bcad44c7df6968a5fd7b610be9b4e0c2ef5635f12657adc8aa3c5907d385245",
    "k": 30,
@@ -721,6 +4744,33 @@
    "source": "migrated:smoke_1128",
    "prompt_version": "ia-q-d671daf8e4ee",
    "prompt_version_assumed": true
+  },
+  "MED-978": {
+   "sha256": "131f243c1124258ab59b95d33716a59a1b7dad1c7ecd6fc721ec3717990b5181",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-984": {
+   "sha256": "d4e04009eb344a0a756d220fd88ad6f8edbcc78c83cf1dbbb0ae84199b43ed25",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
+  },
+  "MED-998": {
+   "sha256": "e9e247541c1788c08dca3c309194f170d53064c9eb63745467450a2bdcc7b4a9",
+   "k": 30,
+   "question_model": "gpt-4o-2024-08-06",
+   "answer_model": "gpt-4o-mini-2024-07-18",
+   "source": "gen_main_1202:openai",
+   "prompt_version": "ia-q-d671daf8e4ee",
+   "prompt_version_assumed": false
   }
  }
 }
