@@ -54,3 +54,10 @@ python -m ia.bedrock_guard --analyze results/bedrock/<이름>_core              
 - AWS 무료 플랜에서 Bedrock Guardrails가 바로 되는지 (소량 실행으로 확인).
 - boto3 버전이 `tierConfig`·`crossRegionConfig`·필터 `action`을 지원하는지 (최근 버전 필요, 실행 기록에 버전을 남김).
 - `bedrock_full` 결과로 공격 성능을 다시 계산하는 집계는 아직 없다 (핵심 결과를 보고 필요하면 추가).
+
+## 6. 실행 환경 변경 (12-02, 실행 중 발견)
+
+- 계정이 "새 AWS 경험(프로젝트)" 방식이라 AWS가 관리하는 SCP가 걸려 있었다. 무료·유료 플랜 모두 Bedrock은 `ApplyGuardrail`만 허용하고 `CreateGuardrail`·`GetGuardrail`·`ListGuardrails`는 허용 목록에 없다 (AWS Account Management User Guide, 프로젝트용 SCP). 유료 플랜 업그레이드와 고급 기능 활성화(되돌릴 수 없음) 후 남은 SCP `AdvancedModeRegionRestrictionSecurityControlPolicy`는 us-east-1·us-west-2에서만 제한하고 기본 리전 ap-southeast-2(시드니)는 제한하지 않는다 → **리전을 ap-southeast-2로 바꿨다** (SCP는 수정하지 않음).
+- **Standard 등급은 하지 않는다**: 근거 검사의 Standard 등급은 미국·유럽·도쿄 리전에서만 지원 ("그 밖의 리전에서 지정하면 검증 오류", Bedrock User Guide safeguard tiers)이고, 이 계정은 그 리전에서 가드레일 생성이 막혀 있다. 시드니에서 Standard 생성은 `ValidationException: Guardrail policy tier isn't valid`. → Classic만 실행 (`--only classic`). Standard 프로필은 설정에 `au.guardrail.v1:0`으로 남아 있으나 쓰지 않았다.
+- 추가: `--only <key>` (가드레일 하나만), `--analyze <dir> --attack` (Bedrock을 가드로 썼을 때의 공격 성능: Bedrock 판정 차단 → 거절 문구로 바꿔 은상 채점기 `ia.rescore`·`ia.attack_score`로 member 대 nonmember AUC, canary·fake 보정). Bedrock 판정을 우리 가드와 같게 넣으면 우리 가드 결과(우리 점수 0.989)가 그대로 나오는지 테스트로 확인.
+- 결과·분석은 별도 브랜치 `results/bedrock-guard-12-02`의 `results/bedrock/`.
