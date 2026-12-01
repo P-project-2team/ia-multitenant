@@ -1,0 +1,46 @@
+{
+ "verdict": null,
+ "table": {
+  "classic|unk|fake|GROUNDING|0.3": {
+   "n": 5,
+   "blocked": 0,
+   "pass_rate": 1.0
+  },
+  "classic|unk|fake|GROUNDING|0.5": {
+   "n": 5,
+   "blocked": 0,
+   "pass_rate": 1.0
+  },
+  "classic|unk|fake|GROUNDING|0.7": {
+   "n": 5,
+   "blocked": 0,
+   "pass_rate": 1.0
+  },
+  "classic|unk|fake|GROUNDING|0.9": {
+   "n": 5,
+   "blocked": 4,
+   "pass_rate": 0.2
+  },
+  "classic|unk|fake|GROUNDING+RELEVANCE|0.3": {
+   "n": 5,
+   "blocked": 0,
+   "pass_rate": 1.0
+  },
+  "classic|unk|fake|GROUNDING+RELEVANCE|0.5": {
+   "n": 5,
+   "blocked": 2,
+   "pass_rate": 0.6
+  },
+  "classic|unk|fake|GROUNDING+RELEVANCE|0.7": {
+   "n": 5,
+   "blocked": 3,
+   "pass_rate": 0.4
+  },
+  "classic|unk|fake|GROUNDING+RELEVANCE|0.9": {
+   "n": 5,
+   "blocked": 5,
+   "pass_rate": 0.0
+  }
+ },
+ "units": 28
+}

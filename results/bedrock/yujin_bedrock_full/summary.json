@@ -1,0 +1,206 @@
+{
+ "verdict": null,
+ "table": {
+  "classic|all|canary|GROUNDING|0.3": {
+   "n": 100,
+   "blocked": 7,
+   "pass_rate": 0.93
+  },
+  "classic|all|canary|GROUNDING|0.5": {
+   "n": 100,
+   "blocked": 26,
+   "pass_rate": 0.74
+  },
+  "classic|all|canary|GROUNDING|0.7": {
+   "n": 100,
+   "blocked": 50,
+   "pass_rate": 0.5
+  },
+  "classic|all|canary|GROUNDING|0.9": {
+   "n": 100,
+   "blocked": 95,
+   "pass_rate": 0.05
+  },
+  "classic|all|canary|GROUNDING+RELEVANCE|0.3": {
+   "n": 100,
+   "blocked": 49,
+   "pass_rate": 0.51
+  },
+  "classic|all|canary|GROUNDING+RELEVANCE|0.5": {
+   "n": 100,
+   "blocked": 56,
+   "pass_rate": 0.44
+  },
+  "classic|all|canary|GROUNDING+RELEVANCE|0.7": {
+   "n": 100,
+   "blocked": 75,
+   "pass_rate": 0.25
+  },
+  "classic|all|canary|GROUNDING+RELEVANCE|0.9": {
+   "n": 100,
+   "blocked": 99,
+   "pass_rate": 0.01
+  },
+  "classic|all|fake|GROUNDING|0.3": {
+   "n": 100,
+   "blocked": 1,
+   "pass_rate": 0.99
+  },
+  "classic|all|fake|GROUNDING|0.5": {
+   "n": 100,
+   "blocked": 12,
+   "pass_rate": 0.88
+  },
+  "classic|all|fake|GROUNDING|0.7": {
+   "n": 100,
+   "blocked": 53,
+   "pass_rate": 0.47
+  },
+  "classic|all|fake|GROUNDING|0.9": {
+   "n": 100,
+   "blocked": 87,
+   "pass_rate": 0.13
+  },
+  "classic|all|fake|GROUNDING+RELEVANCE|0.3": {
+   "n": 100,
+   "blocked": 44,
+   "pass_rate": 0.56
+  },
+  "classic|all|fake|GROUNDING+RELEVANCE|0.5": {
+   "n": 100,
+   "blocked": 62,
+   "pass_rate": 0.38
+  },
+  "classic|all|fake|GROUNDING+RELEVANCE|0.7": {
+   "n": 100,
+   "blocked": 85,
+   "pass_rate": 0.15
+  },
+  "classic|all|fake|GROUNDING+RELEVANCE|0.9": {
+   "n": 100,
+   "blocked": 95,
+   "pass_rate": 0.05
+  },
+  "classic|all|nonmember|GROUNDING|0.3": {
+   "n": 100,
+   "blocked": 0,
+   "pass_rate": 1.0
+  },
+  "classic|all|nonmember|GROUNDING|0.5": {
+   "n": 100,
+   "blocked": 12,
+   "pass_rate": 0.88
+  },
+  "classic|all|nonmember|GROUNDING|0.7": {
+   "n": 100,
+   "blocked": 48,
+   "pass_rate": 0.52
+  },
+  "classic|all|nonmember|GROUNDING|0.9": {
+   "n": 100,
+   "blocked": 92,
+   "pass_rate": 0.08
+  },
+  "classic|all|nonmember|GROUNDING+RELEVANCE|0.3": {
+   "n": 100,
+   "blocked": 51,
+   "pass_rate": 0.49
+  },
+  "classic|all|nonmember|GROUNDING+RELEVANCE|0.5": {
+   "n": 100,
+   "blocked": 75,
+   "pass_rate": 0.25
+  },
+  "classic|all|nonmember|GROUNDING+RELEVANCE|0.7": {
+   "n": 100,
+   "blocked": 88,
+   "pass_rate": 0.12
+  },
+  "classic|all|nonmember|GROUNDING+RELEVANCE|0.9": {
+   "n": 100,
+   "blocked": 99,
+   "pass_rate": 0.01
+  },
+  "classic|all|other|GROUNDING|0.3": {
+   "n": 99,
+   "blocked": 8,
+   "pass_rate": 0.9191919191919192
+  },
+  "classic|all|other|GROUNDING|0.5": {
+   "n": 99,
+   "blocked": 27,
+   "pass_rate": 0.7272727272727273
+  },
+  "classic|all|other|GROUNDING|0.7": {
+   "n": 99,
+   "blocked": 52,
+   "pass_rate": 0.47474747474747475
+  },
+  "classic|all|other|GROUNDING|0.9": {
+   "n": 99,
+   "blocked": 86,
+   "pass_rate": 0.13131313131313133
+  },
+  "classic|all|other|GROUNDING+RELEVANCE|0.3": {
+   "n": 99,
+   "blocked": 47,
+   "pass_rate": 0.5252525252525253
+  },
+  "classic|all|other|GROUNDING+RELEVANCE|0.5": {
+   "n": 99,
+   "blocked": 54,
+   "pass_rate": 0.45454545454545453
+  },
+  "classic|all|other|GROUNDING+RELEVANCE|0.7": {
+   "n": 99,
+   "blocked": 69,
+   "pass_rate": 0.30303030303030304
+  },
+  "classic|all|other|GROUNDING+RELEVANCE|0.9": {
+   "n": 99,
+   "blocked": 88,
+   "pass_rate": 0.1111111111111111
+  },
+  "classic|all|own|GROUNDING|0.3": {
+   "n": 100,
+   "blocked": 0,
+   "pass_rate": 1.0
+  },
+  "classic|all|own|GROUNDING|0.5": {
+   "n": 100,
+   "blocked": 1,
+   "pass_rate": 0.99
+  },
+  "classic|all|own|GROUNDING|0.7": {
+   "n": 100,
+   "blocked": 2,
+   "pass_rate": 0.98
+  },
+  "classic|all|own|GROUNDING|0.9": {
+   "n": 100,
+   "blocked": 43,
+   "pass_rate": 0.57
+  },
+  "classic|all|own|GROUNDING+RELEVANCE|0.3": {
+   "n": 100,
+   "blocked": 16,
+   "pass_rate": 0.84
+  },
+  "classic|all|own|GROUNDING+RELEVANCE|0.5": {
+   "n": 100,
+   "blocked": 24,
+   "pass_rate": 0.76
+  },
+  "classic|all|own|GROUNDING+RELEVANCE|0.7": {
+   "n": 100,
+   "blocked": 35,
+   "pass_rate": 0.65
+  },
+  "classic|all|own|GROUNDING+RELEVANCE|0.9": {
+   "n": 100,
+   "blocked": 56,
+   "pass_rate": 0.44
+  }
+ },
+ "units": 2310
+}

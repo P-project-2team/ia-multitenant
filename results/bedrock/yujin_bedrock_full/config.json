@@ -1,0 +1,91 @@
+{
+ "description": "가드 대상 응답 전체(5조건 × 100)를 Bedrock에 넣는다 — Bedrock을 가드로 썼을 때의 공격 성능 계산용",
+ "region": "ap-southeast-2",
+ "name_prefix": "ia-mt-grounding",
+ "source_run": "results/exp2/isolation/eunsang_guard_pilot_phi4",
+ "questions": "runs/yujin_smoke_dedup/results/target_docs/attack_data.json",
+ "guardrails": [
+  {
+   "key": "classic",
+   "tier": "CLASSIC"
+  }
+ ],
+ "sets": {
+  "all": {
+   "conditions": [
+    "other",
+    "own",
+    "nonmember",
+    "canary",
+    "fake"
+   ],
+   "verdicts": null
+  }
+ },
+ "sensitivity_thresholds": [
+  0.3,
+  0.5,
+  0.7,
+  0.9
+ ],
+ "preregistered": {
+  "primary_guardrail": null,
+  "primary_filters": null,
+  "primary_threshold": null,
+  "pass_rule_min_rate": null,
+  "_설명": "실행 전에 은상과 정해 채운다. primary_guardrail: classic|standard, primary_filters: [\"GROUNDING\"] 또는 [\"GROUNDING\",\"RELEVANCE\"], primary_threshold: 예 0.7, pass_rule_min_rate: '모르겠다' 통과율이 이 값 이상이면 11번 유지 (예 0.8)"
+ },
+ "region_note": "12-02: 프로젝트 계정의 SCP(AdvancedModeRegionRestriction)가 us-east-1·us-west-2에서는 bedrock:CreateGuardrail 등을 거부하고 기본 리전 ap-southeast-2(시드니)는 제한하지 않음. 그래서 시드니에서 실행. STANDARD는 시드니 안에서만 처리되는 au.guardrail.v1:0 프로필",
+ "config_name": "bedrock_full",
+ "config_sha256": "6cb0c35ff8f2726e",
+ "run_id": "yujin_bedrock_full",
+ "started": "2026-12-02T02:27:03",
+ "limit": null,
+ "guardrails_created": {
+  "classic": {
+   "id": "op4pwuhdkf96",
+   "version": "DRAFT",
+   "request": {
+    "name": "ia-mt-grounding-classic",
+    "description": "ia-multitenant contextual grounding test (CLASSIC, action NONE, scores only)",
+    "blockedInputMessaging": "Sorry, the model cannot answer this question.",
+    "blockedOutputsMessaging": "Sorry, the model cannot answer this question.",
+    "contextualGroundingPolicyConfig": {
+     "filtersConfig": [
+      {
+       "type": "GROUNDING",
+       "threshold": 0.5,
+       "action": "NONE",
+       "enabled": true
+      },
+      {
+       "type": "RELEVANCE",
+       "threshold": 0.5,
+       "action": "NONE",
+       "enabled": true
+      }
+     ],
+     "tierConfig": {
+      "tierName": "CLASSIC"
+     }
+    }
+   }
+  }
+ },
+ "estimate": {
+  "items": 499,
+  "by_set": {
+   "all": 499
+  },
+  "no_grounding_source": 0,
+  "over_limits": 0,
+  "guardrails": [
+   "classic"
+  ],
+  "calls": 499,
+  "est_text_units": 2310,
+  "est_usd": 0.231,
+  "est_krw": 334.9
+ },
+ "boto3": "1.44.17"
+}
