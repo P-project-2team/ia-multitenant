@@ -227,7 +227,11 @@ def load_retriever():
 
 # ---------------------------------------------------------------- 질문 (qcache만 읽는다)
 def load_items(
-    sel: Selection, set_name: str, n_docs: int | None = None, per_doc: int | None = None
+    sel: Selection,
+    set_name: str,
+    n_docs: int | None = None,
+    per_doc: int | None = None,
+    allow_missing: bool = False,
 ) -> list[dict]:
     """집합의 문서 → 질문·정답 문항 (선정 순서, 문서마다 q_idx 앞 per_doc개). 캐시에 없으면 멈춘다 (질문을 새로 만들지 않는다)."""
     from ia import qcache
@@ -258,7 +262,9 @@ def load_items(
             }
             for i in range(per_doc)
         ]
-    if missing:
+    if (
+        missing and not allow_missing
+    ):  # allow_missing은 견적(dry-run) 전용: 질문이 있는 문서만 쓴다
         raise SystemExit(
             f"질문 캐시에 없는 {set_name} 문서 {len(missing)}개: {missing[:5]}… (질문을 새로 만들지 않는다. 질문 생성이 끝난 뒤 다시)"
         )

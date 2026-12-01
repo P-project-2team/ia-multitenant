@@ -39,9 +39,9 @@ OUT_ROOT = ROOT / "results" / "main_exp1"
 BEDROCK_CONFIG = "main_exp1"
 BUDGET_KRW = 18_000  # 계획서 11절
 GEN_RATE, BEDROCK_RATE = (
-    8.0,
+    4.5,
     6.0,
-)  # 시간 견적 가정 (건/초): 소규모 확인에서 생성 약 9건/초(동시 10), Bedrock 순차 1.9건/초(동시 4면 약 6~7건/초)
+)  # 시간 견적 가정 (건/초): 12-02 점검에서 생성 실측 약 4.5건/초(동시 10), Bedrock 순차 1.9건/초(동시 4면 약 6~7건/초)
 BEDROCK_CONCURRENCY = 4
 RESP_CHARS_EST = 20  # 견적에서 응답 한 건의 글자 수 (최대 5토큰, 대부분 "Yes." / "No.")
 CTRL_FULL = (

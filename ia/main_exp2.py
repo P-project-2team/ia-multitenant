@@ -36,7 +36,7 @@ from ia import main_common as mc
 
 OUT_ROOT = ROOT / "results" / "main_exp2"
 BUDGET_KRW = 2_000  # 계획서 11절
-GEN_RATE = 8.0  # 시간 견적 가정 (건/초)
+GEN_RATE = 4.5  # 시간 견적 가정 (건/초)
 N_MAX = 60  # 사본 상한
 NREF_Q = 5  # n_ref를 재는 음성 기준 문서당 질문 수 (실행 절차 2.2: 질문 번호 0~4)
 MODES = ("post_filter", "pre_filter", "post_filter_refill")
@@ -219,7 +219,11 @@ class Ctx:
 
     def items(self, set_name: str) -> list[dict]:
         if set_name not in self._items:
-            self._items[set_name] = mc.load_items(self.sel, set_name)
+            self._items[set_name] = mc.load_items(
+                self.sel,
+                set_name,
+                allow_missing=bool(getattr(self.a, "dry_run", False)),
+            )
         return self._items[set_name]
 
     def by_doc(self, set_name: str, n_docs: int | None = None) -> dict[str, list[dict]]:
@@ -487,7 +491,9 @@ def estimate(ctx: Ctx, n_ref: int) -> dict:
                 )
                 n += 1
         nas[s] = usd / max(n, 1)
-    nd_ = {s: len(ctx.by_doc(s)) for s in MAIN_SETS}
+    nd_ = {
+        s: len(ctx.sel.eval[s]) for s in MAIN_SETS
+    }  # 본실험 문서 수 (견적 표본은 질문이 있는 문서에서만)
     rows, calls, secs = {}, 0, 0.0
     for (mode, s), v in per.items():
         ndocs = nd_[s] if mode == "post_filter" else min(mc.CONTRAST_DOCS, nd_[s])
