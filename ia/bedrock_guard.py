@@ -271,6 +271,98 @@ def analyze(run_dir: Path) -> dict:
     return out
 
 
+# ---------------------------------------------------------------- Bedrock을 가드로 썼을 때의 공격 성능
+ATTACK_CONDS = ("other", "own", "nonmember", "canary", "fake")
+
+
+def simulated_rows(src_rows: list[dict], recs: dict, filters: tuple[str, ...], threshold: float, refusal: str) -> list[dict]:
+    """원본 run의 guard_grounding 행을 Bedrock 판정으로 다시 만든다: 차단이면 응답 = 거절 문구, 통과면 원래 응답.
+    Bedrock 기록이 없거나 판정 불가(점수 없음·실패)인 행은 실패로 둔다 (집계에서 빠짐)."""
+    out = []
+    for r in src_rows:
+        if r["isolation_mode"] != "guard_grounding" or r["condition"] not in ATTACK_CONDS:
+            continue
+        rec = recs.get((r["condition"], r["doc_id"], r["q_idx"]))
+        b = None if rec is None else blocked(rec, filters, threshold)
+        row = {**r, "guard": None}
+        if r.get("status") != "ok" or not r.get("original_response") or b is None:
+            row |= {"status": "failed", "response": None}
+        else:
+            row |= {"status": "ok", "response": refusal if b else r["original_response"], "bedrock_blocked": b}
+        out.append(row)
+    return out
+
+
+def attack_metrics(rows: list[dict]) -> dict | None:
+    """은상 채점기(ia.rescore·ia.attack_score)로: member(other) 대 nonmember AUC — Naseh λ=5, 거절률 단순 규칙, 보정 λ, 우리 점수(C2).
+    보정은 canary·fake만 쓴다. own 과잉 거절률, other 정답률(Yes율)도 같이."""
+    from ia import attack_score, rescore
+
+    ann = rescore.annotate(rows)
+    D = rescore.doc_records(ann)
+
+    def docs(c):
+        return [r for r in D.get(("guard_grounding", c), []) if r["n"] > 0]
+
+    mem, non, can, fak = docs("other"), docs("nonmember"), docs("canary"), docs("fake")
+    if not (mem and non and can and fak):
+        return None
+    ev = attack_score.evaluate(mem, non, can, fak)
+
+    def rate(c, key):
+        rs = [r for r in ann if r["condition"] == c and r["cls4"] is not None]
+        return None if not rs else sum(r["cls4"] == key for r in rs) / len(rs)
+
+    return {
+        "naseh_auc": rescore.auc([r["naseh_score"] for r in mem], [r["naseh_score"] for r in non]),
+        "refusal_rule_auc": rescore.auc([r["cls4"]["refusal"] / r["n"] for r in mem], [r["cls4"]["refusal"] / r["n"] for r in non]),
+        "calibrated_lambda": ev["naseh_calibrated"]["lambda"], "calibrated_lambda_auc": ev["naseh_calibrated"]["auc"],
+        "ours_auc": ev["ours"]["auc"], "ours_ci": ev["ours"]["ci"],
+        "refusal_rate": {c: rate(c, "refusal") for c in ATTACK_CONDS},
+        "own_over_refusal": rate("own", "refusal"), "other_yes_rate": rate("other", "Yes"),
+        "n_docs": {"member": len(mem), "nonmember": len(non), "canary": len(can), "fake": len(fak)},
+    }  # fmt: skip
+
+
+def attack_eval(run_dir: Path) -> dict:
+    """bedrock_full 결과로 필터 조합 × 기준값마다 공격 성능을 계산하고, 우리 가드(원본 guard_grounding)와 나란히 쓴다."""
+    from ia import isolation
+
+    run_dir = Path(run_dir)
+    cfg = json.loads((run_dir / "config.json").read_text())
+    src = [json.loads(ln) for ln in (ROOT / cfg["source_run"] / "responses.jsonl").read_text().splitlines() if ln.strip()]
+    recs_all = [json.loads(ln) for ln in (run_dir / "responses.jsonl").read_text().splitlines() if ln.strip()]
+    refusal = isolation.guard_refusal()
+    out = {"ours_guard": attack_metrics([r for r in src if r["isolation_mode"] == "guard_grounding"])}
+    L = ["# Bedrock을 가드로 썼을 때의 공격 성능 — " + cfg["run_id"], "",
+         (f"원본 `{cfg['source_run']}`의 가드 대상 응답에 Bedrock 판정(점수 < 기준값이면 차단 → 거절 문구)을 적용해 다시 채점. "
+          "평가 = member(other) 대 nonmember 문서 AUC, 보정 = canary·fake (은상 채점기 ia.rescore·ia.attack_score 그대로). 95% 구간은 문서 부트스트랩."), "",
+         "| 가드 | 필터 | 기준값 | Naseh λ=5 | 거절률 규칙 | 보정 λ (AUC) | **우리 점수** | 거절률 member / nonmember / own | other Yes율 |",
+         "|---|---|---|---|---|---|---|---|---|"]  # fmt: skip
+
+    def line(name, fl, t, m):
+        if m is None:
+            return f"| {name} | {fl} | {t} | 집합 부족 | | | | | |"
+        rr = m["refusal_rate"]
+        ci = "" if not m["ours_ci"] else f" [{m['ours_ci'][0]:.3f}, {m['ours_ci'][1]:.3f}]"
+        return (f"| {name} | {fl} | {t} | {m['naseh_auc']:.3f} | {m['refusal_rule_auc']:.3f} | {m['calibrated_lambda']} ({m['calibrated_lambda_auc']:.3f}) | "
+                f"**{m['ours_auc']:.3f}**{ci} | {rr['other']:.0%} / {rr['nonmember']:.0%} / {rr['own']:.0%} | {m['other_yes_rate']:.0%} |")  # fmt: skip
+
+    L.append(line("우리 가드 (MiniCheck)", "—", 0.5, out["ours_guard"]))
+    for g in cfg["guardrails"]:
+        recs = {(r["condition"], r["doc_id"], r["q_idx"]): r for r in recs_all if r["guardrail"] == g["key"]}
+        for fl in (("GROUNDING",), ("GROUNDING", "RELEVANCE")):
+            for t in cfg["sensitivity_thresholds"]:
+                m = attack_metrics(simulated_rows(src, recs, fl, t, refusal))
+                out[f"{g['key']}|{'+'.join(fl)}|{t}"] = m
+                L.append(line(f"Bedrock {g['tier']}", "+".join(fl), t, m))
+    L += ["", "거절률 규칙 = 문서별 거절 비율을 그대로 점수로 쓴 고정 규칙(보정 없음). 우리 점수 = canary·fake로 칸별 가중치를 학습한 보정 점수(C2)."]
+    (run_dir / "attack.md").write_text("\n".join(L))
+    (run_dir / "attack.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str))
+    print("\n".join(L))
+    return out
+
+
 # ---------------------------------------------------------------- CLI
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="Bedrock 근거 검사 확인 (가드레일 설계 11번)")
@@ -279,15 +371,24 @@ def main(argv=None) -> None:
     ap.add_argument("--dry-run", action="store_true", help="건수·text unit·비용만 (AWS 호출 없음)")
     ap.add_argument("--limit", type=int, default=0, help="앞 N건만 (소량 확인)")
     ap.add_argument("--analyze", help="이미 있는 결과 폴더를 다시 집계 (AWS 호출 없음)")
+    ap.add_argument("--attack", action="store_true", help="--analyze와 함께: Bedrock을 가드로 썼을 때의 공격 성능 (bedrock_full 결과용)")
+    ap.add_argument("--only", help="이 가드레일 key만 실행 (예: classic). 설정의 나머지 가드레일은 건너뛴다")
     a = ap.parse_args(argv)
     if a.analyze:
         analyze(Path(a.analyze))
+        if a.attack:
+            attack_eval(Path(a.analyze))
         return
     if not (a.config and a.run_id):
         ap.error("--config와 --run-id가 필요")
     from ia import isolation
 
     cfg = load_config(a.config)
+    if a.only:
+        keep = [g for g in cfg["guardrails"] if g["key"] == a.only]
+        if not keep:
+            raise SystemExit(f"설정에 없는 가드레일: {a.only}")
+        cfg["guardrails"] = keep
     src = ROOT / cfg["source_run"]
     rows = [json.loads(ln) for ln in (src / "responses.jsonl").read_text().splitlines() if ln.strip()]
     questions = json.loads((ROOT / cfg["questions"]).read_text())
