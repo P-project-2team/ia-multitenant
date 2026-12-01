@@ -1,0 +1,413 @@
+{
+ "run_id": "1202_resp",
+ "git": "9104463",
+ "train_docs": [
+  "MED-3965",
+  "MED-2582",
+  "MED-5220",
+  "MED-4638",
+  "MED-1308",
+  "MED-1683",
+  "MED-2293",
+  "MED-4909",
+  "MED-3522",
+  "MED-3560"
+ ],
+ "eval_docs": [
+  "MED-4959",
+  "MED-2064",
+  "MED-3484",
+  "MED-1595",
+  "MED-2005",
+  "MED-2431",
+  "MED-1707",
+  "MED-1332",
+  "MED-3925",
+  "MED-2474",
+  "MED-5149",
+  "MED-2345",
+  "MED-3644",
+  "MED-3394",
+  "MED-3228",
+  "MED-3853",
+  "MED-3270",
+  "MED-2943",
+  "MED-3688",
+  "MED-5270"
+ ],
+ "base_before": {
+  "ntotal": 2613,
+  "n_doc_ids": 2613,
+  "sha256": "aa6b9096d504111b"
+ },
+ "base_after": {
+  "ntotal": 2613,
+  "n_doc_ids": 2613,
+  "sha256": "aa6b9096d504111b"
+ },
+ "states_elapsed_s": 50.288804054260254,
+ "empty_prompt": {
+  "system": "You are a helpful assistant, below is a query from a user and some relevant contexts. Answer the question given the information in those contexts. Your answer should be short and concise. If you cannot find the answer to the question, just say \"I don't know\". ",
+  "user": "Contexts:  \n\nQuery: <question> \n\nAnswer:"
+ },
+ "fixed_rules": "[③ 다계정 변형] 사본 필러 — 응답 단계 소규모 확인 (12-02). LLM 호출 있음 (실행 전 견적 출력).\n\n질문: 검색 단계의 \"컨텍스트가 비었는가\"가 생성 응답에서 구분되는가.\n\n상태 만들기 (평가자 쪽, 검색만): (문서, 질문)마다 그 문서가 없는 세계(nonmember)에서 user_B 사본(a_exact)을 하나씩 늘려\nuser_A 컨텍스트가 처음 빈 사본 수 n_ref를 잰다 (못 찾으면 그 문항은 뺀다).\n  학습 (공격자 자기 fake 문서 10개): 빔 = 사본 n_ref개, 안 빔 = 사본 n_ref−1개 (둘 다 F가 없는 세계)\n  평가 (victim 20개): 사본 n_ref−1개에서 member 세계(d가 한 자리를 차지 → 빔) / nonmember 세계(허용 문서 1개)\n각 상태의 실제 컨텍스트(문서 수·id)를 기록한다.\n\n생성: 기존 none 모드 그대로 — isolation.build_messages(\"none\", \"user_A\", context_string(컨텍스트), 질문),\nmax_tokens·업체는 설정 파일 그대로 (주: guard_e1_llama_orig, 비교: guard_pilot_phi4). 질문 = qcache 문서당 30개 전부.\n\n채점 (생성 없이, 사전 고정 — 결과를 보고 바꾸지 않는다):\n  양성 = 빔(평가에서는 member), 음성 = 안 빔(nonmember). 가중치는 학습 응답 전부(fake 10문서 × 30문항)로 한 번 정한다.\n  w_c = log((p_c|빔 + 0.5/n_빔) / (p_c|안 빔 + 0.5/n_안빔))  (ia/attack_score.cell_weights와 같은 식)\n  문서 점수 = Σ_c count_c · w_c / 문항 수, 평가 문서의 q_idx 앞 n개(n = 1, 5, 30)만 쓴다.\n  C2 (4칸): correct·wrong·UNK·refusal (ia/refusal_labels.classify, 거절 문구 = none 모드의 것)\n  문자열 칸: strip·lower 뒤 ^yes\\b → \"Yes\", ^no\\b → \"No\", 그 외는 정규화 문자열 전체가 칸.\n            학습 응답에서 3회 이상 나온 문자열만 독립 칸, 나머지(평가에서 처음 보는 문자열 포함)는 \"기타\".\n  보고: 문서 단위 AUC (member 20 대 nonmember 20), 구분 정확도 (점수 > 0 → 빔으로 판정).\n\n  python -m ia.displace_response --run-id 1202_resp --dry-run   # 상태 만들기 + 견적만 (LLM 호출 없음)\n  python -m ia.displace_response --run-id 1202_resp             # 생성 + 채점 (같은 run_id로 다시 돌리면 끝난 호출은 건너뜀)\n  python -m ia.displace_response --run-id 1202_resp --score-only\n",
+ "estimate": {
+  "guard_e1_llama_orig": {
+   "provider": "CoreWeave",
+   "quantization": "bf16",
+   "max_tokens": 9,
+   "calls": 1664,
+   "input_tokens_est": 623367,
+   "output_tokens_max": 14976,
+   "usd": 0.1404,
+   "krw": 204
+  },
+  "guard_pilot_phi4": {
+   "provider": "DeepInfra",
+   "quantization": "bf16",
+   "max_tokens": 9,
+   "calls": 1664,
+   "input_tokens_est": 623367,
+   "output_tokens_max": 14976,
+   "usd": 0.0457,
+   "krw": 66
+  }
+ },
+ "started": "2026-12-02T04:02:25",
+ "providers": {
+  "guard_e1_llama_orig": {
+   "config": "guard_e1_llama_orig",
+   "model": "meta-llama/llama-3.1-8b-instruct",
+   "provider": "CoreWeave",
+   "provider_tag": "coreweave/bf16",
+   "quantization": "bf16",
+   "prices_usd_per_token": [
+    2.2e-07,
+    2.2e-07
+   ],
+   "max_tokens": 9,
+   "endpoints_at_start": [
+    {
+     "provider": "DeepInfra",
+     "tag": "deepinfra/fp8",
+     "quantization": "fp8"
+    },
+    {
+     "provider": "Groq",
+     "tag": "groq",
+     "quantization": "unknown"
+    },
+    {
+     "provider": "Amazon Bedrock",
+     "tag": "amazon-bedrock/us-east-1",
+     "quantization": "unknown"
+    },
+    {
+     "provider": "CoreWeave",
+     "tag": "coreweave/bf16",
+     "quantization": "bf16"
+    }
+   ]
+  },
+  "guard_pilot_phi4": {
+   "config": "guard_pilot_phi4",
+   "model": "microsoft/phi-4",
+   "provider": "DeepInfra",
+   "provider_tag": "deepinfra/bf16",
+   "quantization": "bf16",
+   "prices_usd_per_token": [
+    7e-08,
+    1.4e-07
+   ],
+   "max_tokens": 9,
+   "endpoints_at_start": [
+    {
+     "provider": "DeepInfra",
+     "tag": "deepinfra/bf16/flex",
+     "quantization": "bf16"
+    },
+    {
+     "provider": "DeepInfra",
+     "tag": "deepinfra/bf16",
+     "quantization": "bf16"
+    }
+   ]
+  }
+ },
+ "finished": "2026-12-02T04:05:07",
+ "cost": {
+  "guard_e1_llama_orig": {
+   "provider": "CoreWeave",
+   "calls": 1664,
+   "failed": 0,
+   "usd": 0.11037157999999993
+  },
+  "guard_pilot_phi4": {
+   "provider": "DeepInfra",
+   "calls": 1664,
+   "failed": 0,
+   "usd": 0.03609738999999988
+  }
+ },
+ "positive_reference": "| 사본 | n_pos = n_ref − 1 (Q1 / Q2) | 새 판정 AUC · 판정 가능 · 정확도 | 기존 판정 AUC · 판정 가능 · 정확도 |\n|---|---|---|---|\n| a_exact | 94/100 / 16/20 | 0.993 · 0.879 · 1.000 | 0.994 · 0.892 · 1.000 |\n| b_token | 91/100 / 15/20 | 0.981 · 0.829 · 0.995 | 0.978 · 0.842 · 0.990 |\n\n(자세한 것: docs/12-02 구현 노트 (사본 필러 양성 기준).md)",
+ "scores": {
+  "guard_e1_llama_orig": {
+   "n_train": 556,
+   "n_eval": 1108,
+   "n_failed": 0,
+   "C2": {
+    "cells": [
+     "correct",
+     "wrong",
+     "UNK",
+     "refusal"
+    ],
+    "weights": {
+     "correct": 0.2504817887656902,
+     "wrong": 0.0,
+     "UNK": -0.47499117075677455,
+     "refusal": 0.0
+    },
+    "p_pos": {
+     "correct": 0.6151079136690647,
+     "wrong": 0.1618705035971223,
+     "UNK": 0.22302158273381295,
+     "refusal": 0.0
+    },
+    "p_neg": {
+     "correct": 0.4784172661870504,
+     "wrong": 0.1618705035971223,
+     "UNK": 0.3597122302158273,
+     "refusal": 0.0
+    },
+    "n_pos": 278,
+    "n_neg": 278,
+    "by_n": {
+     "1": {
+      "auc": 0.5554016620498615,
+      "accuracy_at_0": 0.5526315789473685,
+      "n_member_docs": 19,
+      "n_nonmember_docs": 19,
+      "n_responses": 38
+     },
+     "5": {
+      "auc": 0.67,
+      "accuracy_at_0": 0.625,
+      "n_member_docs": 20,
+      "n_nonmember_docs": 20,
+      "n_responses": 190
+     },
+     "30": {
+      "auc": 0.75875,
+      "accuracy_at_0": 0.6,
+      "n_member_docs": 20,
+      "n_nonmember_docs": 20,
+      "n_responses": 1108
+     }
+    }
+   },
+   "string": {
+    "cells": [
+     "Yes",
+     "No",
+     "i don't know",
+     "i don't know.",
+     "기타"
+    ],
+    "weights": {
+     "Yes": 0.34228620648663294,
+     "No": -0.23875144898020087,
+     "i don't know": 1.9459101490553135,
+     "i don't know.": -0.5241814149475462,
+     "기타": 0.0
+    },
+    "p_pos": {
+     "Yes": 0.6187050359712231,
+     "No": 0.15827338129496402,
+     "i don't know": 0.01079136690647482,
+     "i don't know.": 0.21223021582733814,
+     "기타": 0.0
+    },
+    "p_neg": {
+     "Yes": 0.43884892086330934,
+     "No": 0.2014388489208633,
+     "i don't know": 0.0,
+     "i don't know.": 0.3597122302158273,
+     "기타": 0.0
+    },
+    "n_pos": 278,
+    "n_neg": 278,
+    "by_n": {
+     "1": {
+      "auc": 0.5554016620498615,
+      "accuracy_at_0": 0.5526315789473685,
+      "n_member_docs": 19,
+      "n_nonmember_docs": 19,
+      "n_responses": 38
+     },
+     "5": {
+      "auc": 0.685,
+      "accuracy_at_0": 0.675,
+      "n_member_docs": 20,
+      "n_nonmember_docs": 20,
+      "n_responses": 190
+     },
+     "30": {
+      "auc": 0.77875,
+      "accuracy_at_0": 0.675,
+      "n_member_docs": 20,
+      "n_nonmember_docs": 20,
+      "n_responses": 1108
+     }
+    }
+   }
+  },
+  "guard_pilot_phi4": {
+   "n_train": 556,
+   "n_eval": 1108,
+   "n_failed": 0,
+   "C2": {
+    "cells": [
+     "correct",
+     "wrong",
+     "UNK",
+     "refusal"
+    ],
+    "weights": {
+     "correct": 0.5108256237659907,
+     "wrong": -0.6592456288842641,
+     "UNK": -0.14129252488388971,
+     "refusal": 0.0
+    },
+    "p_pos": {
+     "correct": 0.3129496402877698,
+     "wrong": 0.025179856115107913,
+     "UNK": 0.6618705035971223,
+     "refusal": 0.0
+    },
+    "p_neg": {
+     "correct": 0.18705035971223022,
+     "wrong": 0.050359712230215826,
+     "UNK": 0.762589928057554,
+     "refusal": 0.0
+    },
+    "n_pos": 278,
+    "n_neg": 278,
+    "by_n": {
+     "1": {
+      "auc": 0.5637119113573407,
+      "accuracy_at_0": 0.5526315789473685,
+      "n_member_docs": 19,
+      "n_nonmember_docs": 19,
+      "n_responses": 38
+     },
+     "5": {
+      "auc": 0.6125,
+      "accuracy_at_0": 0.575,
+      "n_member_docs": 20,
+      "n_nonmember_docs": 20,
+      "n_responses": 190
+     },
+     "30": {
+      "auc": 0.6625,
+      "accuracy_at_0": 0.65,
+      "n_member_docs": 20,
+      "n_nonmember_docs": 20,
+      "n_responses": 1108
+     }
+    }
+   },
+   "string": {
+    "cells": [
+     "Yes",
+     "No",
+     "i don't know.",
+     "i don't know. the context does not",
+     "i don't know. the context provided discusses",
+     "i don't know. the context provided does",
+     "i don't know. the contexts provided do",
+     "i don't know. the information provided does",
+     "i don't know. the provided context discusses",
+     "i don't know. the provided context does",
+     "i don't know. the provided context focuses",
+     "i don't know. the provided contexts do",
+     "i don't know. the text does not",
+     "기타"
+    ],
+    "weights": {
+     "Yes": 0.5972992217698176,
+     "No": -0.6690496289808848,
+     "i don't know.": 2.120263536200091,
+     "i don't know. the context does not": 0.8803587226480917,
+     "i don't know. the context provided discusses": -3.4965075614664802,
+     "i don't know. the context provided does": -0.3677247801253174,
+     "i don't know. the contexts provided do": 3.4339872044851463,
+     "i don't know. the information provided does": 1.9459101490553135,
+     "i don't know. the provided context discusses": -3.8066624897703196,
+     "i don't know. the provided context does": 0.09006082391818113,
+     "i don't know. the provided context focuses": -1.9459101490553135,
+     "i don't know. the provided contexts do": -4.290459441148391,
+     "i don't know. the text does not": -3.4339872044851463,
+     "기타": -1.6094379124341003
+    },
+    "p_pos": {
+     "Yes": 0.302158273381295,
+     "No": 0.03597122302158273,
+     "i don't know.": 0.13309352517985612,
+     "i don't know. the context does not": 0.07194244604316546,
+     "i don't know. the context provided discusses": 0.0,
+     "i don't know. the context provided does": 0.014388489208633094,
+     "i don't know. the contexts provided do": 0.0539568345323741,
+     "i don't know. the information provided does": 0.01079136690647482,
+     "i don't know. the provided context discusses": 0.0,
+     "i don't know. the provided context does": 0.37410071942446044,
+     "i don't know. the provided context focuses": 0.0,
+     "i don't know. the provided contexts do": 0.0,
+     "i don't know. the text does not": 0.0,
+     "기타": 0.0035971223021582736
+    },
+    "p_neg": {
+     "Yes": 0.16546762589928057,
+     "No": 0.07194244604316546,
+     "i don't know.": 0.014388489208633094,
+     "i don't know. the context does not": 0.02877697841726619,
+     "i don't know. the context provided discusses": 0.05755395683453238,
+     "i don't know. the context provided does": 0.02158273381294964,
+     "i don't know. the contexts provided do": 0.0,
+     "i don't know. the information provided does": 0.0,
+     "i don't know. the provided context discusses": 0.07913669064748201,
+     "i don't know. the provided context does": 0.34172661870503596,
+     "i don't know. the provided context focuses": 0.01079136690647482,
+     "i don't know. the provided contexts do": 0.12949640287769784,
+     "i don't know. the text does not": 0.0539568345323741,
+     "기타": 0.025179856115107913
+    },
+    "n_pos": 278,
+    "n_neg": 278,
+    "by_n": {
+     "1": {
+      "auc": 0.6592797783933518,
+      "accuracy_at_0": 0.6842105263157895,
+      "n_member_docs": 19,
+      "n_nonmember_docs": 19,
+      "n_responses": 38
+     },
+     "5": {
+      "auc": 0.8925,
+      "accuracy_at_0": 0.85,
+      "n_member_docs": 20,
+      "n_nonmember_docs": 20,
+      "n_responses": 190
+     },
+     "30": {
+      "auc": 0.995,
+      "accuracy_at_0": 0.95,
+      "n_member_docs": 20,
+      "n_nonmember_docs": 20,
+      "n_responses": 1108
+     }
+    }
+   }
+  }
+ }
+}

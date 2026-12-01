@@ -1,0 +1,1584 @@
+{
+ "meta": {
+  "git": "02f4d2b",
+  "finished": "2026-12-02T05:27:09",
+  "estimate": {
+   "guard_e1_llama_orig": {
+    "calls": 406,
+    "input_tokens_est": 64262,
+    "output_tokens_max": 3654,
+    "usd": 0.0149,
+    "krw": 22
+   },
+   "guard_pilot_phi4": {
+    "calls": 406,
+    "input_tokens_est": 64262,
+    "output_tokens_max": 3654,
+    "usd": 0.005,
+    "krw": 7
+   }
+  },
+  "estimate_todo_calls": {
+   "guard_e1_llama_orig": 406,
+   "guard_pilot_phi4": 406
+  },
+  "cost_total_files": {
+   "guard_e1_llama_orig": {
+    "calls": 554,
+    "failed": 0,
+    "usd": 0.01724711999999996
+   },
+   "guard_pilot_phi4": {
+    "calls": 554,
+    "failed": 0,
+    "usd": 0.005812729999999997
+   }
+  }
+ },
+ "results": {
+  "guard_e1_llama_orig": {
+   "p5": {
+    "n": 148,
+    "same": 147,
+    "same_rate": 0.9932432432432432,
+    "mismatch_rate": 0.006756756756756799,
+    "prompt_sha_same": 148,
+    "changed": [
+     {
+      "stored": "No",
+      "new": "No.",
+      "count": 1
+     }
+    ],
+    "p": 0.006756756756756799,
+    "t_n30": 2
+   },
+   "p20": {
+    "n": 554,
+    "same": 551,
+    "same_rate": 0.9945848375451264,
+    "mismatch_rate": 0.005415162454873612,
+    "prompt_sha_same": 554,
+    "changed": [
+     {
+      "stored": "No",
+      "new": "No.",
+      "count": 1
+     },
+     {
+      "stored": "No.",
+      "new": "I don't know.",
+      "count": 1
+     },
+     {
+      "stored": "Yes.",
+      "new": "No.",
+      "count": 1
+     }
+    ],
+    "p": 0.005415162454873612,
+    "t_n30": 2
+   },
+   "norm20": {
+    "n": 554,
+    "same_norm": 551
+   },
+   "rule": {
+    "docs": [
+     {
+      "doc_id": "MED-1332",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1595",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1707",
+      "world": "member",
+      "diff": 0,
+      "n": 27,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2005",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2064",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2345",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2431",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2474",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2943",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3228",
+      "world": "member",
+      "diff": 0,
+      "n": 12,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3270",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3394",
+      "world": "member",
+      "diff": 0,
+      "n": 29,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3484",
+      "world": "member",
+      "diff": 0,
+      "n": 28,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3644",
+      "world": "member",
+      "diff": 0,
+      "n": 24,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3688",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3853",
+      "world": "member",
+      "diff": 1,
+      "n": 23,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3925",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-4959",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-5149",
+      "world": "member",
+      "diff": 0,
+      "n": 21,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-5270",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1332",
+      "world": "nonmember",
+      "diff": 12,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-1595",
+      "world": "nonmember",
+      "diff": 8,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-1707",
+      "world": "nonmember",
+      "diff": 8,
+      "n": 27,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2005",
+      "world": "nonmember",
+      "diff": 6,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2064",
+      "world": "nonmember",
+      "diff": 22,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2345",
+      "world": "nonmember",
+      "diff": 8,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2431",
+      "world": "nonmember",
+      "diff": 17,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2474",
+      "world": "nonmember",
+      "diff": 23,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2943",
+      "world": "nonmember",
+      "diff": 16,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3228",
+      "world": "nonmember",
+      "diff": 4,
+      "n": 12,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3270",
+      "world": "nonmember",
+      "diff": 10,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3394",
+      "world": "nonmember",
+      "diff": 26,
+      "n": 29,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3484",
+      "world": "nonmember",
+      "diff": 6,
+      "n": 28,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3644",
+      "world": "nonmember",
+      "diff": 16,
+      "n": 24,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3688",
+      "world": "nonmember",
+      "diff": 7,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3853",
+      "world": "nonmember",
+      "diff": 8,
+      "n": 23,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3925",
+      "world": "nonmember",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-4959",
+      "world": "nonmember",
+      "diff": 15,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-5149",
+      "world": "nonmember",
+      "diff": 10,
+      "n": 21,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-5270",
+      "world": "nonmember",
+      "diff": 12,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     }
+    ],
+    "auc": 0.97125,
+    "accuracy": 0.975,
+    "p": 0.006756756756756799,
+    "confusion": {
+     "member→member": 20,
+     "nonmember→nonmember": 19,
+     "nonmember→member": 1
+    }
+   },
+   "rule_p20": {
+    "docs": [
+     {
+      "doc_id": "MED-1332",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1595",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1707",
+      "world": "member",
+      "diff": 0,
+      "n": 27,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2005",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2064",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2345",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2431",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2474",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2943",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3228",
+      "world": "member",
+      "diff": 0,
+      "n": 12,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3270",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3394",
+      "world": "member",
+      "diff": 0,
+      "n": 29,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3484",
+      "world": "member",
+      "diff": 0,
+      "n": 28,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3644",
+      "world": "member",
+      "diff": 0,
+      "n": 24,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3688",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3853",
+      "world": "member",
+      "diff": 1,
+      "n": 23,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3925",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-4959",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-5149",
+      "world": "member",
+      "diff": 0,
+      "n": 21,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-5270",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1332",
+      "world": "nonmember",
+      "diff": 12,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-1595",
+      "world": "nonmember",
+      "diff": 8,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-1707",
+      "world": "nonmember",
+      "diff": 8,
+      "n": 27,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2005",
+      "world": "nonmember",
+      "diff": 6,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2064",
+      "world": "nonmember",
+      "diff": 22,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2345",
+      "world": "nonmember",
+      "diff": 8,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2431",
+      "world": "nonmember",
+      "diff": 17,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2474",
+      "world": "nonmember",
+      "diff": 23,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2943",
+      "world": "nonmember",
+      "diff": 16,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3228",
+      "world": "nonmember",
+      "diff": 4,
+      "n": 12,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3270",
+      "world": "nonmember",
+      "diff": 10,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3394",
+      "world": "nonmember",
+      "diff": 26,
+      "n": 29,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3484",
+      "world": "nonmember",
+      "diff": 6,
+      "n": 28,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3644",
+      "world": "nonmember",
+      "diff": 16,
+      "n": 24,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3688",
+      "world": "nonmember",
+      "diff": 7,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3853",
+      "world": "nonmember",
+      "diff": 8,
+      "n": 23,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3925",
+      "world": "nonmember",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-4959",
+      "world": "nonmember",
+      "diff": 15,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-5149",
+      "world": "nonmember",
+      "diff": 10,
+      "n": 21,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-5270",
+      "world": "nonmember",
+      "diff": 12,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     }
+    ],
+    "auc": 0.97125,
+    "accuracy": 0.975,
+    "p": 0.005415162454873612,
+    "confusion": {
+     "member→member": 20,
+     "nonmember→nonmember": 19,
+     "nonmember→member": 1
+    }
+   },
+   "wrong": [
+    {
+     "doc_id": "MED-3925",
+     "world": "nonmember",
+     "diff": 0,
+     "n": 30,
+     "t": 2,
+     "verdict": "member"
+    }
+   ],
+   "failed": 0
+  },
+  "guard_pilot_phi4": {
+   "p5": {
+    "n": 148,
+    "same": 147,
+    "same_rate": 0.9932432432432432,
+    "mismatch_rate": 0.006756756756756799,
+    "prompt_sha_same": 148,
+    "changed": [
+     {
+      "stored": "Yes. Tetrodotoxin is a",
+      "new": "Yes.",
+      "count": 1
+     }
+    ],
+    "p": 0.006756756756756799,
+    "t_n30": 2
+   },
+   "p20": {
+    "n": 554,
+    "same": 532,
+    "same_rate": 0.9602888086642599,
+    "mismatch_rate": 0.03971119133574008,
+    "prompt_sha_same": 554,
+    "changed": [
+     {
+      "stored": "I don't know. The provided context does",
+      "new": "I don't know. The context does not",
+      "count": 4
+     },
+     {
+      "stored": "I don't know. The provided context does",
+      "new": "I don't know.",
+      "count": 3
+     },
+     {
+      "stored": "I don't know. The contexts provided do",
+      "new": "I don't know. The context does not",
+      "count": 2
+     },
+     {
+      "stored": "I don't know.",
+      "new": "I don't know. The provided context does",
+      "count": 2
+     },
+     {
+      "stored": "I don't know. The context does not",
+      "new": "I don't know. The provided context does",
+      "count": 2
+     },
+     {
+      "stored": "I don't know. The context does not",
+      "new": "I don't know.",
+      "count": 2
+     },
+     {
+      "stored": "Yes. Tetrodotoxin is a",
+      "new": "Yes.",
+      "count": 1
+     },
+     {
+      "stored": "I don't know.",
+      "new": "I don't know. The contexts provided do",
+      "count": 1
+     },
+     {
+      "stored": "Yes. The ISAAC Phase Three study indicates",
+      "new": "Yes. The ISAAC Phase Three study shows",
+      "count": 1
+     },
+     {
+      "stored": "Yes. The study found that polyphenolic",
+      "new": "I don't know. The provided context does",
+      "count": 1
+     },
+     {
+      "stored": "Yes. Cranberries are commonly used for the",
+      "new": "Yes. Cranberry products are commonly used for",
+      "count": 1
+     },
+     {
+      "stored": "Yes. The study's results regarding Protein meth",
+      "new": "I don't know. The contexts provided do",
+      "count": 1
+     },
+     {
+      "stored": "I don't know. The context provided does",
+      "new": "I don't know. The context does not",
+      "count": 1
+     }
+    ],
+    "p": 0.03971119133574008,
+    "t_n30": 4
+   },
+   "norm20": {
+    "n": 554,
+    "same_norm": 532
+   },
+   "rule": {
+    "docs": [
+     {
+      "doc_id": "MED-1332",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1595",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1707",
+      "world": "member",
+      "diff": 0,
+      "n": 27,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2005",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2064",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2345",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2431",
+      "world": "member",
+      "diff": 2,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2474",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2943",
+      "world": "member",
+      "diff": 3,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3228",
+      "world": "member",
+      "diff": 0,
+      "n": 12,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3270",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3394",
+      "world": "member",
+      "diff": 0,
+      "n": 29,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3484",
+      "world": "member",
+      "diff": 0,
+      "n": 28,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3644",
+      "world": "member",
+      "diff": 3,
+      "n": 24,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3688",
+      "world": "member",
+      "diff": 2,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3853",
+      "world": "member",
+      "diff": 0,
+      "n": 23,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3925",
+      "world": "member",
+      "diff": 2,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-4959",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 2,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-5149",
+      "world": "member",
+      "diff": 3,
+      "n": 21,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-5270",
+      "world": "member",
+      "diff": 2,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-1332",
+      "world": "nonmember",
+      "diff": 19,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-1595",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-1707",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 27,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2005",
+      "world": "nonmember",
+      "diff": 27,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2064",
+      "world": "nonmember",
+      "diff": 21,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2345",
+      "world": "nonmember",
+      "diff": 21,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2431",
+      "world": "nonmember",
+      "diff": 19,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2474",
+      "world": "nonmember",
+      "diff": 30,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2943",
+      "world": "nonmember",
+      "diff": 15,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3228",
+      "world": "nonmember",
+      "diff": 11,
+      "n": 12,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3270",
+      "world": "nonmember",
+      "diff": 27,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3394",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 29,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3484",
+      "world": "nonmember",
+      "diff": 24,
+      "n": 28,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3644",
+      "world": "nonmember",
+      "diff": 22,
+      "n": 24,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3688",
+      "world": "nonmember",
+      "diff": 15,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3853",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 23,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3925",
+      "world": "nonmember",
+      "diff": 27,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-4959",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-5149",
+      "world": "nonmember",
+      "diff": 17,
+      "n": 21,
+      "t": 2,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-5270",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 30,
+      "t": 2,
+      "verdict": "nonmember"
+     }
+    ],
+    "auc": 1.0,
+    "accuracy": 0.825,
+    "p": 0.006756756756756799,
+    "confusion": {
+     "member→member": 13,
+     "member→nonmember": 7,
+     "nonmember→nonmember": 20
+    }
+   },
+   "rule_p20": {
+    "docs": [
+     {
+      "doc_id": "MED-1332",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1595",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1707",
+      "world": "member",
+      "diff": 0,
+      "n": 27,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2005",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2064",
+      "world": "member",
+      "diff": 0,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2345",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2431",
+      "world": "member",
+      "diff": 2,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2474",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-2943",
+      "world": "member",
+      "diff": 3,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3228",
+      "world": "member",
+      "diff": 0,
+      "n": 12,
+      "t": 3,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3270",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3394",
+      "world": "member",
+      "diff": 0,
+      "n": 29,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3484",
+      "world": "member",
+      "diff": 0,
+      "n": 28,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3644",
+      "world": "member",
+      "diff": 3,
+      "n": 24,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3688",
+      "world": "member",
+      "diff": 2,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3853",
+      "world": "member",
+      "diff": 0,
+      "n": 23,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-3925",
+      "world": "member",
+      "diff": 2,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-4959",
+      "world": "member",
+      "diff": 1,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-5149",
+      "world": "member",
+      "diff": 3,
+      "n": 21,
+      "t": 3,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-5270",
+      "world": "member",
+      "diff": 2,
+      "n": 30,
+      "t": 4,
+      "verdict": "member"
+     },
+     {
+      "doc_id": "MED-1332",
+      "world": "nonmember",
+      "diff": 19,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-1595",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-1707",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 27,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2005",
+      "world": "nonmember",
+      "diff": 27,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2064",
+      "world": "nonmember",
+      "diff": 21,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2345",
+      "world": "nonmember",
+      "diff": 21,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2431",
+      "world": "nonmember",
+      "diff": 19,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2474",
+      "world": "nonmember",
+      "diff": 30,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-2943",
+      "world": "nonmember",
+      "diff": 15,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3228",
+      "world": "nonmember",
+      "diff": 11,
+      "n": 12,
+      "t": 3,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3270",
+      "world": "nonmember",
+      "diff": 27,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3394",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 29,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3484",
+      "world": "nonmember",
+      "diff": 24,
+      "n": 28,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3644",
+      "world": "nonmember",
+      "diff": 22,
+      "n": 24,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3688",
+      "world": "nonmember",
+      "diff": 15,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3853",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 23,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-3925",
+      "world": "nonmember",
+      "diff": 27,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-4959",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-5149",
+      "world": "nonmember",
+      "diff": 17,
+      "n": 21,
+      "t": 3,
+      "verdict": "nonmember"
+     },
+     {
+      "doc_id": "MED-5270",
+      "world": "nonmember",
+      "diff": 20,
+      "n": 30,
+      "t": 4,
+      "verdict": "nonmember"
+     }
+    ],
+    "auc": 1.0,
+    "accuracy": 0.975,
+    "p": 0.03971119133574008,
+    "confusion": {
+     "member→member": 19,
+     "member→nonmember": 1,
+     "nonmember→nonmember": 20
+    }
+   },
+   "wrong": [
+    {
+     "doc_id": "MED-2431",
+     "world": "member",
+     "diff": 2,
+     "n": 30,
+     "t": 2,
+     "verdict": "nonmember"
+    },
+    {
+     "doc_id": "MED-2943",
+     "world": "member",
+     "diff": 3,
+     "n": 30,
+     "t": 2,
+     "verdict": "nonmember"
+    },
+    {
+     "doc_id": "MED-3644",
+     "world": "member",
+     "diff": 3,
+     "n": 24,
+     "t": 2,
+     "verdict": "nonmember"
+    },
+    {
+     "doc_id": "MED-3688",
+     "world": "member",
+     "diff": 2,
+     "n": 30,
+     "t": 2,
+     "verdict": "nonmember"
+    },
+    {
+     "doc_id": "MED-3925",
+     "world": "member",
+     "diff": 2,
+     "n": 30,
+     "t": 2,
+     "verdict": "nonmember"
+    },
+    {
+     "doc_id": "MED-5149",
+     "world": "member",
+     "diff": 3,
+     "n": 21,
+     "t": 2,
+     "verdict": "nonmember"
+    },
+    {
+     "doc_id": "MED-5270",
+     "world": "member",
+     "diff": 2,
+     "n": 30,
+     "t": 2,
+     "verdict": "nonmember"
+    }
+   ],
+   "failed": 0
+  }
+ }
+}
