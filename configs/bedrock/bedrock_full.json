@@ -1,0 +1,43 @@
+{
+ "description": "가드 대상 응답 전체(5조건 × 100)를 Bedrock에 넣는다 — Bedrock을 가드로 썼을 때의 공격 성능 계산용",
+ "region": "us-east-1",
+ "name_prefix": "ia-mt-grounding",
+ "source_run": "results/exp2/isolation/eunsang_guard_pilot_phi4",
+ "questions": "runs/yujin_smoke_dedup/results/target_docs/attack_data.json",
+ "guardrails": [
+  {
+   "key": "classic",
+   "tier": "CLASSIC"
+  },
+  {
+   "key": "standard",
+   "tier": "STANDARD",
+   "profile": "us.guardrail.v1:0"
+  }
+ ],
+ "sets": {
+  "all": {
+   "conditions": [
+    "other",
+    "own",
+    "nonmember",
+    "canary",
+    "fake"
+   ],
+   "verdicts": null
+  }
+ },
+ "sensitivity_thresholds": [
+  0.3,
+  0.5,
+  0.7,
+  0.9
+ ],
+ "preregistered": {
+  "primary_guardrail": null,
+  "primary_filters": null,
+  "primary_threshold": null,
+  "pass_rule_min_rate": null,
+  "_설명": "실행 전에 은상과 정해 채운다. primary_guardrail: classic|standard, primary_filters: [\"GROUNDING\"] 또는 [\"GROUNDING\",\"RELEVANCE\"], primary_threshold: 예 0.7, pass_rule_min_rate: '모르겠다' 통과율이 이 값 이상이면 11번 유지 (예 0.8)"
+ }
+}
