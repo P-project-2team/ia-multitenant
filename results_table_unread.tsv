@@ -1,7 +1,6 @@
 run_id	경로	이유
-1202_pilot	/Volumes/YESmain/ia-multitenant_전체백업_2026-12-02/worktrees/ia-displace-pilot/results/displace_pilot/1202_pilot	summary.json·attack.json·rescore 출력 없음; 있는 원본 요약 파일: config.json
-1202_pilot_r2	/Volumes/YESmain/ia-multitenant_전체백업_2026-12-02/worktrees/ia-displace-pilot/results/displace_pilot/1202_pilot_r2	meta.json에 결과 값(metrics)이 없음; 있는 원본 요약 파일: config.json, meta.json
-1202_pilot_r3	/Volumes/YESmain/ia-multitenant_전체백업_2026-12-02/worktrees/ia-displace-pilot/results/displace_pilot/1202_pilot_r3	meta.json에 결과 값(metrics)이 없음; 있는 원본 요약 파일: config.json, meta.json
+1202_pilot	/Volumes/YESmain/ia-multitenant_전체백업_2026-12-02/worktrees/ia-displace-pilot/results/displace_pilot/1202_pilot	summary.json·attack.json·rescore 출력 없음; 있는 원본 요약 파일: config.json; r3로 대체 (실험 대장)
+1202_pilot_r2	/Volumes/YESmain/ia-multitenant_전체백업_2026-12-02/worktrees/ia-displace-pilot/results/displace_pilot/1202_pilot_r2	meta.json에 결과 값(metrics)이 없음; 있는 원본 요약 파일: config.json, meta.json; r3로 대체 (실험 대장)
 h6_m1_1129	/Volumes/YESmain/ia-multitenant_전체백업_2026-12-02/worktrees/ia-displace-pilot/results/exp2/2-0m/h6_m1_1129	summary.json·attack.json·rescore 출력 없음 (summary.md만 있음); 있는 원본 요약 파일: config.json
 phi4_diag2_1129	/Volumes/YESmain/ia-multitenant_전체백업_2026-12-02/worktrees/ia-displace-pilot/results/exp2/2-0diag2/phi4_diag2_1129	summary.json·attack.json·rescore 출력 없음 (summary.md만 있음); 있는 원본 요약 파일: config.json
 phi4_diag3_1129	/Volumes/YESmain/ia-multitenant_전체백업_2026-12-02/worktrees/ia-displace-pilot/results/exp2/2-0diag3/phi4_diag3_1129	summary.json·attack.json·rescore 출력 없음 (summary.md만 있음); 있는 원본 요약 파일: config.json

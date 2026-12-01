@@ -76,9 +76,9 @@ def test_rescore_run_rows_and_blank_cells(tmp_path):
     c2 = by["C2 우리 점수"]
     assert c2["AUC"] == 0.98875 and c2["구간 하한"] == 0.95 and c2["구간 상한"] == 1.0
     assert (
-        c2["차단율(양성)"] == 0.88
-        and c2["차단율(음성)"] == 0.2
-        and c2["차단율(요청자 소유)"] == 0.04
+        c2["거절 비율(필터+모델, 양성)"] == 0.88
+        and c2["거절 비율(필터+모델, 음성)"] == 0.2
+        and c2["거절 비율(필터+모델, 요청자 소유)"] == 0.04
     )
     assert c2["실험"] == "출력 단계" and c2["문서당 질문 수"] == 5
     assert "judge-x" in c2["가드 설정"] and "0.5" in c2["가드 설정"]
@@ -151,6 +151,25 @@ def test_displace_metrics_and_csv_bom(tmp_path):
         assert next(csv.reader(f))[0] == "날짜"
 
 
+def test_pilot_r3_reads_summary_md_table(tmp_path):
+    d = tmp_path / "1202_pilot_r3"
+    d.mkdir()
+    (d / "summary.md").write_text(
+        "## 1. post_filter 분리 성공률 (x)\n\n| 질의 | c2 | m=0 | m=18 |\n|---|---|---|---|\n"
+        "| Q1 | c_title | 0.0% (0/100) | 50.0% (50/100) |\n\n## 2. 실패\n"
+        "- pre_filter에서 '분리 성공' 판정: 0/2160 (기대 0)\n",
+        encoding="utf-8",
+    )
+    _w(d / "meta.json", {"started": "2026-12-02T02:46:15", "plan": {}})
+    rows, unread = rt.build([tmp_path])
+    assert unread == []
+    got = {r["방법"]: r["분리 성공률"] for r in rows}
+    assert (
+        got["분리 성공률 Q1·c_title·m=18"] == 0.5
+        and got["분리 성공률 (음성 대조)"] == 0.0
+    )
+
+
 # ---- 실제 결과와 실험 대장 대조 (대장에서 이미 맞춰 본 숫자) --------------------------------------
 REAL = os.environ.get("IA_RESULTS_ROOTS")
 
@@ -201,8 +220,9 @@ def test_ledger_numbers_appear_in_table():
     c2 = pick("eunsang_guard_pilot_phi4", **{"격리 방식": g, "방법": "C2 우리 점수"})
     assert round(c2["AUC"], 3) == 0.989
     assert (
-        round(c2["차단율(양성)"] - c2["차단율(음성)"], 2) == 0.68
-        and c2["차단율(요청자 소유)"] == 0.04
+        round(c2["거절 비율(필터+모델, 양성)"] - c2["거절 비율(필터+모델, 음성)"], 2)
+        == 0.68
+        and c2["거절 비율(필터+모델, 요청자 소유)"] == 0.04
     )
     assert (
         round(
@@ -244,6 +264,10 @@ def test_ledger_numbers_appear_in_table():
         0.994,
         1.0,
         0.892,
+    )
+    # 파일럿 r3: Q1 c_title m=18 분리 성공 50/100 (노트·대장), pre_filter 0/2160
+    assert (
+        pick("1202_pilot_r3", 방법="분리 성공률 Q1·c_title·m=18")["분리 성공률"] == 0.5
     )
     # 응답 단계 (30문항): Llama C2 0.759·문자열 0.779, Phi-4 C2 0.662·문자열 0.995
     for name, c2v, sv in (

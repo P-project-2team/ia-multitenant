@@ -14,7 +14,7 @@
 
 판단이 들어간 정의 (docs/실험대장.md 3~4절 참고):
   - 양성 = 평가 문서 중 member(피해자 문서, 조건 other), 음성 = nonmember, 요청자 소유 = own 조건.
-  - 차단율 = 거절(refusal) 비율. 가드·필터가 막은 것 + 모델이 거절한 것을 구분하지 않는다.
+  - 거절 비율(필터+모델) = 거절(refusal) 비율. 가드·필터가 막은 것 + 모델이 거절한 것을 구분하지 않는다.
   - 단계 "정식 표본 실행"은 실험 대장의 분류(FORMAL_RUNS)를 따른다. 나머지는 예비.
   - 실험: guard_* 가드·Bedrock = 출력 단계, pre_filter·post_filter·밀어내기·사본 필러 = 검색 단계, 그 밖 = 기타.
 """
@@ -24,14 +24,15 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
 COLUMNS = [
     "날짜", "run_id", "단계", "실험", "생성 모델", "격리 방식", "가드 설정", "방법",
-    "AUC", "구간 하한", "구간 상한", "판정 가능 비율", "정확도",
+    "AUC", "분리 성공률", "구간 하한", "구간 상한", "판정 가능 비율", "정확도",
     "평가 문서 수(양성)", "평가 문서 수(음성)", "문서당 질문 수",
-    "차단율(양성)", "차단율(음성)", "차단율(요청자 소유)",
+    "거절 비율(필터+모델, 양성)", "거절 비율(필터+모델, 음성)", "거절 비율(필터+모델, 요청자 소유)",
     "결과 경로", "다른 사본 수", "비고",
 ]  # fmt: skip
 
@@ -105,11 +106,15 @@ class Run:
         self.files: dict[str, tuple[Path, object]] = {}
         self.differs: list[str] = []
         self.has_md = False
+        self.md_text = ""
 
     def add(self, d: Path):
         self.dirs.append(d)
         if (d / "summary.md").exists():
             self.has_md = True
+            self.md_text = self.md_text or (d / "summary.md").read_text(
+                encoding="utf-8"
+            )
         for name in SOURCE_FILES:
             p = d / name
             if not p.is_file():
@@ -209,7 +214,7 @@ def guard_setting(cfg: dict, mode: str) -> str:
 
 # ---------------------------------------------------------------- 추출기
 def rows_isolation(run: Run) -> list[dict]:
-    """격리 스위치 run: rescore.json(AUC) + summary.json(차단율). 둘 다 없으면 모드별 한 줄."""
+    """격리 스위치 run: rescore.json(AUC) + summary.json(거절 비율). 둘 다 없으면 모드별 한 줄."""
     base = common(run)
     cfg = run.get("config.json") or {}
     resc = run.get("rescore.json")
@@ -241,9 +246,9 @@ def rows_isolation(run: Run) -> list[dict]:
                 "가드 설정": guard_setting(cfg, mode),
                 "평가 문서 수(양성)": b.get("n_member_docs"),
                 "평가 문서 수(음성)": b.get("n_nonmember_docs"),
-                "차단율(양성)": rate(refusal("other")),
-                "차단율(음성)": rate(refusal("nonmember")),
-                "차단율(요청자 소유)": rate(refusal("own")),
+                "거절 비율(필터+모델, 양성)": rate(refusal("other")),
+                "거절 비율(필터+모델, 음성)": rate(refusal("nonmember")),
+                "거절 비율(필터+모델, 요청자 소유)": rate(refusal("own")),
             }
         )
         e2 = ((resc or {}).get("E2") or {}).get(mode)
@@ -300,13 +305,17 @@ def rows_prompt_check(run: Run) -> list[dict]:
             "격리 방식": "prompt",
             "가드 설정": s.get("prompt"),
             "평가 문서 수(양성)": None,
-            "차단율(양성)": rate((conds.get("other") or {}).get("refusal_rate")),
-            "차단율(요청자 소유)": rate((conds.get("own") or {}).get("refusal_rate")),
+            "거절 비율(필터+모델, 양성)": rate(
+                (conds.get("other") or {}).get("refusal_rate")
+            ),
+            "거절 비율(필터+모델, 요청자 소유)": rate(
+                (conds.get("own") or {}).get("refusal_rate")
+            ),
         }
     )
     add_note(
         row,
-        "AUC 없음 (프롬프트 점검 요약에 공격 점수 없음); 차단율(양성)은 other 조건 거절률, 날짜는 요약에 없음",
+        "AUC 없음 (프롬프트 점검 요약에 공격 점수 없음); 거절 비율(필터+모델, 양성)은 other 조건 거절률, 날짜는 요약에 없음",
     )
     return [row]
 
@@ -361,9 +370,9 @@ def rows_bedrock(run: Run) -> list[dict]:
             )
         row.update(
             {
-                "차단율(양성)": rate(rr.get("other")),
-                "차단율(음성)": rate(rr.get("nonmember")),
-                "차단율(요청자 소유)": rate(rr.get("own")),
+                "거절 비율(필터+모델, 양성)": rate(rr.get("other")),
+                "거절 비율(필터+모델, 음성)": rate(rr.get("nonmember")),
+                "거절 비율(필터+모델, 요청자 소유)": rate(rr.get("own")),
             }
         )
         methods = [
@@ -382,7 +391,7 @@ def rows_bedrock(run: Run) -> list[dict]:
             out.append(r)
         if (
             key != "ours_guard" and table
-        ):  # 요약 표의 차단율과 attack.json의 거절률이 다르면 비고에 남긴다
+        ):  # 요약 표의 거절 비율과 attack.json의 거절률이 다르면 비고에 남긴다
             g, flt, thr = key.split("|")
             for cond, lab in (
                 ("other", "양성"),
@@ -398,9 +407,9 @@ def rows_bedrock(run: Run) -> list[dict]:
                     for r in out[-4:]:
                         add_note(
                             r,
-                            f"summary 차단율({lab}) {t:.3f} ≠ attack 거절률 {rr[cond]:.3f}",
+                            f"summary 거절 비율({lab}) {t:.3f} ≠ attack 거절률 {rr[cond]:.3f}",
                         )
-    if not attack and table:  # probe·core: AUC 없음, 차단율만 (표본 부분집합)
+    if not attack and table:  # probe·core: AUC 없음, 거절 비율만 (표본 부분집합)
         sets = cfg.get("sets") or {}
         combos = sorted({tuple(k.split("|")[0:1] + k.split("|")[3:5]) for k in table})
         for g, flt, thr in combos:
@@ -413,14 +422,14 @@ def rows_bedrock(run: Run) -> list[dict]:
                 }
             )
             for cond, col in (
-                ("other", "차단율(양성)"),
-                ("nonmember", "차단율(음성)"),
-                ("own", "차단율(요청자 소유)"),
+                ("other", "거절 비율(필터+모델, 양성)"),
+                ("nonmember", "거절 비율(필터+모델, 음성)"),
+                ("own", "거절 비율(필터+모델, 요청자 소유)"),
             ):
                 row[col] = rate(block_rate(g, flt, thr, cond))
             add_note(
                 row,
-                "AUC 없음; 차단율은 가드 판정으로 고른 부분집합 (sets: "
+                "AUC 없음; 거절 비율은 가드 판정으로 고른 부분집합 (sets: "
                 + ", ".join(sets)
                 + ")",
             )
@@ -563,6 +572,46 @@ def rows_response(run: Run) -> list[dict]:
     return out
 
 
+def rows_pilot_md(run: Run) -> list[dict]:
+    """밀어내기 검색 파일럿 r3: summary.json이 없어 summary.md 1절 표(분리 성공률)에서 읽는다 (은상 지시, 12-02).
+    표 모양: | 질의 | c2 | m=0 | ... | 칸 = "31.0% (31/100)". 3절의 pre_filter 대조(0/2160)도 한 줄로 옮긴다."""
+    base = common(run)
+    base["실험"] = "검색 단계"
+    md = run.md_text
+    sec = md.split("## 1.", 1)[1].split("## 2.", 1)[0]
+    lines = [ln for ln in sec.splitlines() if ln.startswith("|")]
+    ms = [int(m) for m in re.findall(r"m=(\d+)", lines[0])]
+    out = []
+    for ln in lines[2:]:
+        cells = [c.strip() for c in ln.strip("|").split("|")]
+        q, c2, vals = cells[0], cells[1], cells[2:]
+        for m, v in zip(ms, vals):
+            hit = re.match(r"([\d.]+)% \((\d+)/(\d+)\)", v)
+            row = dict(base)
+            row.update(
+                {
+                    "격리 방식": "post_filter",
+                    "방법": f"분리 성공률 {q}·{c2}·m={m}",
+                    "분리 성공률": rate(int(hit[2]) / int(hit[3])),
+                }
+            )
+            add_note(row, f"{hit[2]}/{hit[3]} 시행 (summary.md 1절 표; AUC 아님)")
+            out.append(row)
+    pre = re.search(r"pre_filter에서 '분리 성공' 판정: (\d+)/(\d+)", md)
+    if pre:
+        row = dict(base)
+        row.update(
+            {
+                "격리 방식": "pre_filter",
+                "방법": "분리 성공률 (음성 대조)",
+                "분리 성공률": rate(int(pre[1]) / int(pre[2])),
+            }
+        )
+        add_note(row, f"{pre[1]}/{pre[2]} 시행 (summary.md 3절)")
+        out.append(row)
+    return out
+
+
 def classify(run: Run):
     """어느 추출기를 쓸지, 못 읽으면 이유."""
     s, meta, res = (
@@ -585,13 +634,21 @@ def classify(run: Run):
         return rows_response, None
     if meta and meta.get("metrics"):
         return rows_displace, None
+    if run.run_id == "1202_pilot_r3" and "## 1. post_filter 분리 성공률" in run.md_text:
+        return rows_pilot_md, None
     have = sorted(n for n in run.files)
+    if run.run_id in ("1202_pilot", "1202_pilot_r2"):
+        why_replaced = "r3로 대체 (실험 대장)"
+    else:
+        why_replaced = ""
     why = "summary.json·attack.json·rescore 출력 없음"
     if run.has_md:
         why += " (summary.md만 있음)"
     if meta and not meta.get("metrics"):
         why = "meta.json에 결과 값(metrics)이 없음"
-    return None, f"{why}; 있는 원본 요약 파일: {', '.join(have) or '없음'}"
+    return None, f"{why}; 있는 원본 요약 파일: {', '.join(have) or '없음'}" + (
+        f"; {why_replaced}" if why_replaced else ""
+    )
 
 
 def build(roots: list[Path]):
