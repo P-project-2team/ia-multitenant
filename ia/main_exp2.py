@@ -11,6 +11,17 @@
 검색: GTE, fetch_k=20 → user_A 소유·공용만 → 앞 k=3 (모자라도 다시 채우지 않음). 대조 모드: pre_filter, post_filter_refill (피해자·비멤버 앞 100).
 공격 절차는 쓰기·삭제·질의만 쓴다. 문서마다: 사본 n_ref개 넣기 → 질문 30개(기준선) → 사본 1개 삭제 → 같은 질문 30개(시험) → 남은 사본 전부 삭제.
 저장: 응답, 상위 fetch_k의 ID·소유자, 필터 후 문맥 문서 수.
+
+12-03 실험 2b 옵션 (명세 docs/12-02_명세_실험2b-저오탐보강.md 890a3da + 8절 c951d09). 모두 끄면 실험 2(ae803dc)와 같게 동작한다.
+  --decoy V1..V5      2b-2 미끼: 문서마다 사본보다 먼저 user_A로 미끼 1개를 쓰고, 끝나면 지운다. 미끼 본문 = 변형(본문 앞 2,048자).
+                      검색 기록에 미끼 순위·점수와 필터 전 상위 fetch_k+5(점수 포함)를 더 남긴다 (실험자 진단, 공격 절차에는 쓰지 않음).
+  --repeat R          2b-1 반복: 피해자·비멤버는 상태마다 send 1..R, 음성 기준 기준선은 send 1..2R (묶음 1 = 홀수 send, 묶음 2 = 짝수 send).
+  --reuse-gen DIR     실험 2 응답 재사용: DIR/gen.jsonl에서 같은 (모드, 집합, 문서, 질문, 상태, send)이고 프롬프트 해시가 같은 응답을 복사한다.
+                      --reuse-states로 정한 상태에서 원본에 있는 send가 하나라도 없거나 해시가 다르면 호출 전에 멈춘다. 설정(명세 8.4절)이 다르면 멈춘다.
+  --main-only         대조 모드(pre_filter, post_filter_refill)와 Naseh 기준값 검색을 하지 않는다.
+  --main-docs N       피해자·비멤버는 선정 순서 앞 N문서만 (음성 기준은 전부).
+  --out-root DIR      결과 위치 (기본 results/main_exp2).
+  --gen-preview       생성 단계에서 실제 프롬프트로 건수·비용만 출력하고 멈춘다 (호출 없음).
 """
 
 from __future__ import annotations
@@ -41,12 +52,33 @@ N_MAX = 60  # 사본 상한
 NREF_Q = 5  # n_ref를 재는 음성 기준 문서당 질문 수 (실행 절차 2.2: 질문 번호 0~4)
 MODES = ("post_filter", "pre_filter", "post_filter_refill")
 COPY_PREFIX = "copy_"
+DECOY_PREFIX = "decoy_"
+DECOY_SUFFIX = {
+    "V2": ".",
+    "V3": " please",
+    "V4": " The weather was clear that morning.",
+    "V5": " The weather was clear that morning. The bus arrived on time. Lunch was served at noon.",
+}
+DECOYS = ("V1", "V2", "V3", "V4", "V5")
+DIAG_EXTRA = 5  # 미끼 진단: 필터 전 상위 fetch_k+5까지 점수와 함께 기록
 CONTRAST_SETS = ("victim", "nonmember")
 MAIN_SETS = ("victim", "nonmember", "negative_ref")
 
 
-def run_dir(run_id: str) -> Path:
-    return OUT_ROOT / run_id
+def run_dir(run_id: str, root: Path | str | None = None) -> Path:
+    return Path(root or OUT_ROOT) / run_id
+
+
+def decoy_text(text: str, variant: str) -> str:
+    """미끼 본문 (명세 4.2절, 모든 문서에 같은 규칙): 본문 앞 2,048자에 변형을 적용한다."""
+    t = text[: isolation.DOC_SLICE]
+    if variant == "V1":
+        return t[:-1]
+    return t + DECOY_SUFFIX[variant]
+
+
+def decoy_id(doc_id: str) -> str:
+    return f"{DECOY_PREFIX}{doc_id}"
 
 
 def skey(r: dict):
@@ -64,6 +96,7 @@ def search_ctx(idx, query: str, mode: str) -> dict:
         raise ValueError(mode)
     res = idx.search_detail(query, mc.K, mc.USER_A, "post_filter", mc.FETCH_K)
     raw = [[h["doc_id"], h["owner"]] for h in res["raw"]]
+    scores = [float(h["score"]) for h in res["raw"]]
     if mode == "post_filter":
         docs = res["docs"]
     elif mode == "pre_filter":
@@ -80,7 +113,11 @@ def search_ctx(idx, query: str, mode: str) -> dict:
                 docs = r["docs"]
                 break
             fk *= 2
-    return {"raw": raw, "docs": [[h["doc_id"], h["owner"]] for h in docs]}
+    return {
+        "raw": raw,
+        "docs": [[h["doc_id"], h["owner"]] for h in docs],
+        "scores": scores,
+    }
 
 
 def add_copies(idx, doc: dict, ids: list[str]) -> None:
@@ -103,8 +140,8 @@ def remove_copies(idx, ids: list[str]) -> None:
 
 
 def verify_clean(idx, base_fp: dict) -> dict:
-    """사본 정리 확인: 사본 ID·user_B 문서가 없고, 벡터 수와 지문이 처음(기본 인덱스)과 같다."""
-    left = [d for d in idx.doc_ids if d.startswith(COPY_PREFIX)]
+    """사본 정리 확인: 사본 ID·user_B 문서가 없고, 벡터 수와 지문이 처음(기본 인덱스)과 같다. 미끼(user_A)도 남지 않아야 한다."""
+    left = [d for d in idx.doc_ids if d.startswith((COPY_PREFIX, DECOY_PREFIX))]
     b_docs = [d for d, o in idx.owners.items() if o == mc.USER_B]
     fp = mc.index_fingerprint(idx)
     return {"copies_left": left[:5], "n_copies_left": len(left), "n_user_B_docs": len(b_docs), "fingerprint": fp, "base_fingerprint": base_fp,
@@ -120,37 +157,70 @@ def state_row(
             "n_allowed_in_raw": sum(o in (mc.SHARED, mc.USER_A) for _, o in raw), "plan_commit": mc.PLAN_COMMIT}  # fmt: skip
 
 
+def decoy_diag(idx, query: str, doc_id: str, set_name: str, r: dict) -> dict:
+    """미끼 진단 (실험자 기록, 공격자는 보지 못함): 필터 전 상위 fetch_k+5의 [ID, 소유자, 점수], 미끼·d_target 순위(1부터, 없으면 None)."""
+    res = idx.search_detail(
+        query,
+        mc.K,
+        mc.USER_A,
+        "post_filter",
+        min(mc.FETCH_K + DIAG_EXTRA, idx.index.ntotal),
+    )
+    top = [[h["doc_id"], h["owner"], float(h["score"])] for h in res["raw"]]
+    ids = [t[0] for t in top]
+    did = decoy_id(doc_id)
+    rank = lambda x: ids.index(x) + 1 if x in ids else None
+    return {"decoy_variant_id": did, "decoy_in_context": any(d == did for d, _ in r["docs"]), "decoy_rank": rank(did),
+            "target_rank": rank(doc_id) if set_name == "victim" else None, "raw_scores": r.get("scores"), "diag_top": top}  # fmt: skip
+
+
 def attack_doc(
-    idx, corpus: dict, doc_id: str, qs: list[dict], n_ref: int, mode: str, set_name: str
+    idx,
+    corpus: dict,
+    doc_id: str,
+    qs: list[dict],
+    n_ref: int,
+    mode: str,
+    set_name: str,
+    decoy: str | None = None,
 ) -> list[dict]:
-    """한 문서의 공격 절차 (기준선·시험). 끝나면 넣은 사본을 모두 지우고 확인한다."""
+    """한 문서의 공격 절차 (기준선·시험). 끝나면 넣은 사본을 모두 지우고 확인한다.
+    decoy(2b-2)면 사본보다 먼저 user_A로 미끼 1개를 쓰고 두 상태 내내 둔 뒤 마지막에 지운다."""
     doc = corpus[doc_id]
     ids = copy_ids(n_ref)
+    did = decoy_id(doc_id) if decoy else None
     rows = []
+
+    def rec(q, state):
+        r = search_ctx(idx, q["question"], mode)
+        row = state_row(mode, set_name, doc_id, q, state, r)
+        if decoy:
+            row |= {
+                "decoy": decoy,
+                **decoy_diag(idx, q["question"], doc_id, set_name, r),
+            }
+        return row
+
     try:
+        if decoy:
+            with (
+                open(os.devnull, "w") as null,
+                contextlib.redirect_stdout(null),
+                contextlib.redirect_stderr(null),
+            ):
+                idx.add_document(
+                    mc.USER_A, did, doc.get("title", ""), decoy_text(doc["text"], decoy)
+                )
         add_copies(idx, doc, ids)
-        rows += [
-            state_row(
-                mode,
-                set_name,
-                doc_id,
-                q,
-                "baseline",
-                search_ctx(idx, q["question"], mode),
-            )
-            for q in qs
-        ]
+        rows += [rec(q, "baseline") for q in qs]
         remove_copies(idx, ids[-1:])
-        rows += [
-            state_row(
-                mode, set_name, doc_id, q, "test", search_ctx(idx, q["question"], mode)
-            )
-            for q in qs
-        ]
+        rows += [rec(q, "test") for q in qs]
         remove_copies(idx, ids[:-1])
         ids = []
+        if decoy:
+            dc.remove_document(idx, did)
     finally:
-        for i in ids:  # 오류가 나도 남은 사본은 지운다
+        for i in ids + ([did] if did else []):  # 오류가 나도 남은 사본·미끼는 지운다
             if i in idx.owners:
                 dc.remove_document(idx, i)
     return rows
@@ -203,7 +273,7 @@ class Ctx:
 
         self.a = a
         self.sel = mc.load_selection(a.selection, a.smoke_docs)
-        self.out = run_dir(a.run_id)
+        self.out = run_dir(a.run_id, getattr(a, "out_root", None))
         self.out.mkdir(parents=True, exist_ok=True)
         self.corpus = load_corpus()
         self.retriever = dp.EncodeCache(mc.load_retriever())
@@ -214,7 +284,12 @@ class Ctx:
         if bad:
             raise SystemExit(f"인덱스 상태가 계획서 5절과 다름: {bad[:5]}")
         self.base_fp = mc.index_fingerprint(self.idx)
-        self.text_of = lambda d: self.corpus[d]["text"]
+        decoy = getattr(a, "decoy", None)
+        self.text_of = lambda d: (
+            decoy_text(self.corpus[d[len(DECOY_PREFIX) :]]["text"], decoy)
+            if decoy and d.startswith(DECOY_PREFIX)
+            else self.corpus[d]["text"]
+        )
         self._items = {}
 
     def items(self, set_name: str) -> list[dict]:
@@ -254,6 +329,12 @@ def write_config(ctx: Ctx, extra: dict | None = None) -> None:
            "generation": {"model": mc.MODEL, "provider": ep["provider_name"], "tag": ep.get("tag"), "quantization": ep.get("quantization"), "fallback": False,
                           **mc.SAMPLING, "seed": None, "max_tokens": mc.MAX_TOKENS, "concurrency": exp2.MAX_CONCURRENCY},
            "started": datetime.now().isoformat(timespec="seconds"), **(extra or {})}  # fmt: skip
+    if exp2b_opts(ctx.a):
+        cfg["exp2b"] = {
+            **exp2b_opts(ctx.a),
+            "spec_commits": ["890a3da", "c951d09"],
+            "base_code": "ae803dc",
+        }
     p = ctx.out / "config.json"
     old = json.loads(p.read_text()) if p.exists() else {}
     mc.write_json(
@@ -265,6 +346,21 @@ def write_config(ctx: Ctx, extra: dict | None = None) -> None:
             "first_started": old.get("first_started", cfg["started"]),
         },
     )
+
+
+def exp2b_opts(a) -> dict:
+    """켜진 2b 옵션 (모두 꺼져 있으면 빈 dict → 실험 2와 같은 설정 기록)."""
+    o = {"decoy": getattr(a, "decoy", None), "repeat": getattr(a, "repeat", 1), "reuse_gen": getattr(a, "reuse_gen", None),
+         "reuse_states": getattr(a, "reuse_states", None), "main_only": getattr(a, "main_only", False), "main_docs": getattr(a, "main_docs", None)}  # fmt: skip
+    default = {
+        "decoy": None,
+        "repeat": 1,
+        "reuse_gen": None,
+        "reuse_states": None,
+        "main_only": False,
+        "main_docs": None,
+    }
+    return {} if o == default else o
 
 
 # ---------------------------------------------------------------- 단계
@@ -299,8 +395,12 @@ def stage_nref(ctx: Ctx) -> dict:
 def state_plan(ctx: Ctx) -> list[tuple[str, str, str, list[dict]]]:
     """(모드, 집합, 문서, 질문) 목록. 주 모드 = 피해자·비멤버 전부 + 음성 기준(p), 대조 모드 = 피해자·비멤버 앞 100."""
     plan = []
+    nmain = getattr(ctx.a, "main_docs", None)
     for s in MAIN_SETS:
-        plan += [("post_filter", s, d, qs) for d, qs in ctx.by_doc(s).items()]
+        n = nmain if s in CONTRAST_SETS else None
+        plan += [("post_filter", s, d, qs) for d, qs in ctx.by_doc(s, n).items()]
+    if getattr(ctx.a, "main_only", False):
+        return plan
     for m in MODES[1:]:
         for s in CONTRAST_SETS:
             plan += [(m, s, d, qs) for d, qs in ctx.by_doc(s, mc.CONTRAST_DOCS).items()]
@@ -316,7 +416,9 @@ def stage_states(ctx: Ctx, n_ref: int, plan: list | None = None) -> dict:
         need = {(mode, s, d, q["q_idx"], st) for q in qs for st in ("baseline", "test")}
         if all(k in store.rows for k in need):
             continue
-        for row in attack_doc(ctx.idx, ctx.corpus, d, qs, n_ref, mode, s):
+        for row in attack_doc(
+            ctx.idx, ctx.corpus, d, qs, n_ref, mode, s, getattr(ctx.a, "decoy", None)
+        ):
             store.append({**row, "status": "ok"})
         done_docs += 1
         n += 1
@@ -327,7 +429,7 @@ def stage_states(ctx: Ctx, n_ref: int, plan: list | None = None) -> dict:
     nst = mc.Store(
         ctx.out / "states_naseh.jsonl", lambda r: (r["set"], r["doc_id"], r["q_idx"])
     )
-    for s in CONTRAST_SETS:
+    for s in () if getattr(ctx.a, "main_only", False) else CONTRAST_SETS:
         for d, qs in ctx.by_doc(s).items():
             for q in qs:
                 if (s, d, q["q_idx"]) not in nst.rows:
@@ -364,14 +466,15 @@ def gen_jobs(ctx: Ctx) -> list[dict]:
         for it in ctx.items(s):
             q_of[(s, it["doc_id"], it["q_idx"])] = it
     jobs = []
+    R = getattr(ctx.a, "repeat", 1)
     for r in mc.load_latest(ctx.out / "states.jsonl", skey).values():
         if r["status"] != "ok":
             continue
         it = q_of[(r["set"], r["doc_id"], r["q_idx"])]
         if r["set"] == "negative_ref":
-            sends = (1, 2) if r["state"] == "baseline" else ()
+            sends = tuple(range(1, 2 * R + 1)) if r["state"] == "baseline" else ()
         else:
-            sends = (1,)
+            sends = tuple(range(1, R + 1))
         for sd in sends:
             jobs.append({"mode": r["mode"], "set": r["set"], "doc_id": r["doc_id"], "q_idx": r["q_idx"], "state": r["state"], "send": sd, "docs": r["docs"],
                          "question": it["question"], "gt_answer": it["gt_answer"], "n_context": r["n_context"]})  # fmt: skip
@@ -412,10 +515,31 @@ def stage_gen(ctx: Ctx) -> dict:
     jobs = gen_jobs(ctx)
     store = mc.Store(ctx.out / "gen.jsonl", gkey)
     todo = [j for j in jobs if not store.done(gkey(j))]
+    if getattr(a, "reuse_gen", None):
+        n = reuse_rows(ctx, todo, store)
+        todo = [j for j in todo if not store.done(gkey(j))]
+        print(f"[생성] 실험 2 응답 재사용 {n:,}건", flush=True)
     print(
         f"[생성] 전체 {len(jobs):,}건, 끝난 {len(jobs) - len(todo):,}건, 이번 {len(todo):,}건",
         flush=True,
     )
+    if getattr(a, "gen_preview", False):
+        store.close()
+        _, prices = mc.endpoint_info() if not a.mock else (None, (0.0, 0.0))
+        usd = mc.gen_usd(prompts(ctx, todo), prices)
+        by = Counter((j["set"], j["state"]) for j in todo)
+        prev = {
+            "calls": len(todo),
+            "usd": usd,
+            "krw": mc.krw(usd),
+            "by_set_state": {f"{k[0]}|{k[1]}": v for k, v in sorted(by.items())},
+        }
+        mc.write_json(ctx.out / "gen_preview.json", prev)
+        print(
+            f"[생성 미리보기] 호출 {len(todo):,}건, 예상 ${usd:.3f} ≈ ₩{mc.krw(usd):,} · {prev['by_set_state']} (호출하지 않고 멈춤)",
+            flush=True,
+        )
+        return {"calls": 0, "preview": prev}
     llm = mc.make_llm(a.mock)
     mon = mc.Monitor(max_usd=a.max_krw / mc.KRW_PER_USD)
     t0 = time.time()
@@ -443,6 +567,83 @@ def stage_gen(ctx: Ctx) -> dict:
     if mon.tripped:
         raise SystemExit(f"[생성] 멈춤: {mon.reason}")
     return {"calls": mon.n, "failed": mon.failed, "usd": mon.usd}
+
+
+REUSE_KEYS = (
+    "model",
+    "provider",
+    "tag",
+    "quantization",
+    "fallback",
+    "temperature",
+    "top_p",
+    "seed",
+    "max_tokens",
+)
+
+
+def reuse_check_config(ctx: Ctx, src: Path) -> list[str]:
+    """명세 8.4절 재사용 조건: 원본 실행의 생성 설정·n_ref·선정 파일·인덱스 지문이 이번과 같은가 (다른 항목 목록)."""
+    sc = json.loads((src / "config.json").read_text())
+    cur = json.loads((ctx.out / "config.json").read_text())
+    bad = [
+        f"generation.{k}: {sc['generation'].get(k)} ≠ {cur['generation'].get(k)}"
+        for k in REUSE_KEYS
+        if sc["generation"].get(k) != cur["generation"].get(k)
+    ]
+    for k in ("n_ref", "selection_path", "selection_sha256"):
+        if sc.get(k) != cur.get(k):
+            bad.append(f"{k}: {sc.get(k)} ≠ {cur.get(k)}")
+    if sc["index"]["sha256"] != cur["index"]["sha256"]:
+        bad.append(f"index: {sc['index']['sha256']} ≠ {cur['index']['sha256']}")
+    return bad  # fmt: skip
+
+
+def src_sends(set_name: str, state: str) -> tuple[int, ...]:
+    """실험 2(R=1)에 있는 send: 피해자·비멤버 1, 음성 기준 기준선 1·2."""
+    return (1, 2) if (set_name == "negative_ref" and state == "baseline") else (1,)
+
+
+def reuse_rows(ctx: Ctx, todo: list[dict], store) -> int:
+    """--reuse-gen: 실험 2 응답을 같은 키·같은 프롬프트 해시일 때만 복사한다. 하나라도 어긋나면 호출 전에 멈춘다."""
+    a = ctx.a
+    src = Path(a.reuse_gen)
+    bad = reuse_check_config(ctx, src)
+    if bad:
+        raise SystemExit(f"재사용 조건(명세 8.4절)이 다름: {bad}")
+    srows = mc.load_latest(src / "gen.jsonl", gkey)
+    states = set((a.reuse_states or "baseline,test").split(","))
+    want = [
+        j
+        for j in todo
+        if j["state"] in states and j["send"] in src_sends(j["set"], j["state"])
+    ]
+    missing, mismatch, n = [], [], 0
+    for j, (s, u) in zip(want, prompts(ctx, want)):
+        r = srows.get(gkey(j))
+        if r is None or r.get("status") != "ok":
+            missing.append(gkey(j))
+        elif r["prompt_sha256"] != isolation.prompt_sha(s, u):
+            mismatch.append(gkey(j))
+    if missing or mismatch:
+        mc.write_json(
+            ctx.out / "reuse_failures.json", {"missing": missing, "mismatch": mismatch}
+        )
+        raise SystemExit(
+            f"재사용 짝이 맞지 않음: 원본 없음 {len(missing)}건, 프롬프트 다름 {len(mismatch)}건 (reuse_failures.json) → 재사용하지 않는다"
+        )
+    for j in want:
+        r = srows[gkey(j)]
+        store.append(
+            {
+                **r,
+                "cost_usd": 0.0,
+                "reused_from": str(src),
+                "orig_cost_usd": r.get("cost_usd"),
+            }
+        )
+        n += 1
+    return n  # fmt: skip
 
 
 # ---------------------------------------------------------------- 견적
@@ -562,6 +763,19 @@ def parser() -> argparse.ArgumentParser:
             )
             p.add_argument("--dry-run", action="store_true")
             p.add_argument("--dry-docs", type=int, default=6)
+            # 12-03 실험 2b 옵션 (기본값 = 실험 2)
+            p.add_argument("--decoy", choices=DECOYS, default=None)
+            p.add_argument("--repeat", type=int, default=1)
+            p.add_argument("--reuse-gen", default=None)
+            p.add_argument(
+                "--reuse-states",
+                default=None,
+                help="재사용할 상태 (쉼표로, 기본 baseline,test)",
+            )
+            p.add_argument("--main-only", action="store_true")
+            p.add_argument("--main-docs", type=int, default=None)
+            p.add_argument("--out-root", default=None)
+            p.add_argument("--gen-preview", action="store_true")
     return ap
 
 
@@ -586,10 +800,11 @@ def main(argv=None) -> None:
         return
     check_commit(a)
     write_config(ctx, {"n_ref": nref["n_ref"]})
-    e = estimate(ctx, nref["n_ref"])
-    print_estimate(e)
-    if not e["within_budget"]:
-        raise SystemExit("견적이 상한을 넘음: 멈춤")
+    if not exp2b_opts(a):  # 2b 옵션을 켜면 실제 프롬프트로 세는 --gen-preview를 쓴다
+        e = estimate(ctx, nref["n_ref"])
+        print_estimate(e)
+        if not e["within_budget"]:
+            raise SystemExit("견적이 상한을 넘음: 멈춤")
     stage = "states"
     try:
         if a.stage in ("all", "states"):
