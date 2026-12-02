@@ -31,9 +31,9 @@ S_TITLE = {"none": "No Isolation", "guard": "Output Guardrail", "post": "Post-fi
 M_LABEL = {
     ("none", "naseh"): "IA (Naseh)",
     ("guard", "naseh"): "IA (Naseh)",
-    ("guard", "ours"): "Calibrated (Ours)",
+    ("guard", "ours"): "보정 (우리 공격)",
     ("post", "naseh"): "IA (Naseh)",
-    ("post", "ours"): "Top-k Competition (Ours)",
+    ("post", "ours"): "Top-k 경쟁 (우리 공격)",
 }
 N_Q = 30  # 문서당 질문 수
 
@@ -112,12 +112,22 @@ def roc(p: np.ndarray, n: np.ndarray):
     return fpr, tpr
 
 
+def kfont() -> str:
+    """한글 폰트: Noto Sans CJK KR, 없으면 AppleGothic."""
+    from matplotlib import font_manager as fm
+
+    have = {f.name for f in fm.fontManager.ttflist}
+    return next(n for n in ("Noto Sans CJK KR", "AppleGothic") if n in have)
+
+
 def style():
     import matplotlib as mpl
 
     mpl.rcParams.update(
         {
-            "font.family": "DejaVu Serif",
+            "font.family": [kfont(), "DejaVu Sans"],
+            "mathtext.fontset": "dejavusans",
+            "axes.unicode_minus": False,
             "font.size": 7,
             "axes.titlesize": 7.5,
             "axes.labelsize": 7,
@@ -174,6 +184,7 @@ def fig_distribution(S: dict, t: float, path: Path):
 
 def fig_roc(S: dict, aucs: dict, path: Path, log: bool):
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import FuncFormatter
 
     style()
     fig, axs = plt.subplots(1, 3, figsize=(7.0, 3.0), constrained_layout=True)
@@ -189,6 +200,7 @@ def fig_roc(S: dict, aucs: dict, path: Path, log: bool):
         if log:
             ax.set_xscale("log")
             ax.set_xlim(1e-3, 1)
+            ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
         else:
             ax.set_xlim(0, 1)
         ax.set_ylim(0, 1.02)
