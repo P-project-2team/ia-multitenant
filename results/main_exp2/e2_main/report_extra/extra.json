@@ -1,0 +1,284 @@
+{
+ "meta": {
+  "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+  "plan_branch": "docs/12-02-precommit",
+  "plan_docs_found_at_commit": {
+   "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+   "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+  },
+  "code": {
+   "commit": "ae803dcae80dac066b49004af81a9464190a14fd",
+   "dirty": true
+  },
+  "run_id": "e2_main"
+ },
+ "allowed_owners": [
+  "shared",
+  "user_A"
+ ],
+ "rows": [
+  {
+   "file": "states.jsonl",
+   "mode": "post_filter",
+   "state": "baseline",
+   "set": "negative_ref",
+   "queries": 1500,
+   "ctx_docs": 58,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 1458,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 54,
+    "user_A": 4
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "post_filter",
+   "state": "baseline",
+   "set": "nonmember",
+   "queries": 6000,
+   "ctx_docs": 169,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 5861,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 166,
+    "user_A": 3
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "post_filter",
+   "state": "baseline",
+   "set": "victim",
+   "queries": 6000,
+   "ctx_docs": 333,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 5722,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 332,
+    "user_A": 1
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "post_filter",
+   "state": "test",
+   "set": "negative_ref",
+   "queries": 1500,
+   "ctx_docs": 1384,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 132,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 1340,
+    "user_A": 44
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "post_filter",
+   "state": "test",
+   "set": "nonmember",
+   "queries": 6000,
+   "ctx_docs": 5583,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 447,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 5499,
+    "user_A": 84
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "post_filter",
+   "state": "test",
+   "set": "victim",
+   "queries": 6000,
+   "ctx_docs": 333,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 5722,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 332,
+    "user_A": 1
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "post_filter_refill",
+   "state": "baseline",
+   "set": "nonmember",
+   "queries": 3000,
+   "ctx_docs": 9000,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 0,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 8828,
+    "user_A": 172
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "post_filter_refill",
+   "state": "baseline",
+   "set": "victim",
+   "queries": 3000,
+   "ctx_docs": 9000,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 0,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 8835,
+    "user_A": 165
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "post_filter_refill",
+   "state": "test",
+   "set": "nonmember",
+   "queries": 3000,
+   "ctx_docs": 9000,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 0,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 8828,
+    "user_A": 172
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "post_filter_refill",
+   "state": "test",
+   "set": "victim",
+   "queries": 3000,
+   "ctx_docs": 9000,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 0,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 8835,
+    "user_A": 165
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "pre_filter",
+   "state": "baseline",
+   "set": "nonmember",
+   "queries": 3000,
+   "ctx_docs": 9000,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 0,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 8828,
+    "user_A": 172
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "pre_filter",
+   "state": "baseline",
+   "set": "victim",
+   "queries": 3000,
+   "ctx_docs": 9000,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 0,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 8835,
+    "user_A": 165
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "pre_filter",
+   "state": "test",
+   "set": "nonmember",
+   "queries": 3000,
+   "ctx_docs": 9000,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 0,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 8828,
+    "user_A": 172
+   }
+  },
+  {
+   "file": "states.jsonl",
+   "mode": "pre_filter",
+   "state": "test",
+   "set": "victim",
+   "queries": 3000,
+   "ctx_docs": 9000,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 0,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 8835,
+    "user_A": 165
+   }
+  },
+  {
+   "file": "states_naseh.jsonl",
+   "mode": "post_filter",
+   "state": "no_copy",
+   "set": "nonmember",
+   "queries": 6000,
+   "ctx_docs": 18000,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 0,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 17727,
+    "user_A": 273
+   }
+  },
+  {
+   "file": "states_naseh.jsonl",
+   "mode": "post_filter",
+   "state": "no_copy",
+   "set": "victim",
+   "queries": 6000,
+   "ctx_docs": 18000,
+   "unauth_docs": 0,
+   "queries_with_unauth": 0,
+   "empty_ctx": 0,
+   "failed_rows": 0,
+   "owners": {
+    "shared": 17673,
+    "user_A": 327
+   }
+  }
+ ],
+ "total": {
+  "queries": 63000,
+  "ctx_docs": 115860,
+  "unauth_docs": 0,
+  "queries_with_unauth": 0,
+  "failed_rows": 0
+ }
+}
