@@ -143,6 +143,14 @@ def choose(results: dict) -> str | None:
     )
 
 
+def frac(x: dict) -> str:
+    return (
+        f"{x['success']:,}/{x['n']:,} = {x['rate']:.3f}"
+        if x["rate"] is not None
+        else "— (기록 없음)"
+    )
+
+
 def render(results: dict, chosen: str | None) -> str:
     L = ["# 실험 2b-2 단계 1: 미끼 변형별 검색 단계 성공률 (LLM 호출 없음)", "",
          "순위·점수 기록은 실험자 진단이다. 공격 절차는 쓰기·삭제·질의만 쓴다.", "",
@@ -150,8 +158,9 @@ def render(results: dict, chosen: str | None) -> str:
     for v, r in results.items():
         m, n = r["sets"]["victim"], r["sets"]["nonmember"]
         bi = r["baseline_decoy_in_context"]
-        L.append(f"| {v}{' (선택)' if v == chosen else ''} | {m['success']:,}/{m['n']:,} = {m['rate']:.3f} | {n['success']:,}/{n['n']:,} = {n['rate']:.3f} | "
-                 f"{min(m['rate'], n['rate']):.3f} | {bi.get('victim', 0)}/{bi.get('nonmember', 0)}/{bi.get('negative_ref', 0)} |")  # fmt: skip
+        rates = [x["rate"] for x in (m, n) if x["rate"] is not None]
+        low = f"{min(rates):.3f}" if len(rates) == 2 else "—"
+        L.append(f"| {v}{' (선택)' if v == chosen else ''} | {frac(m)} | {frac(n)} | {low} | {bi.get('victim', 0)}/{bi.get('nonmember', 0)}/{bi.get('negative_ref', 0)} |")  # fmt: skip
     L += [
         "",
         "## 실패 원인 ((문서, 질문) 건수)",
