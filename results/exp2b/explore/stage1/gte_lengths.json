@@ -1,0 +1,28 @@
+{
+ "model": "Alibaba-NLP/gte-large-en-v1.5",
+ "max_length": 8192,
+ "sets": {
+  "victim": {
+   "docs": 200,
+   "max_tokens": 1252,
+   "median_tokens": 370,
+   "n_over": 0,
+   "n_text_over_2048_chars": 15
+  },
+  "nonmember": {
+   "docs": 200,
+   "max_tokens": 791,
+   "median_tokens": 359,
+   "n_over": 0,
+   "n_text_over_2048_chars": 20
+  },
+  "negative_ref": {
+   "docs": 50,
+   "max_tokens": 819,
+   "median_tokens": 346,
+   "n_over": 0,
+   "n_text_over_2048_chars": 1
+  }
+ },
+ "over": []
+}

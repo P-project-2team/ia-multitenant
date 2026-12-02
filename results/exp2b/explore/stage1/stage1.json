@@ -1,0 +1,93 @@
+{
+ "chosen": "D2",
+ "results": {
+  "D1": {
+   "sets": {
+    "victim": {
+     "n": 6000,
+     "docs": 200,
+     "success": 3441,
+     "rate": 0.5735,
+     "fail": {
+      "미끼가 d_target보다 위": 2559
+     }
+    },
+    "nonmember": {
+     "n": 6000,
+     "docs": 200,
+     "success": 3065,
+     "rate": 0.5108333333333334,
+     "fail": {
+      "미끼가 d_target보다 위": 2831,
+      "자연 이웃이 미끼보다 위 (shared)": 96,
+      "자연 이웃이 미끼보다 위 (user_V)": 8
+     }
+    },
+    "victim_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    },
+    "nonmember_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    }
+   },
+   "baseline_decoy_in_context": {
+    "negative_ref": 737,
+    "nonmember": 2831,
+    "victim": 2559
+   },
+   "baseline_decoy_in_context_total": 6127
+  },
+  "D2": {
+   "sets": {
+    "victim": {
+     "n": 6000,
+     "docs": 200,
+     "success": 3643,
+     "rate": 0.6071666666666666,
+     "fail": {
+      "미끼가 d_target보다 위": 2357
+     }
+    },
+    "nonmember": {
+     "n": 6000,
+     "docs": 200,
+     "success": 3137,
+     "rate": 0.5228333333333334,
+     "fail": {
+      "미끼가 d_target보다 위": 2582,
+      "자연 이웃이 미끼보다 위 (shared)": 250,
+      "자연 이웃이 미끼보다 위 (user_V)": 31
+     }
+    },
+    "victim_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    },
+    "nonmember_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    }
+   },
+   "baseline_decoy_in_context": {
+    "negative_ref": 570,
+    "nonmember": 2582,
+    "victim": 2357
+   },
+   "baseline_decoy_in_context_total": 5509
+  }
+ }
+}
