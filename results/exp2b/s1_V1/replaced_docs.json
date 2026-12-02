@@ -1,0 +1,15 @@
+{
+ "note": "정정 전(앞 2,048자 기준) V1 부분 결과에서 본문이 2,048자를 넘는 문서의 행을 빼고 정정 기준(사본과 같은 본문)으로 다시 돌려 교체했다. 중단 시점에 아직 돌지 않은 문서(피해자 0, 비멤버 128, 음성 기준 50)는 처음부터 정정 기준으로 돌렸다. 2,048자 이하 문서는 두 기준의 미끼가 같아 정정 전 결과를 그대로 쓴다. 원본: results/exp2b/partial_12-03_slice2048/s1_V1",
+ "counts": {
+  "victim": 15,
+  "nonmember": 6,
+  "negative_ref": 0
+ },
+ "not_run_at_stop": {
+  "victim": 0,
+  "nonmember": 128,
+  "negative_ref": 50
+ },
+ "rows_removed": 1260,
+ "rows_kept": 15060
+}

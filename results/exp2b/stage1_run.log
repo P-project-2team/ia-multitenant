@@ -1,0 +1,33 @@
+=== V1 01:10:52
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 342347.93it/s]
+W1203 01:10:55.446000 82483 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/268 [00:00<?, ?it/s]Loading weights: 100%|██████████| 268/268 [00:00<00:00, 6546.01it/s]
+[n_ref] 저장된 값 사용: n_ref=20 (분포 {'18': 2, '19': 18, '20': 222})
+[상태] 새로 처리 199문서 (298초). 사본 정리 확인: 정상 (사본 0개, 인덱스 지문 처음과 같음)
+=== V2 01:15:56
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 337017.44it/s]
+W1203 01:16:00.045000 82603 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/268 [00:00<?, ?it/s]Loading weights: 100%|██████████| 268/268 [00:00<00:00, 6485.50it/s]
+[n_ref] 저장된 값 사용: n_ref=20 (분포 {'18': 2, '19': 18, '20': 222})
+[상태] 새로 처리 450문서 (677초). 사본 정리 확인: 정상 (사본 0개, 인덱스 지문 처음과 같음)
+=== V3 01:27:20
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 335866.04it/s]
+W1203 01:27:23.773000 82870 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/268 [00:00<?, ?it/s]Loading weights: 100%|██████████| 268/268 [00:00<00:00, 6303.79it/s]
+[n_ref] 저장된 값 사용: n_ref=20 (분포 {'18': 2, '19': 18, '20': 222})
+[상태] 새로 처리 450문서 (677초). 사본 정리 확인: 정상 (사본 0개, 인덱스 지문 처음과 같음)
+=== V4 01:38:44
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 333054.43it/s]
+W1203 01:38:47.683000 83122 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/268 [00:00<?, ?it/s]Loading weights: 100%|██████████| 268/268 [00:00<00:00, 6271.51it/s]
+[n_ref] 저장된 값 사용: n_ref=20 (분포 {'18': 2, '19': 18, '20': 222})
+[상태] 새로 처리 450문서 (667초). 사본 정리 확인: 정상 (사본 0개, 인덱스 지문 처음과 같음)
+=== V5 01:49:58
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 333944.91it/s]
+W1203 01:50:01.974000 83675 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/268 [00:00<?, ?it/s]Loading weights: 100%|██████████| 268/268 [00:00<00:00, 6289.86it/s]
+[n_ref] 저장된 값 사용: n_ref=20 (분포 {'18': 2, '19': 18, '20': 222})
+[상태] 새로 처리 450문서 (673초). 사본 정리 확인: 정상 (사본 0개, 인덱스 지문 처음과 같음)
+=== done 02:01:18
+
+[exited with code 0]

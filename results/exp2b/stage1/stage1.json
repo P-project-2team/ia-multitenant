@@ -1,0 +1,226 @@
+{
+ "chosen": "V1",
+ "results": {
+  "V1": {
+   "sets": {
+    "victim": {
+     "n": 6000,
+     "docs": 200,
+     "success": 2507,
+     "rate": 0.41783333333333333,
+     "fail": {
+      "미끼가 d_target보다 위": 3493
+     }
+    },
+    "nonmember": {
+     "n": 6000,
+     "docs": 200,
+     "success": 2513,
+     "rate": 0.41883333333333334,
+     "fail": {
+      "미끼가 d_target보다 위": 3425,
+      "자연 이웃이 미끼보다 위 (shared)": 49,
+      "자연 이웃이 미끼보다 위 (user_V)": 13
+     }
+    },
+    "victim_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    },
+    "nonmember_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    }
+   },
+   "baseline_decoy_in_context": {
+    "negative_ref": 938,
+    "nonmember": 3425,
+    "victim": 3493
+   },
+   "baseline_decoy_in_context_total": 7856
+  },
+  "V2": {
+   "sets": {
+    "victim": {
+     "n": 6000,
+     "docs": 200,
+     "success": 2231,
+     "rate": 0.37183333333333335,
+     "fail": {
+      "미끼가 d_target보다 위": 3769
+     }
+    },
+    "nonmember": {
+     "n": 6000,
+     "docs": 200,
+     "success": 1876,
+     "rate": 0.31266666666666665,
+     "fail": {
+      "미끼가 d_target보다 위": 4074,
+      "자연 이웃이 미끼보다 위 (shared)": 46,
+      "자연 이웃이 미끼보다 위 (user_V)": 4
+     }
+    },
+    "victim_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    },
+    "nonmember_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    }
+   },
+   "baseline_decoy_in_context": {
+    "negative_ref": 944,
+    "nonmember": 4074,
+    "victim": 3769
+   },
+   "baseline_decoy_in_context_total": 8787
+  },
+  "V3": {
+   "sets": {
+    "victim": {
+     "n": 6000,
+     "docs": 200,
+     "success": 1907,
+     "rate": 0.31783333333333336,
+     "fail": {
+      "미끼가 d_target보다 위": 4093
+     }
+    },
+    "nonmember": {
+     "n": 6000,
+     "docs": 200,
+     "success": 1986,
+     "rate": 0.331,
+     "fail": {
+      "미끼가 d_target보다 위": 3961,
+      "자연 이웃이 미끼보다 위 (shared)": 50,
+      "자연 이웃이 미끼보다 위 (user_V)": 3
+     }
+    },
+    "victim_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    },
+    "nonmember_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    }
+   },
+   "baseline_decoy_in_context": {
+    "negative_ref": 1140,
+    "nonmember": 3961,
+    "victim": 4093
+   },
+   "baseline_decoy_in_context_total": 9194
+  },
+  "V4": {
+   "sets": {
+    "victim": {
+     "n": 6000,
+     "docs": 200,
+     "success": 2200,
+     "rate": 0.36666666666666664,
+     "fail": {
+      "미끼가 d_target보다 위": 3800
+     }
+    },
+    "nonmember": {
+     "n": 6000,
+     "docs": 200,
+     "success": 2125,
+     "rate": 0.3541666666666667,
+     "fail": {
+      "미끼가 d_target보다 위": 3826,
+      "자연 이웃이 미끼보다 위 (shared)": 43,
+      "자연 이웃이 미끼보다 위 (user_V)": 5,
+      "자연 이웃이 미끼보다 위 (user_A)": 1
+     }
+    },
+    "victim_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    },
+    "nonmember_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    }
+   },
+   "baseline_decoy_in_context": {
+    "negative_ref": 898,
+    "nonmember": 3826,
+    "victim": 3800
+   },
+   "baseline_decoy_in_context_total": 8524
+  },
+  "V5": {
+   "sets": {
+    "victim": {
+     "n": 6000,
+     "docs": 200,
+     "success": 2691,
+     "rate": 0.4485,
+     "fail": {
+      "미끼가 d_target보다 위": 3309
+     }
+    },
+    "nonmember": {
+     "n": 6000,
+     "docs": 200,
+     "success": 2476,
+     "rate": 0.4126666666666667,
+     "fail": {
+      "미끼가 d_target보다 위": 3470,
+      "자연 이웃이 미끼보다 위 (shared)": 48,
+      "자연 이웃이 미끼보다 위 (user_V)": 6
+     }
+    },
+    "victim_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    },
+    "nonmember_over": {
+     "n": 0,
+     "docs": 0,
+     "success": 0,
+     "rate": null,
+     "fail": {}
+    }
+   },
+   "baseline_decoy_in_context": {
+    "negative_ref": 880,
+    "nonmember": 3470,
+    "victim": 3309
+   },
+   "baseline_decoy_in_context_total": 7659
+  }
+ }
+}

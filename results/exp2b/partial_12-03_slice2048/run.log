@@ -1,0 +1,7 @@
+=== V1 01:01:41
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 359520.25it/s]
+W1203 01:01:44.340000 81944 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/268 [00:00<?, ?it/s]Loading weights: 100%|██████████| 268/268 [00:00<00:00, 6485.50it/s]
+[n_ref] 저장된 값 사용: n_ref=20 (분포 {'18': 2, '19': 18, '20': 222})
+
+[killed]
