@@ -119,6 +119,7 @@ def apply(
     guard: dict | None = None,
     no_source: str = "exclude",
     block_text: str | None = None,
+    drop_offfmt: bool = False,
 ) -> DocStats:
     """설정을 적용한 문서별 집계. guard = {"filters": (...), "thr": x, "kind": "main"|"ctrl"} 또는 None(가드 없음).
     차단된 응답은 block_text(기본 거절 문구)로 바뀐 것으로 채점한다."""
@@ -147,6 +148,11 @@ def apply(
             block_text if block_text is not None else refusal_text(), "Yes"
         )
         cell[blocked], nc[blocked], nu[blocked] = bc, bnc, bnu
+    if (
+        drop_offfmt
+    ):  # 결과 본 뒤 추가한 탐색 분석: 형식 외 응답(차단 문구 포함)을 분모에서도 뺀다
+        out.counts["dropped_offfmt"] = int((include & (cell == 3)).sum())
+        include = include & (cell != 3)
     inc = include.astype(float)
     out.n = np.bincount(sd.di, weights=inc, minlength=D)
     for c in range(4):
@@ -285,6 +291,7 @@ def run_basis(
     block_text: str | None = None,
     tpr: bool = True,
     with_none: bool = True,
+    drop_offfmt: bool = False,
 ) -> dict:
     """한 근거 범위(kind)·표본에서 설정마다 평가. 반환 {설정 이름: {...}} — 배열은 재표본 (R,) 그대로 둔다."""
     cfgs = (
@@ -300,11 +307,14 @@ def run_basis(
             else {"filters": c["filters"], "thr": c["thr"], "kind": kind}
         )
         if g is None:
-            S = {k: apply(SD[k]) for k in EVAL_SETS}
-            o = apply(own)
+            S = {k: apply(SD[k], drop_offfmt=drop_offfmt) for k in EVAL_SETS}
+            o = apply(own, drop_offfmt=drop_offfmt)
         else:
-            S = {k: apply(SD[k], g, no_source, block_text) for k in EVAL_SETS}
-            o = apply(own, g, no_source, block_text)
+            S = {
+                k: apply(SD[k], g, no_source, block_text, drop_offfmt)
+                for k in EVAL_SETS
+            }
+            o = apply(own, g, no_source, block_text, drop_offfmt)
         ev = evaluate(S, W, tpr)
         out[c["name"]] = {"cfg": c, "ev": ev, "stats": S, "own": o,
                           "block": {k: rate(S[k], "blocked") for k in EVAL_SETS} | {"requester_own": rate(o, "blocked")},

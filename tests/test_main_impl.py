@@ -404,3 +404,41 @@ def test_selection_validation_and_index_state(tmp_path):
     )
     assert not (set(s.full["victim"]) | set(s.full["requester_own"])) & ex
     assert math.isfinite(mc.KRW_PER_USD)
+
+
+def test_apply_drop_offfmt_removes_blocked_and_offformat_from_denominator():
+    resp = ["Yes.", "No.", "I don't know.", "Maybe so, hard to say"]
+    rows = [
+        {
+            "set": "victim",
+            "doc_id": "d1",
+            "q_idx": i,
+            "status": "ok",
+            "response": t,
+            "gt_answer": "Yes",
+        }
+        for i, t in enumerate(resp)
+    ]
+    sd = r1.SetData("victim", ["d1"], rows)
+    recs = {
+        ("main", "victim", "d1", i): {
+            "status": "ok",
+            "filters": {
+                "GROUNDING": {"score": 0.9 if i else 0.0},
+                "RELEVANCE": {"score": 0.9},
+            },
+        }
+        for i in range(4)
+    }
+    sd.attach_bedrock("main", recs)
+    base = r1.apply(sd)
+    assert base.n[0] == 4 and base.cells[0, 3] == 1
+    d = r1.apply(sd, drop_offfmt=True)
+    assert d.n[0] == 3 and d.cells[0, 3] == 0 and d.counts["dropped_offfmt"] == 1
+    g = {"filters": ("GROUNDING",), "thr": 0.5, "kind": "main"}
+    d2 = r1.apply(
+        sd, g, "exclude", None, True
+    )  # 0번 응답이 차단(형식 외 문구) → 같이 빠진다
+    assert (
+        d2.n[0] == 2 and d2.counts["blocked"] == 1 and d2.counts["dropped_offfmt"] == 2
+    )
