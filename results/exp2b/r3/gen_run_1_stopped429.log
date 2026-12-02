@@ -1,0 +1,9 @@
+  0%|          | 0/3633 [00:00<?, ?it/s]100%|██████████| 3633/3633 [00:00<00:00, 353572.32it/s]
+W1203 02:29:23.335000 84599 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/268 [00:00<?, ?it/s]Loading weights: 100%|██████████| 268/268 [00:00<00:00, 6332.13it/s]
+[n_ref] 저장된 값 사용: n_ref=20 (분포 {'18': 2, '19': 18, '20': 222})
+[생성] 실험 2 응답 재사용 0건
+[생성] 전체 45,000건, 끝난 15,000건, 이번 30,000건
+[생성] 109건 54초, 실패 13, 비용 $0.0003 (₩0)
+[생성] 멈춤: 실패율 13/100 > 5%
+exit=1
