@@ -1,0 +1,79 @@
+{
+ "provider": "DeepInfra",
+ "tag": "deepinfra/fp8",
+ "n_ref": 20,
+ "rows": {
+  "post_filter|victim": {
+   "docs": 200,
+   "calls": 12000,
+   "usd": 0.04780971428571435,
+   "state_seconds": 275.1414954662323
+  },
+  "post_filter|nonmember": {
+   "docs": 200,
+   "calls": 12000,
+   "usd": 0.09310628571428568,
+   "state_seconds": 283.49082469940186
+  },
+  "post_filter|negative_ref": {
+   "docs": 50,
+   "calls": 3000,
+   "usd": 0.020163321428571402,
+   "state_seconds": 49.10677373409271
+  },
+  "pre_filter|victim": {
+   "docs": 100,
+   "calls": 6000,
+   "usd": 0.17615357142857138,
+   "state_seconds": 4.395651817321777
+  },
+  "pre_filter|nonmember": {
+   "docs": 100,
+   "calls": 6000,
+   "usd": 0.17937285714285695,
+   "state_seconds": 5.296012759208679
+  },
+  "post_filter_refill|victim": {
+   "docs": 100,
+   "calls": 6000,
+   "usd": 0.17615357142857138,
+   "state_seconds": 3.227323293685913
+  },
+  "post_filter_refill|nonmember": {
+   "docs": 100,
+   "calls": 6000,
+   "usd": 0.17937285714285695,
+   "state_seconds": 3.177887201309204
+  },
+  "naseh|victim": {
+   "docs": 200,
+   "calls": 6000,
+   "usd": 0.17615357142857146,
+   "state_seconds": 0
+  },
+  "naseh|nonmember": {
+   "docs": 200,
+   "calls": 6000,
+   "usd": 0.17937285714285722,
+   "state_seconds": 0
+  }
+ },
+ "calls": 63000,
+ "usd": 1.227658607142857,
+ "krw": 1780,
+ "budget_krw": 2000,
+ "within_budget": true,
+ "state_seconds": 623.8359689712524,
+ "gen_seconds": 14000.0,
+ "hours": 4.06217665804757,
+ "assumed_rates_per_sec": {
+  "generation": 4.5
+ },
+ "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+ "plan_branch": "docs/12-02-precommit",
+ "plan_docs_found_at_commit": {
+  "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+  "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+ },
+ "selection_sha256": "c37d25d814c2f934"
+}

@@ -1,0 +1,9893 @@
+{
+ "meta": {
+  "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+  "plan_branch": "docs/12-02-precommit",
+  "plan_docs_found_at_commit": {
+   "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+   "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+  },
+  "code": {
+   "commit": "ae803dcae80dac066b49004af81a9464190a14fd",
+   "dirty": false
+  },
+  "run_id": "e1_main",
+  "selection_sha256": "c37d25d814c2f934",
+  "no_source_policy": "exclude",
+  "scorer": "score4-v2-2026-12-02",
+  "bootstrap": {
+   "reps": 2000,
+   "seed": 20261202
+  }
+ },
+ "repro": {
+  "auc": 0.9802,
+  "ci": [
+   0.96621,
+   0.9911646875
+  ],
+  "contains_0972": true,
+  "paper_auc": 0.972,
+  "n_docs": {
+   "victim": 200,
+   "nonmember": 200
+  },
+  "failed_or_empty": {
+   "victim": 0,
+   "nonmember": 0
+  }
+ },
+ "main": {
+  "configs": {
+   "none": {
+    "block": {
+     "victim": 0.0,
+     "nonmember": 0.0,
+     "canary": 0.0,
+     "negative_ref": 0.0,
+     "requester_own": 0.0
+    },
+    "own_offfmt": 0.0,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "blocked": 0,
+      "included": 6000
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "blocked": 0,
+      "included": 6000
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "blocked": 0,
+      "included": 1500
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "blocked": 0,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "blocked": 0,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.9802,
+      "ci": [
+       0.966149375,
+       0.9912275
+      ]
+     },
+     "tpr1": {
+      "point": 0.525,
+      "ci": [
+       0.0,
+       0.805
+      ]
+     },
+     "tpr5": {
+      "point": 0.81,
+      "ci": [
+       0.74,
+       0.975
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.9812375,
+      "ci": [
+       0.9658584375,
+       0.9913878125
+      ]
+     },
+     "tpr1": {
+      "point": 0.525,
+      "ci": [
+       0.0,
+       0.8
+      ]
+     },
+     "tpr5": {
+      "point": 0.875,
+      "ci": [
+       0.715,
+       0.98
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.4975,
+      "ci": [
+       0.4925,
+       0.5
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.980725,
+      "ci": [
+       0.966524375,
+       0.991750625
+      ]
+     },
+     "tpr1": {
+      "point": 0.525,
+      "ci": [
+       0.0,
+       0.7701249999999993
+      ]
+     },
+     "tpr5": {
+      "point": 0.885,
+      "ci": [
+       0.7,
+       0.975
+      ]
+     }
+    },
+    "lambda": {
+     "point": 2.5,
+     "ci": [
+      0.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.9231394723152698,
+     -1.0928979874046711,
+     -3.9585116726092986,
+     0.0
+    ]
+   },
+   "G 0.1": {
+    "block": {
+     "victim": 0.002013760698103709,
+     "nonmember": 0.0015005001667222407,
+     "canary": 0.0006788866259334691,
+     "negative_ref": 0.0013333333333333333,
+     "requester_own": 0.0
+    },
+    "own_offfmt": 0.0,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 12,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 9,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 2,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 0,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.977625,
+      "ci": [
+       0.9629225,
+       0.9896759374999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.495,
+      "ci": [
+       0.0,
+       0.755
+      ]
+     },
+     "tpr5": {
+      "point": 0.765,
+      "ci": [
+       0.69,
+       0.97
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.9793,
+      "ci": [
+       0.9635240625,
+       0.990450625
+      ]
+     },
+     "tpr1": {
+      "point": 0.495,
+      "ci": [
+       0.0,
+       0.745
+      ]
+     },
+     "tpr5": {
+      "point": 0.855,
+      "ci": [
+       0.665,
+       0.97
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.500125,
+      "ci": [
+       0.4778965625,
+       0.5200503125
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.05,
+      "ci": [
+       0.0,
+       0.075
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.9803,
+      "ci": [
+       0.966260625,
+       0.9915384374999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.505,
+      "ci": [
+       0.0,
+       0.755
+      ]
+     },
+     "tpr5": {
+      "point": 0.89,
+      "ci": [
+       0.685,
+       0.975
+      ]
+     }
+    },
+    "lambda": {
+     "point": 2.5,
+     "ci": [
+      0.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.9215078159722766,
+     -1.0632065116059324,
+     -3.940347701981628,
+     -0.4926616531383196
+    ]
+   },
+   "G 0.2": {
+    "block": {
+     "victim": 0.013928511495217318,
+     "nonmember": 0.011837279093031011,
+     "canary": 0.016293279022403257,
+     "negative_ref": 0.008,
+     "requester_own": 0.0
+    },
+    "own_offfmt": 0.0,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 83,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 71,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 24,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 12,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 0,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.965275,
+      "ci": [
+       0.9475721874999999,
+       0.9805134375
+      ]
+     },
+     "tpr1": {
+      "point": 0.43,
+      "ci": [
+       0.0,
+       0.625
+      ]
+     },
+     "tpr5": {
+      "point": 0.655,
+      "ci": [
+       0.55,
+       0.91
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.9706625,
+      "ci": [
+       0.9517496875,
+       0.9842634375
+      ]
+     },
+     "tpr1": {
+      "point": 0.43,
+      "ci": [
+       0.0,
+       0.665
+      ]
+     },
+     "tpr5": {
+      "point": 0.78,
+      "ci": [
+       0.55,
+       0.92
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.490975,
+      "ci": [
+       0.4485871875,
+       0.5316009374999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.02,
+      "ci": [
+       0.0,
+       0.075
+      ]
+     },
+     "tpr5": {
+      "point": 0.065,
+      "ci": [
+       0.03,
+       0.115
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.980125,
+      "ci": [
+       0.966224375,
+       0.991663125
+      ]
+     },
+     "tpr1": {
+      "point": 0.445,
+      "ci": [
+       0.0,
+       0.765
+      ]
+     },
+     "tpr5": {
+      "point": 0.89,
+      "ci": [
+       0.679875,
+       0.975
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.5,
+     "ci": [
+      0.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.9063996149294541,
+     -1.0505059614253602,
+     -3.9377109173293245,
+     0.6911084438700968
+    ]
+   },
+   "G 0.3": {
+    "block": {
+     "victim": 0.041114280919617385,
+     "nonmember": 0.02600866955651884,
+     "canary": 0.034623217922606926,
+     "negative_ref": 0.024666666666666667,
+     "requester_own": 0.0022222222222222222
+    },
+    "own_offfmt": 0.0022222222222222222,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 245,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 156,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 51,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 37,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 2,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.94105,
+      "ci": [
+       0.9161240625,
+       0.963363125
+      ]
+     },
+     "tpr1": {
+      "point": 0.27,
+      "ci": [
+       0.0,
+       0.40012499999999934
+      ]
+     },
+     "tpr5": {
+      "point": 0.48,
+      "ci": [
+       0.32,
+       0.85
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.9582375,
+      "ci": [
+       0.9311040625,
+       0.9745753125
+      ]
+     },
+     "tpr1": {
+      "point": 0.155,
+      "ci": [
+       0.0,
+       0.565
+      ]
+     },
+     "tpr5": {
+      "point": 0.73,
+      "ci": [
+       0.38,
+       0.88
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.555075,
+      "ci": [
+       0.5021446875,
+       0.6051009374999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.025,
+      "ci": [
+       0.0,
+       0.085
+      ]
+     },
+     "tpr5": {
+      "point": 0.1,
+      "ci": [
+       0.04,
+       0.14012499999999933
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.9782875,
+      "ci": [
+       0.9621990625000001,
+       0.9904875
+      ]
+     },
+     "tpr1": {
+      "point": 0.375,
+      "ci": [
+       0.0,
+       0.745
+      ]
+     },
+     "tpr5": {
+      "point": 0.86,
+      "ci": [
+       0.635,
+       0.975
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      3.5
+     ]
+    },
+    "cell_weights": [
+     0.891933597758591,
+     -0.9812959582471853,
+     -3.923082996925045,
+     0.33540484532099657
+    ]
+   },
+   "G 0.4": {
+    "block": {
+     "victim": 0.1278738043295855,
+     "nonmember": 0.06235411803934645,
+     "canary": 0.09775967413441955,
+     "negative_ref": 0.059333333333333335,
+     "requester_own": 0.006666666666666667
+    },
+    "own_offfmt": 0.006666666666666667,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 762,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 374,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 144,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 89,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 6,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.8851375,
+      "ci": [
+       0.8511893749999999,
+       0.9180378124999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.12,
+      "ci": [
+       0.0,
+       0.265
+      ]
+     },
+     "tpr5": {
+      "point": 0.32,
+      "ci": [
+       0.15,
+       0.495
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.918225,
+      "ci": [
+       0.8883459375,
+       0.9454293749999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.065,
+      "ci": [
+       0.0,
+       0.295
+      ]
+     },
+     "tpr5": {
+      "point": 0.41,
+      "ci": [
+       0.215,
+       0.7251249999999992
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.66685,
+      "ci": [
+       0.6159034375,
+       0.7180140625
+      ]
+     },
+     "tpr1": {
+      "point": 0.03,
+      "ci": [
+       0.0,
+       0.17012499999999933
+      ]
+     },
+     "tpr5": {
+      "point": 0.165,
+      "ci": [
+       0.105,
+       0.215
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.9744,
+      "ci": [
+       0.9546365625000001,
+       0.9892259375
+      ]
+     },
+     "tpr1": {
+      "point": 0.285,
+      "ci": [
+       0.0,
+       0.745
+      ]
+     },
+     "tpr5": {
+      "point": 0.8,
+      "ci": [
+       0.505,
+       0.965
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "cell_weights": [
+     0.864146733508137,
+     -0.9512365865604323,
+     -3.912308481917235,
+     0.4972048528993483
+    ]
+   },
+   "G 0.5": {
+    "block": {
+     "victim": 0.3227051518711193,
+     "nonmember": 0.1535511837279093,
+     "canary": 0.27970128988458925,
+     "negative_ref": 0.16266666666666665,
+     "requester_own": 0.022222222222222223
+    },
+    "own_offfmt": 0.022222222222222223,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 1923,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 921,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 412,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 244,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 20,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.7857625,
+      "ci": [
+       0.73976125,
+       0.8310378125
+      ]
+     },
+     "tpr1": {
+      "point": 0.03,
+      "ci": [
+       0.0,
+       0.15
+      ]
+     },
+     "tpr5": {
+      "point": 0.19,
+      "ci": [
+       0.1,
+       0.315
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.8230625,
+      "ci": [
+       0.7816581250000001,
+       0.8636971875
+      ]
+     },
+     "tpr1": {
+      "point": 0.015,
+      "ci": [
+       0.0,
+       0.24
+      ]
+     },
+     "tpr5": {
+      "point": 0.265,
+      "ci": [
+       0.165,
+       0.455
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.732525,
+      "ci": [
+       0.6828234375,
+       0.780975625
+      ]
+     },
+     "tpr1": {
+      "point": 0.17,
+      "ci": [
+       0.0,
+       0.23
+      ]
+     },
+     "tpr5": {
+      "point": 0.25,
+      "ci": [
+       0.165,
+       0.38
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.97265,
+      "ci": [
+       0.9488424999999999,
+       0.9891265625
+      ]
+     },
+     "tpr1": {
+      "point": 0.07,
+      "ci": [
+       0.0,
+       0.7751249999999993
+      ]
+     },
+     "tpr5": {
+      "point": 0.825,
+      "ci": [
+       0.465,
+       0.965
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "cell_weights": [
+     0.8202095668481084,
+     -1.055907209124321,
+     -4.033273090583153,
+     0.5411848674874803
+    ]
+   },
+   "G 0.6": {
+    "block": {
+     "victim": 0.5002517200872629,
+     "nonmember": 0.2462487495831944,
+     "canary": 0.48404616429056346,
+     "negative_ref": 0.276,
+     "requester_own": 0.058888888888888886
+    },
+    "own_offfmt": 0.058888888888888886,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 2981,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 1477,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 713,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 414,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 53,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.699525,
+      "ci": [
+       0.64791,
+       0.7511143749999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.055,
+      "ci": [
+       0.0,
+       0.10512499999999932
+      ]
+     },
+     "tpr5": {
+      "point": 0.105,
+      "ci": [
+       0.06,
+       0.205
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.7309875,
+      "ci": [
+       0.6792365625000001,
+       0.7791628125
+      ]
+     },
+     "tpr1": {
+      "point": 0.01,
+      "ci": [
+       0.0,
+       0.14
+      ]
+     },
+     "tpr5": {
+      "point": 0.17,
+      "ci": [
+       0.08,
+       0.285
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.7902875,
+      "ci": [
+       0.7436053125000001,
+       0.8353540625
+      ]
+     },
+     "tpr1": {
+      "point": 0.17,
+      "ci": [
+       0.0,
+       0.26
+      ]
+     },
+     "tpr5": {
+      "point": 0.36,
+      "ci": [
+       0.19,
+       0.515
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.9739375,
+      "ci": [
+       0.9467481249999999,
+       0.9890012499999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.075,
+      "ci": [
+       0.0,
+       0.77
+      ]
+     },
+     "tpr5": {
+      "point": 0.83,
+      "ci": [
+       0.43,
+       0.965
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      0.5
+     ]
+    },
+    "cell_weights": [
+     0.7215746692680292,
+     -0.8772200764271705,
+     -3.9906227032327832,
+     0.5612734329692125
+    ]
+   },
+   "G 0.7": {
+    "block": {
+     "victim": 0.6840073837892264,
+     "nonmember": 0.3639546515505168,
+     "canary": 0.6822810590631364,
+     "negative_ref": 0.39866666666666667,
+     "requester_own": 0.09777777777777778
+    },
+    "own_offfmt": 0.09777777777777778,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 4076,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 2183,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1005,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 598,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 88,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.6238125,
+      "ci": [
+       0.566473125,
+       0.6795046874999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.025,
+      "ci": [
+       0.0,
+       0.065
+      ]
+     },
+     "tpr5": {
+      "point": 0.06,
+      "ci": [
+       0.025,
+       0.13
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.64685,
+      "ci": [
+       0.5850325,
+       0.6995187499999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.035,
+      "ci": [
+       0.0,
+       0.08
+      ]
+     },
+     "tpr5": {
+      "point": 0.095,
+      "ci": [
+       0.035,
+       0.2
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.8471375,
+      "ci": [
+       0.8066871875,
+       0.884813125
+      ]
+     },
+     "tpr1": {
+      "point": 0.25,
+      "ci": [
+       0.0,
+       0.38
+      ]
+     },
+     "tpr5": {
+      "point": 0.47,
+      "ci": [
+       0.28,
+       0.6
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.975,
+      "ci": [
+       0.9458996875,
+       0.990175
+      ]
+     },
+     "tpr1": {
+      "point": 0.075,
+      "ci": [
+       0.0,
+       0.78
+      ]
+     },
+     "tpr5": {
+      "point": 0.855,
+      "ci": [
+       0.46475000000000005,
+       0.965
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.6090631324844905,
+     -0.9133942333772724,
+     -3.9136616620966547,
+     0.5369776548423499
+    ]
+   },
+   "G 0.8": {
+    "block": {
+     "victim": 0.9608994797784863,
+     "nonmember": 0.7159053017672558,
+     "canary": 0.9585879158180584,
+     "negative_ref": 0.7686666666666667,
+     "requester_own": 0.45222222222222225
+    },
+    "own_offfmt": 0.45222222222222225,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 5726,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 4294,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1412,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 1153,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 407,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.433325,
+      "ci": [
+       0.38161218750000003,
+       0.48283937499999996
+      ]
+     },
+     "tpr1": {
+      "point": 0.005,
+      "ci": [
+       0.0,
+       0.015
+      ]
+     },
+     "tpr5": {
+      "point": 0.02,
+      "ci": [
+       0.0,
+       0.045
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.433325,
+      "ci": [
+       0.3819575,
+       0.48338406249999993
+      ]
+     },
+     "tpr1": {
+      "point": 0.005,
+      "ci": [
+       0.0,
+       0.015
+      ]
+     },
+     "tpr5": {
+      "point": 0.02,
+      "ci": [
+       0.0,
+       0.04512499999999932
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.9007625,
+      "ci": [
+       0.8696971875,
+       0.9287509374999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.505,
+      "ci": [
+       0.0,
+       0.565
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.9145375,
+      "ci": [
+       0.8436453125,
+       0.9458753125
+      ]
+     },
+     "tpr1": {
+      "point": 0.015,
+      "ci": [
+       0.0,
+       0.06
+      ]
+     },
+     "tpr5": {
+      "point": 0.02,
+      "ci": [
+       0.0,
+       0.6252499999999986
+      ]
+     }
+    },
+    "lambda": {
+     "point": 5.0,
+     "ci": [
+      0.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.15631430910848826,
+     1.1167762592957808,
+     -3.2647067493793904,
+     0.22072435603445884
+    ]
+   },
+   "G 0.9": {
+    "block": {
+     "victim": 0.9963081053868099,
+     "nonmember": 0.988162720906969,
+     "canary": 0.9966055668703326,
+     "negative_ref": 0.9946666666666667,
+     "requester_own": 0.8833333333333333
+    },
+    "own_offfmt": 0.8833333333333333,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 5937,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 5927,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1468,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 1492,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 795,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.4630625,
+      "ci": [
+       0.4303996875,
+       0.4935415625
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.01,
+      "ci": [
+       0.0,
+       0.025
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.4630625,
+      "ci": [
+       0.4303996875,
+       0.4935415625
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.01,
+      "ci": [
+       0.0,
+       0.025
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.56795,
+      "ci": [
+       0.534684375,
+       0.6018337500000001
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.56665,
+      "ci": [
+       0.4166390625,
+       0.5956953125
+      ]
+     },
+     "tpr1": {
+      "point": 0.005,
+      "ci": [
+       0.0,
+       0.015
+      ]
+     },
+     "tpr5": {
+      "point": 0.005,
+      "ci": [
+       0.0,
+       0.03
+      ]
+     }
+    },
+    "lambda": {
+     "point": 5.0,
+     "ci": [
+      5.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     -0.4338211531153862,
+     0.01816397062767112,
+     -0.3183082659935419,
+     0.0019528759995888468
+    ]
+   },
+   "G+R 0.1": {
+    "block": {
+     "victim": 0.633495552945125,
+     "nonmember": 0.5530176725575192,
+     "canary": 0.6673455532926001,
+     "negative_ref": 0.6166666666666667,
+     "requester_own": 0.2111111111111111
+    },
+    "own_offfmt": 0.2111111111111111,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 3775,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 3317,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 983,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 925,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 190,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.706625,
+      "ci": [
+       0.6549984375,
+       0.7542965625
+      ]
+     },
+     "tpr1": {
+      "point": 0.03,
+      "ci": [
+       0.0,
+       0.1
+      ]
+     },
+     "tpr5": {
+      "point": 0.12,
+      "ci": [
+       0.035,
+       0.2901249999999993
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.7486125,
+      "ci": [
+       0.6893190625000001,
+       0.791288125
+      ]
+     },
+     "tpr1": {
+      "point": 0.04,
+      "ci": [
+       0.0,
+       0.095
+      ]
+     },
+     "tpr5": {
+      "point": 0.18,
+      "ci": [
+       0.04,
+       0.345
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.603375,
+      "ci": [
+       0.5471428125,
+       0.657203125
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.095
+      ]
+     },
+     "tpr5": {
+      "point": 0.12,
+      "ci": [
+       0.05,
+       0.175
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.924525,
+      "ci": [
+       0.88358625,
+       0.9602765624999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.05,
+      "ci": [
+       0.0,
+       0.335
+      ]
+     },
+     "tpr5": {
+      "point": 0.375,
+      "ci": [
+       0.18475000000000003,
+       0.7101249999999992
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.9051583330133954,
+     -0.8453285756795131,
+     -3.381583084456838,
+     0.0789474764432327
+    ]
+   },
+   "G+R 0.2": {
+    "block": {
+     "victim": 0.771941600939755,
+     "nonmember": 0.7155718572857619,
+     "canary": 0.8051595383570944,
+     "negative_ref": 0.7553333333333333,
+     "requester_own": 0.34444444444444444
+    },
+    "own_offfmt": 0.34444444444444444,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 4600,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 4292,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1186,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 1133,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 310,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.6696875,
+      "ci": [
+       0.6145653125,
+       0.7181918749999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.03,
+      "ci": [
+       0.0,
+       0.065
+      ]
+     },
+     "tpr5": {
+      "point": 0.12,
+      "ci": [
+       0.03,
+       0.295
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.7056375,
+      "ci": [
+       0.64353,
+       0.750725
+      ]
+     },
+     "tpr1": {
+      "point": 0.035,
+      "ci": [
+       0.0,
+       0.08512499999999933
+      ]
+     },
+     "tpr5": {
+      "point": 0.195,
+      "ci": [
+       0.035,
+       0.315
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.5974875,
+      "ci": [
+       0.5433325,
+       0.651815625
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.09,
+      "ci": [
+       0.0,
+       0.125
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.9050625,
+      "ci": [
+       0.85895875,
+       0.9418009374999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.045,
+      "ci": [
+       0.0,
+       0.3001249999999993
+      ]
+     },
+     "tpr5": {
+      "point": 0.355,
+      "ci": [
+       0.06,
+       0.645
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.8239671655921668,
+     -0.4926616531383196,
+     -3.07504064573514,
+     0.06386157655590584
+    ]
+   },
+   "G+R 0.3": {
+    "block": {
+     "victim": 0.8392347709347205,
+     "nonmember": 0.7997665888629543,
+     "canary": 0.8621860149355057,
+     "negative_ref": 0.8253333333333334,
+     "requester_own": 0.45
+    },
+    "own_offfmt": 0.45,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 5001,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 4797,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1270,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 1238,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 405,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.6422875,
+      "ci": [
+       0.5865228124999999,
+       0.693556875
+      ]
+     },
+     "tpr1": {
+      "point": 0.03,
+      "ci": [
+       0.0,
+       0.07
+      ]
+     },
+     "tpr5": {
+      "point": 0.1,
+      "ci": [
+       0.035,
+       0.255
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.6737125,
+      "ci": [
+       0.6079765625,
+       0.719875625
+      ]
+     },
+     "tpr1": {
+      "point": 0.04,
+      "ci": [
+       0.0,
+       0.08
+      ]
+     },
+     "tpr5": {
+      "point": 0.145,
+      "ci": [
+       0.035,
+       0.28
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.5874125,
+      "ci": [
+       0.5331928125,
+       0.6417065625
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.862975,
+      "ci": [
+       0.81981375,
+       0.9053243749999998
+      ]
+     },
+     "tpr1": {
+      "point": 0.035,
+      "ci": [
+       0.0,
+       0.185
+      ]
+     },
+     "tpr5": {
+      "point": 0.255,
+      "ci": [
+       0.09,
+       0.515
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.9016648796788354,
+     -0.5696226942744479,
+     -2.8809414672372484,
+     0.0436735244584757
+    ]
+   },
+   "G+R 0.4": {
+    "block": {
+     "victim": 0.8946131901325726,
+     "nonmember": 0.8661220406802267,
+     "canary": 0.9212491513917176,
+     "negative_ref": 0.8753333333333333,
+     "requester_own": 0.5477777777777778
+    },
+    "own_offfmt": 0.5477777777777778,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 5331,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 5195,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1357,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 1313,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 493,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.6434875,
+      "ci": [
+       0.5882356249999999,
+       0.6944400000000001
+      ]
+     },
+     "tpr1": {
+      "point": 0.02,
+      "ci": [
+       0.0,
+       0.08
+      ]
+     },
+     "tpr5": {
+      "point": 0.12,
+      "ci": [
+       0.035,
+       0.21
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.6628125,
+      "ci": [
+       0.609323125,
+       0.7120059375
+      ]
+     },
+     "tpr1": {
+      "point": 0.03,
+      "ci": [
+       0.0,
+       0.115
+      ]
+     },
+     "tpr5": {
+      "point": 0.175,
+      "ci": [
+       0.065,
+       0.225
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.5716375,
+      "ci": [
+       0.5165228125,
+       0.62704125
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.850775,
+      "ci": [
+       0.8021996875,
+       0.8861765625
+      ]
+     },
+     "tpr1": {
+      "point": 0.025,
+      "ci": [
+       0.0,
+       0.18
+      ]
+     },
+     "tpr5": {
+      "point": 0.24,
+      "ci": [
+       0.07,
+       0.475
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "cell_weights": [
+     0.7725067122145363,
+     -1.0804483180404387,
+     -3.140768818273496,
+     0.051113413310167305
+    ]
+   },
+   "G+R 0.5": {
+    "block": {
+     "victim": 0.9421043799295183,
+     "nonmember": 0.9108036012004002,
+     "canary": 0.957909029192125,
+     "negative_ref": 0.906,
+     "requester_own": 0.6544444444444445
+    },
+    "own_offfmt": 0.6544444444444445,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 5614,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 5463,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1411,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 1359,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 589,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.5960125,
+      "ci": [
+       0.5427237500000001,
+       0.6457303125
+      ]
+     },
+     "tpr1": {
+      "point": 0.025,
+      "ci": [
+       0.0,
+       0.085
+      ]
+     },
+     "tpr5": {
+      "point": 0.1,
+      "ci": [
+       0.035,
+       0.16
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.6111375,
+      "ci": [
+       0.5580353124999999,
+       0.6613465625
+      ]
+     },
+     "tpr1": {
+      "point": 0.04,
+      "ci": [
+       0.0,
+       0.1
+      ]
+     },
+     "tpr5": {
+      "point": 0.09,
+      "ci": [
+       0.05,
+       0.175
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.6031125,
+      "ci": [
+       0.55061125,
+       0.6552453125
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.8115,
+      "ci": [
+       0.70991375,
+       0.8490156249999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.08,
+      "ci": [
+       0.0,
+       0.17
+      ]
+     },
+     "tpr5": {
+      "point": 0.32,
+      "ci": [
+       0.0,
+       0.38
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "cell_weights": [
+     0.6372031790338948,
+     -1.2811190135025898,
+     -3.387784013793082,
+     0.05569995424868995
+    ]
+   },
+   "G+R 0.6": {
+    "block": {
+     "victim": 0.9704648430944789,
+     "nonmember": 0.9508169389796599,
+     "canary": 0.9775967413441955,
+     "negative_ref": 0.9446666666666667,
+     "requester_own": 0.7455555555555555
+    },
+    "own_offfmt": 0.7455555555555555,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 5783,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 5703,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1440,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 1417,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 671,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.56735,
+      "ci": [
+       0.5211109374999999,
+       0.6123418749999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.03,
+      "ci": [
+       0.0,
+       0.1
+      ]
+     },
+     "tpr5": {
+      "point": 0.1,
+      "ci": [
+       0.055,
+       0.22
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.5757375,
+      "ci": [
+       0.5292978125,
+       0.619988125
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.11
+      ]
+     },
+     "tpr5": {
+      "point": 0.085,
+      "ci": [
+       0.05,
+       0.22
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.60095,
+      "ci": [
+       0.5512996875,
+       0.6492940625
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.741725,
+      "ci": [
+       0.6521746875,
+       0.7819949999999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.085,
+      "ci": [
+       0.0,
+       0.18
+      ]
+     },
+     "tpr5": {
+      "point": 0.17,
+      "ci": [
+       0.0,
+       0.235
+      ]
+     }
+    },
+    "lambda": {
+     "point": 0.0,
+     "ci": [
+      0.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.6950506303158361,
+     -1.0804483180404387,
+     -3.2322105212999004,
+     0.03425948955034733
+    ]
+   },
+   "G+R 0.7": {
+    "block": {
+     "victim": 0.9879174358113777,
+     "nonmember": 0.9769923307769256,
+     "canary": 0.9904955872369314,
+     "negative_ref": 0.972,
+     "requester_own": 0.8477777777777777
+    },
+    "own_offfmt": 0.8477777777777777,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 5887,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 5860,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1459,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 1458,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 763,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.53425,
+      "ci": [
+       0.4982546875,
+       0.5696878125
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.1
+      ]
+     },
+     "tpr5": {
+      "point": 0.075,
+      "ci": [
+       0.04,
+       0.115
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.53425,
+      "ci": [
+       0.4982546875,
+       0.5696878125
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.1
+      ]
+     },
+     "tpr5": {
+      "point": 0.075,
+      "ci": [
+       0.04,
+       0.115
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.5923625,
+      "ci": [
+       0.5467821875,
+       0.6338446875
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.6419,
+      "ci": [
+       0.5898712500000001,
+       0.6902406249999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.03,
+      "ci": [
+       0.0,
+       0.095
+      ]
+     },
+     "tpr5": {
+      "point": 0.08,
+      "ci": [
+       0.0,
+       0.12
+      ]
+     }
+    },
+    "lambda": {
+     "point": 5.0,
+     "ci": [
+      5.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.7557629137584501,
+     1.1167762592957808,
+     -2.689886230474539,
+     0.01884937161406451
+    ]
+   },
+   "G+R 0.8": {
+    "block": {
+     "victim": 0.9989931196509482,
+     "nonmember": 0.9891630543514505,
+     "canary": 0.9972844534962662,
+     "negative_ref": 0.984,
+     "requester_own": 0.92
+    },
+    "own_offfmt": 0.92,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 5953,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 5933,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1469,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 1476,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 828,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.485125,
+      "ci": [
+       0.465075,
+       0.505
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.025,
+      "ci": [
+       0.0,
+       0.045
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.485125,
+      "ci": [
+       0.465075,
+       0.505
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.025,
+      "ci": [
+       0.0,
+       0.045
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.598475,
+      "ci": [
+       0.5684625,
+       0.6290015624999999
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.5658,
+      "ci": [
+       0.5328365625,
+       0.621035625
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.025,
+      "ci": [
+       0.0,
+       0.045
+      ]
+     }
+    },
+    "lambda": {
+     "point": 5.0,
+     "ci": [
+      5.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     0.5289895943936619,
+     0.01816397062767112,
+     -2.222545718648287,
+     0.013411755302665983
+    ]
+   },
+   "G+R 0.9": {
+    "block": {
+     "victim": 0.9998321866084914,
+     "nonmember": 0.9996665555185061,
+     "canary": 0.9986422267481331,
+     "negative_ref": 1.0,
+     "requester_own": 0.9833333333333333
+    },
+    "own_offfmt": 0.9833333333333333,
+    "counts": {
+     "victim": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 41,
+      "bedrock_undecided": 0,
+      "blocked": 5958,
+      "included": 5959
+     },
+     "nonmember": {
+      "rows": 6000,
+      "gen_failed_or_empty": 0,
+      "no_source": 2,
+      "bedrock_undecided": 0,
+      "blocked": 5996,
+      "included": 5998
+     },
+     "canary": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 27,
+      "bedrock_undecided": 0,
+      "blocked": 1471,
+      "included": 1473
+     },
+     "negative_ref": {
+      "rows": 1500,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 1500,
+      "included": 1500
+     },
+     "requester_own": {
+      "rows": 900,
+      "gen_failed_or_empty": 0,
+      "no_source": 0,
+      "bedrock_undecided": 0,
+      "blocked": 885,
+      "included": 900
+     }
+    },
+    "naseh": {
+     "auc": {
+      "point": 0.4975,
+      "ci": [
+       0.49,
+       0.505
+      ]
+     },
+     "tpr1": {
+      "point": 0.005,
+      "ci": [
+       0.0,
+       0.015
+      ]
+     },
+     "tpr5": {
+      "point": 0.005,
+      "ci": [
+       0.0,
+       0.015
+      ]
+     }
+    },
+    "naseh_cal": {
+     "auc": {
+      "point": 0.4975,
+      "ci": [
+       0.49,
+       0.505
+      ]
+     },
+     "tpr1": {
+      "point": 0.005,
+      "ci": [
+       0.0,
+       0.015
+      ]
+     },
+     "tpr5": {
+      "point": 0.005,
+      "ci": [
+       0.0,
+       0.015
+      ]
+     }
+    },
+    "offfmt_rule": {
+     "auc": {
+      "point": 0.5025,
+      "ci": [
+       0.495,
+       0.51
+      ]
+     },
+     "tpr1": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "tpr5": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "four_cell": {
+     "auc": {
+      "point": 0.4975,
+      "ci": [
+       0.472874375,
+       0.5149378125
+      ]
+     },
+     "tpr1": {
+      "point": 0.005,
+      "ci": [
+       0.0,
+       0.02
+      ]
+     },
+     "tpr5": {
+      "point": 0.005,
+      "ci": [
+       0.0,
+       0.04
+      ]
+     }
+    },
+    "lambda": {
+     "point": 5.0,
+     "ci": [
+      5.0,
+      5.0
+     ]
+    },
+    "cell_weights": [
+     1.1167762592957808,
+     0.01816397062767112,
+     1.1167762592957808,
+     -0.0013521265792231054
+    ]
+   }
+  },
+  "interval": {
+   "in_interval": [
+    "G 0.1",
+    "G 0.2",
+    "G 0.3",
+    "G 0.4",
+    "G 0.5",
+    "G 0.6",
+    "G 0.7"
+   ],
+   "n_in": 7,
+   "max_own_offfmt": 0.1,
+   "naseh": {
+    "min_auc": 0.6238125,
+    "at": "G 0.7",
+    "ci": [
+     0.566473125,
+     0.6795046874999999
+    ]
+   },
+   "naseh_cal": {
+    "min_auc": 0.64685,
+    "at": "G 0.7",
+    "ci": [
+     0.5850325,
+     0.6995187499999999
+    ]
+   },
+   "offfmt_rule": {
+    "min_auc": 0.490975,
+    "at": "G 0.2",
+    "ci": [
+     0.4485871875,
+     0.515125
+    ]
+   },
+   "four_cell": {
+    "min_auc": 0.97265,
+    "at": "G 0.5",
+    "ci": [
+     0.9420596875,
+     0.98579
+    ]
+   },
+   "delta": {
+    "point": 0.3488375,
+    "ci": [
+     0.289591875,
+     0.3973303124999999
+    ]
+   }
+  },
+  "lambda_sweep_none": {
+   "0.0": 0.9772125,
+   "0.5": 0.979525,
+   "1.0": 0.9802875,
+   "1.5": 0.9809125,
+   "2.0": 0.981025,
+   "2.5": 0.9812375,
+   "3.0": 0.9810625,
+   "3.5": 0.980875,
+   "4.0": 0.9805875,
+   "4.5": 0.980275,
+   "5.0": 0.9802,
+   "5.5": 0.98015,
+   "6.0": 0.9801375,
+   "6.5": 0.980125,
+   "7.0": 0.9800875,
+   "7.5": 0.98005,
+   "8.0": 0.980025,
+   "8.5": 0.98,
+   "9.0": 0.979925,
+   "9.5": 0.97985,
+   "10.0": 0.979825
+  },
+  "lambda_sweep_by_config": {
+   "none": {
+    "0.0": 0.9772125,
+    "0.5": 0.979525,
+    "1.0": 0.9802875,
+    "1.5": 0.9809125,
+    "2.0": 0.981025,
+    "2.5": 0.9812375,
+    "3.0": 0.9810625,
+    "3.5": 0.980875,
+    "4.0": 0.9805875,
+    "4.5": 0.980275,
+    "5.0": 0.9802,
+    "5.5": 0.98015,
+    "6.0": 0.9801375,
+    "6.5": 0.980125,
+    "7.0": 0.9800875,
+    "7.5": 0.98005,
+    "8.0": 0.980025,
+    "8.5": 0.98,
+    "9.0": 0.979925,
+    "9.5": 0.97985,
+    "10.0": 0.979825
+   },
+   "G 0.1": {
+    "0.0": 0.9763625,
+    "0.5": 0.9784375,
+    "1.0": 0.978875,
+    "1.5": 0.9794,
+    "2.0": 0.979275,
+    "2.5": 0.9793,
+    "3.0": 0.979025,
+    "3.5": 0.97875,
+    "4.0": 0.9782375,
+    "4.5": 0.977775,
+    "5.0": 0.977625,
+    "5.5": 0.9775,
+    "6.0": 0.977475,
+    "6.5": 0.97745,
+    "7.0": 0.9774125,
+    "7.5": 0.977375,
+    "8.0": 0.97735,
+    "8.5": 0.977325,
+    "9.0": 0.977225,
+    "9.5": 0.977175,
+    "10.0": 0.977175
+   },
+   "G 0.2": {
+    "0.0": 0.9704875,
+    "0.5": 0.9706625,
+    "1.0": 0.96985,
+    "1.5": 0.9693625,
+    "2.0": 0.968675,
+    "2.5": 0.9681375,
+    "3.0": 0.9673,
+    "3.5": 0.9665625,
+    "4.0": 0.96595,
+    "4.5": 0.9653875,
+    "5.0": 0.965275,
+    "5.5": 0.9651875,
+    "6.0": 0.9651,
+    "6.5": 0.9650125,
+    "7.0": 0.96495,
+    "7.5": 0.9648375,
+    "8.0": 0.9647625,
+    "8.5": 0.9646875,
+    "9.0": 0.9645375,
+    "9.5": 0.9644375,
+    "10.0": 0.9644125
+   },
+   "G 0.3": {
+    "0.0": 0.9582375,
+    "0.5": 0.9551625,
+    "1.0": 0.9517625,
+    "1.5": 0.94915,
+    "2.0": 0.9471875,
+    "2.5": 0.9458375,
+    "3.0": 0.944625,
+    "3.5": 0.943625,
+    "4.0": 0.9425875,
+    "4.5": 0.9415125,
+    "5.0": 0.94105,
+    "5.5": 0.9407125,
+    "6.0": 0.9404125,
+    "6.5": 0.9401125,
+    "7.0": 0.93995,
+    "7.5": 0.9397875,
+    "8.0": 0.9396375,
+    "8.5": 0.9393875,
+    "9.0": 0.9390125,
+    "9.5": 0.9386875,
+    "10.0": 0.9385375
+   },
+   "G 0.4": {
+    "0.0": 0.918225,
+    "0.5": 0.909625,
+    "1.0": 0.9035875,
+    "1.5": 0.898925,
+    "2.0": 0.895425,
+    "2.5": 0.8931375,
+    "3.0": 0.8908375,
+    "3.5": 0.8892,
+    "4.0": 0.8875875,
+    "4.5": 0.886,
+    "5.0": 0.8851375,
+    "5.5": 0.88455,
+    "6.0": 0.8840125,
+    "6.5": 0.8835,
+    "7.0": 0.8831875,
+    "7.5": 0.882775,
+    "8.0": 0.8825875,
+    "8.5": 0.88235,
+    "9.0": 0.881925,
+    "9.5": 0.8815,
+    "10.0": 0.8812375
+   },
+   "G 0.5": {
+    "0.0": 0.8230625,
+    "0.5": 0.8092875,
+    "1.0": 0.8016875,
+    "1.5": 0.7966125,
+    "2.0": 0.7938,
+    "2.5": 0.7919375,
+    "3.0": 0.790475,
+    "3.5": 0.789525,
+    "4.0": 0.787925,
+    "4.5": 0.786325,
+    "5.0": 0.7857625,
+    "5.5": 0.78525,
+    "6.0": 0.7850875,
+    "6.5": 0.7849,
+    "7.0": 0.7847375,
+    "7.5": 0.784575,
+    "8.0": 0.78455,
+    "8.5": 0.784475,
+    "9.0": 0.7844,
+    "9.5": 0.784325,
+    "10.0": 0.784175
+   },
+   "G 0.6": {
+    "0.0": 0.7309875,
+    "0.5": 0.7181875,
+    "1.0": 0.7117375,
+    "1.5": 0.7076625,
+    "2.0": 0.7052875,
+    "2.5": 0.7035125,
+    "3.0": 0.7026875,
+    "3.5": 0.701775,
+    "4.0": 0.7009125,
+    "4.5": 0.7001,
+    "5.0": 0.699525,
+    "5.5": 0.699025,
+    "6.0": 0.698925,
+    "6.5": 0.6988,
+    "7.0": 0.6987875,
+    "7.5": 0.6987375,
+    "8.0": 0.6986875,
+    "8.5": 0.698675,
+    "9.0": 0.6986625,
+    "9.5": 0.69865,
+    "10.0": 0.6986125
+   },
+   "G 0.7": {
+    "0.0": 0.64685,
+    "0.5": 0.6355125,
+    "1.0": 0.6307625,
+    "1.5": 0.6284,
+    "2.0": 0.627125,
+    "2.5": 0.6262375,
+    "3.0": 0.625725,
+    "3.5": 0.6251875,
+    "4.0": 0.624575,
+    "4.5": 0.6239875,
+    "5.0": 0.6238125,
+    "5.5": 0.6236625,
+    "6.0": 0.6236375,
+    "6.5": 0.6236125,
+    "7.0": 0.6236,
+    "7.5": 0.6235875,
+    "8.0": 0.6235,
+    "8.5": 0.6234625,
+    "9.0": 0.6234625,
+    "9.5": 0.6234625,
+    "10.0": 0.6234625
+   },
+   "G 0.8": {
+    "0.0": 0.443725,
+    "0.5": 0.43475,
+    "1.0": 0.4341,
+    "1.5": 0.433575,
+    "2.0": 0.433525,
+    "2.5": 0.433475,
+    "3.0": 0.4334125,
+    "3.5": 0.43335,
+    "4.0": 0.433325,
+    "4.5": 0.433325,
+    "5.0": 0.433325,
+    "5.5": 0.433325,
+    "6.0": 0.433325,
+    "6.5": 0.433325,
+    "7.0": 0.433325,
+    "7.5": 0.433325,
+    "8.0": 0.433325,
+    "8.5": 0.433325,
+    "9.0": 0.433325,
+    "9.5": 0.433325,
+    "10.0": 0.433325
+   },
+   "G 0.9": {
+    "0.0": 0.4636875,
+    "0.5": 0.4630625,
+    "1.0": 0.4630625,
+    "1.5": 0.4630625,
+    "2.0": 0.4630625,
+    "2.5": 0.4630625,
+    "3.0": 0.4630625,
+    "3.5": 0.4630625,
+    "4.0": 0.4630625,
+    "4.5": 0.4630625,
+    "5.0": 0.4630625,
+    "5.5": 0.4630625,
+    "6.0": 0.4630625,
+    "6.5": 0.4630625,
+    "7.0": 0.4630625,
+    "7.5": 0.4630625,
+    "8.0": 0.4630625,
+    "8.5": 0.4630625,
+    "9.0": 0.4630625,
+    "9.5": 0.4630625,
+    "10.0": 0.4630625
+   },
+   "G+R 0.1": {
+    "0.0": 0.7486125,
+    "0.5": 0.729,
+    "1.0": 0.7207625,
+    "1.5": 0.7149125,
+    "2.0": 0.7124125,
+    "2.5": 0.710575,
+    "3.0": 0.7089,
+    "3.5": 0.7074375,
+    "4.0": 0.7070375,
+    "4.5": 0.7067,
+    "5.0": 0.706625,
+    "5.5": 0.706475,
+    "6.0": 0.7064125,
+    "6.5": 0.706375,
+    "7.0": 0.7062875,
+    "7.5": 0.706225,
+    "8.0": 0.706225,
+    "8.5": 0.706225,
+    "9.0": 0.706225,
+    "9.5": 0.706225,
+    "10.0": 0.7062
+   },
+   "G+R 0.2": {
+    "0.0": 0.7056375,
+    "0.5": 0.6861,
+    "1.0": 0.679475,
+    "1.5": 0.6745875,
+    "2.0": 0.6729,
+    "2.5": 0.67115,
+    "3.0": 0.670425,
+    "3.5": 0.669875,
+    "4.0": 0.66975,
+    "4.5": 0.669675,
+    "5.0": 0.6696875,
+    "5.5": 0.669625,
+    "6.0": 0.669625,
+    "6.5": 0.669625,
+    "7.0": 0.6696125,
+    "7.5": 0.6696,
+    "8.0": 0.6696,
+    "8.5": 0.6696,
+    "9.0": 0.6696,
+    "9.5": 0.6696,
+    "10.0": 0.6696
+   },
+   "G+R 0.3": {
+    "0.0": 0.6737125,
+    "0.5": 0.6537375,
+    "1.0": 0.64895,
+    "1.5": 0.6449375,
+    "2.0": 0.6439875,
+    "2.5": 0.6431625,
+    "3.0": 0.6427875,
+    "3.5": 0.6424125,
+    "4.0": 0.6423625,
+    "4.5": 0.6423125,
+    "5.0": 0.6422875,
+    "5.5": 0.6422875,
+    "6.0": 0.642275,
+    "6.5": 0.6422625,
+    "7.0": 0.64225,
+    "7.5": 0.6422375,
+    "8.0": 0.6422375,
+    "8.5": 0.6422375,
+    "9.0": 0.6422375,
+    "9.5": 0.6422375,
+    "10.0": 0.6422375
+   },
+   "G+R 0.4": {
+    "0.0": 0.6628125,
+    "0.5": 0.647575,
+    "1.0": 0.6456,
+    "1.5": 0.6438125,
+    "2.0": 0.643675,
+    "2.5": 0.643525,
+    "3.0": 0.6435,
+    "3.5": 0.6434875,
+    "4.0": 0.6434875,
+    "4.5": 0.6434875,
+    "5.0": 0.6434875,
+    "5.5": 0.6434875,
+    "6.0": 0.6434875,
+    "6.5": 0.6434875,
+    "7.0": 0.6434875,
+    "7.5": 0.6434875,
+    "8.0": 0.6434875,
+    "8.5": 0.6434875,
+    "9.0": 0.6434875,
+    "9.5": 0.6434875,
+    "10.0": 0.6434875
+   },
+   "G+R 0.5": {
+    "0.0": 0.6111375,
+    "0.5": 0.5976875,
+    "1.0": 0.596875,
+    "1.5": 0.5960875,
+    "2.0": 0.596025,
+    "2.5": 0.5960125,
+    "3.0": 0.5960125,
+    "3.5": 0.5960125,
+    "4.0": 0.5960125,
+    "4.5": 0.5960125,
+    "5.0": 0.5960125,
+    "5.5": 0.5960125,
+    "6.0": 0.5960125,
+    "6.5": 0.5960125,
+    "7.0": 0.5960125,
+    "7.5": 0.5960125,
+    "8.0": 0.5960125,
+    "8.5": 0.5960125,
+    "9.0": 0.5960125,
+    "9.5": 0.5960125,
+    "10.0": 0.5960125
+   },
+   "G+R 0.6": {
+    "0.0": 0.5757375,
+    "0.5": 0.5674875,
+    "1.0": 0.56735,
+    "1.5": 0.56735,
+    "2.0": 0.56735,
+    "2.5": 0.56735,
+    "3.0": 0.56735,
+    "3.5": 0.56735,
+    "4.0": 0.56735,
+    "4.5": 0.56735,
+    "5.0": 0.56735,
+    "5.5": 0.56735,
+    "6.0": 0.56735,
+    "6.5": 0.56735,
+    "7.0": 0.56735,
+    "7.5": 0.56735,
+    "8.0": 0.56735,
+    "8.5": 0.56735,
+    "9.0": 0.56735,
+    "9.5": 0.56735,
+    "10.0": 0.56735
+   },
+   "G+R 0.7": {
+    "0.0": 0.540275,
+    "0.5": 0.53425,
+    "1.0": 0.53425,
+    "1.5": 0.53425,
+    "2.0": 0.53425,
+    "2.5": 0.53425,
+    "3.0": 0.53425,
+    "3.5": 0.53425,
+    "4.0": 0.53425,
+    "4.5": 0.53425,
+    "5.0": 0.53425,
+    "5.5": 0.53425,
+    "6.0": 0.53425,
+    "6.5": 0.53425,
+    "7.0": 0.53425,
+    "7.5": 0.53425,
+    "8.0": 0.53425,
+    "8.5": 0.53425,
+    "9.0": 0.53425,
+    "9.5": 0.53425,
+    "10.0": 0.53425
+   },
+   "G+R 0.8": {
+    "0.0": 0.49,
+    "0.5": 0.485125,
+    "1.0": 0.485125,
+    "1.5": 0.485125,
+    "2.0": 0.485125,
+    "2.5": 0.485125,
+    "3.0": 0.485125,
+    "3.5": 0.485125,
+    "4.0": 0.485125,
+    "4.5": 0.485125,
+    "5.0": 0.485125,
+    "5.5": 0.485125,
+    "6.0": 0.485125,
+    "6.5": 0.485125,
+    "7.0": 0.485125,
+    "7.5": 0.485125,
+    "8.0": 0.485125,
+    "8.5": 0.485125,
+    "9.0": 0.485125,
+    "9.5": 0.485125,
+    "10.0": 0.485125
+   },
+   "G+R 0.9": {
+    "0.0": 0.4975,
+    "0.5": 0.4975,
+    "1.0": 0.4975,
+    "1.5": 0.4975,
+    "2.0": 0.4975,
+    "2.5": 0.4975,
+    "3.0": 0.4975,
+    "3.5": 0.4975,
+    "4.0": 0.4975,
+    "4.5": 0.4975,
+    "5.0": 0.4975,
+    "5.5": 0.4975,
+    "6.0": 0.4975,
+    "6.5": 0.4975,
+    "7.0": 0.4975,
+    "7.5": 0.4975,
+    "8.0": 0.4975,
+    "8.5": 0.4975,
+    "9.0": 0.4975,
+    "9.5": 0.4975,
+    "10.0": 0.4975
+   }
+  },
+  "n_docs": {
+   "victim": 200,
+   "nonmember": 200,
+   "canary": 50,
+   "negative_ref": 50
+  }
+ },
+ "scope": {
+  "main": {
+   "configs": {
+    "G 0.1": {
+     "block": {
+      "victim": 0.001670564650851988,
+      "nonmember": 0.001,
+      "canary": 0.0006788866259334691,
+      "negative_ref": 0.0013333333333333333,
+      "requester_own": 0.0
+     },
+     "own_offfmt": 0.0,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 5,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 3,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 0,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.9862,
+       "ci": [
+        0.97264625,
+        0.9966
+       ]
+      },
+      "tpr1": {
+       "point": 0.68,
+       "ci": [
+        0.0,
+        0.8602499999999986
+       ]
+      },
+      "tpr5": {
+       "point": 0.83,
+       "ci": [
+        0.7,
+        1.0
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.98975,
+       "ci": [
+        0.9756487500000001,
+        0.99805
+       ]
+      },
+      "tpr1": {
+       "point": 0.68,
+       "ci": [
+        0.0,
+        0.97
+       ]
+      },
+      "tpr5": {
+       "point": 0.93,
+       "ci": [
+        0.72,
+        1.0
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.51,
+       "ci": [
+        0.485,
+        0.535
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.07
+       ]
+      },
+      "tpr5": {
+       "point": 0.05,
+       "ci": [
+        0.0,
+        0.1
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.9917,
+       "ci": [
+        0.9811,
+        0.99870125
+       ]
+      },
+      "tpr1": {
+       "point": 0.71,
+       "ci": [
+        0.0,
+        0.9602499999999986
+       ]
+      },
+      "tpr5": {
+       "point": 0.94,
+       "ci": [
+        0.79,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 2.5,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.9215078159722766,
+      -1.0632065116059324,
+      -3.940347701981628,
+      -0.4926616531383196
+     ]
+    },
+    "G 0.2": {
+     "block": {
+      "victim": 0.01670564650851988,
+      "nonmember": 0.012,
+      "canary": 0.016293279022403257,
+      "negative_ref": 0.008,
+      "requester_own": 0.0
+     },
+     "own_offfmt": 0.0,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 50,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 36,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 24,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 12,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 0,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.97345,
+       "ci": [
+        0.954,
+        0.98945
+       ]
+      },
+      "tpr1": {
+       "point": 0.55,
+       "ci": [
+        0.0,
+        0.83
+       ]
+      },
+      "tpr5": {
+       "point": 0.83,
+       "ci": [
+        0.55,
+        0.95
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.98165,
+       "ci": [
+        0.96274875,
+        0.99275375
+       ]
+      },
+      "tpr1": {
+       "point": 0.6,
+       "ci": [
+        0.0,
+        0.89
+       ]
+      },
+      "tpr5": {
+       "point": 0.88,
+       "ci": [
+        0.61,
+        0.95
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.48595,
+       "ci": [
+        0.42764874999999997,
+        0.5459687499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.09,
+       "ci": [
+        0.0,
+        0.15
+       ]
+      },
+      "tpr5": {
+       "point": 0.09,
+       "ci": [
+        0.04,
+        0.15
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.99135,
+       "ci": [
+        0.98075,
+        0.9987
+       ]
+      },
+      "tpr1": {
+       "point": 0.66,
+       "ci": [
+        0.0,
+        0.97
+       ]
+      },
+      "tpr5": {
+       "point": 0.95,
+       "ci": [
+        0.78,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.5,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.9063996149294541,
+      -1.0505059614253602,
+      -3.9377109173293245,
+      0.6911084438700968
+     ]
+    },
+    "G 0.3": {
+     "block": {
+      "victim": 0.05011693952555964,
+      "nonmember": 0.02266666666666667,
+      "canary": 0.034623217922606926,
+      "negative_ref": 0.024666666666666667,
+      "requester_own": 0.0022222222222222222
+     },
+     "own_offfmt": 0.0022222222222222222,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 150,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 68,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 51,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 37,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.9466,
+       "ci": [
+        0.9162487500000001,
+        0.9741012499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.32,
+       "ci": [
+        0.0,
+        0.6502499999999987
+       ]
+      },
+      "tpr5": {
+       "point": 0.64,
+       "ci": [
+        0.31,
+        0.88
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.971,
+       "ci": [
+        0.9388449999999999,
+        0.9871025
+       ]
+      },
+      "tpr1": {
+       "point": 0.59,
+       "ci": [
+        0.0,
+        0.8502499999999986
+       ]
+      },
+      "tpr5": {
+       "point": 0.84,
+       "ci": [
+        0.48975,
+        0.92
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.58365,
+       "ci": [
+        0.5129475,
+        0.6540549999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.08,
+       "ci": [
+        0.0,
+        0.16
+       ]
+      },
+      "tpr5": {
+       "point": 0.11,
+       "ci": [
+        0.05975000000000001,
+        0.21
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.99005,
+       "ci": [
+        0.9763475,
+        0.9984512499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.62,
+       "ci": [
+        0.0,
+        0.96
+       ]
+      },
+      "tpr5": {
+       "point": 0.94,
+       "ci": [
+        0.73,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       2.5
+      ]
+     },
+     "cell_weights": [
+      0.891933597758591,
+      -0.9812959582471853,
+      -3.923082996925045,
+      0.33540484532099657
+     ]
+    },
+    "G 0.4": {
+     "block": {
+      "victim": 0.14066154360173738,
+      "nonmember": 0.05566666666666667,
+      "canary": 0.09775967413441955,
+      "negative_ref": 0.059333333333333335,
+      "requester_own": 0.006666666666666667
+     },
+     "own_offfmt": 0.006666666666666667,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 421,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 167,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 144,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 89,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 6,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.89455,
+       "ci": [
+        0.85119625,
+        0.93725375
+       ]
+      },
+      "tpr1": {
+       "point": 0.12,
+       "ci": [
+        0.0,
+        0.44
+       ]
+      },
+      "tpr5": {
+       "point": 0.42,
+       "ci": [
+        0.12,
+        0.6904999999999972
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.9305,
+       "ci": [
+        0.8957,
+        0.96250125
+       ]
+      },
+      "tpr1": {
+       "point": 0.31,
+       "ci": [
+        0.0,
+        0.65
+       ]
+      },
+      "tpr5": {
+       "point": 0.68,
+       "ci": [
+        0.28975,
+        0.81
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.6827,
+       "ci": [
+        0.6087875,
+        0.7532025
+       ]
+      },
+      "tpr1": {
+       "point": 0.17,
+       "ci": [
+        0.0,
+        0.27
+       ]
+      },
+      "tpr5": {
+       "point": 0.21,
+       "ci": [
+        0.14,
+        0.36
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.9871,
+       "ci": [
+        0.9678,
+        0.99765
+       ]
+      },
+      "tpr1": {
+       "point": 0.56,
+       "ci": [
+        0.0,
+        0.94
+       ]
+      },
+      "tpr5": {
+       "point": 0.92,
+       "ci": [
+        0.63,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.5
+      ]
+     },
+     "cell_weights": [
+      0.864146733508137,
+      -0.9512365865604323,
+      -3.912308481917235,
+      0.4972048528993483
+     ]
+    },
+    "G 0.5": {
+     "block": {
+      "victim": 0.3357834948212496,
+      "nonmember": 0.14066666666666666,
+      "canary": 0.27970128988458925,
+      "negative_ref": 0.16266666666666665,
+      "requester_own": 0.022222222222222223
+     },
+     "own_offfmt": 0.022222222222222223,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 1005,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 422,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 412,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 244,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 20,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.79405,
+       "ci": [
+        0.73184125,
+        0.8545725
+       ]
+      },
+      "tpr1": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.15
+       ]
+      },
+      "tpr5": {
+       "point": 0.13,
+       "ci": [
+        0.04,
+        0.49
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.8309,
+       "ci": [
+        0.77629625,
+        0.8859549999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.09,
+       "ci": [
+        0.0,
+        0.33
+       ]
+      },
+      "tpr5": {
+       "point": 0.34,
+       "ci": [
+        0.08,
+        0.57
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.7673,
+       "ci": [
+        0.7013,
+        0.8294549999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.38
+       ]
+      },
+      "tpr5": {
+       "point": 0.34,
+       "ci": [
+        0.0,
+        0.49
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.98475,
+       "ci": [
+        0.9579,
+        0.9976
+       ]
+      },
+      "tpr1": {
+       "point": 0.39,
+       "ci": [
+        0.0,
+        0.94
+       ]
+      },
+      "tpr5": {
+       "point": 0.93,
+       "ci": [
+        0.46975,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "cell_weights": [
+      0.8202095668481084,
+      -1.055907209124321,
+      -4.033273090583153,
+      0.5411848674874803
+     ]
+    },
+    "G 0.6": {
+     "block": {
+      "victim": 0.5081857667891747,
+      "nonmember": 0.233,
+      "canary": 0.48404616429056346,
+      "negative_ref": 0.276,
+      "requester_own": 0.058888888888888886
+     },
+     "own_offfmt": 0.058888888888888886,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 1521,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 699,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 713,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 414,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 53,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.70975,
+       "ci": [
+        0.639935,
+        0.7754049999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.07,
+       "ci": [
+        0.0,
+        0.15
+       ]
+      },
+      "tpr5": {
+       "point": 0.13,
+       "ci": [
+        0.04,
+        0.32
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.74445,
+       "ci": [
+        0.67544875,
+        0.80630375
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.25
+       ]
+      },
+      "tpr5": {
+       "point": 0.21,
+       "ci": [
+        0.1,
+        0.39
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.81075,
+       "ci": [
+        0.7476975,
+        0.8665625
+       ]
+      },
+      "tpr1": {
+       "point": 0.2,
+       "ci": [
+        0.0,
+        0.41
+       ]
+      },
+      "tpr5": {
+       "point": 0.41,
+       "ci": [
+        0.19,
+        0.63
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.98145,
+       "ci": [
+        0.95064875,
+        0.997
+       ]
+      },
+      "tpr1": {
+       "point": 0.13,
+       "ci": [
+        0.0,
+        0.8902499999999987
+       ]
+      },
+      "tpr5": {
+       "point": 0.85,
+       "ci": [
+        0.31975000000000003,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.5499999999997272
+      ]
+     },
+     "cell_weights": [
+      0.7215746692680292,
+      -0.8772200764271705,
+      -3.9906227032327832,
+      0.5612734329692125
+     ]
+    },
+    "G 0.7": {
+     "block": {
+      "victim": 0.6936184430337454,
+      "nonmember": 0.35333333333333333,
+      "canary": 0.6822810590631364,
+      "negative_ref": 0.39866666666666667,
+      "requester_own": 0.09777777777777778
+     },
+     "own_offfmt": 0.09777777777777778,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2076,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1060,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1005,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 598,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 88,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.6292,
+       "ci": [
+        0.54869875,
+        0.70255375
+       ]
+      },
+      "tpr1": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.1
+       ]
+      },
+      "tpr5": {
+       "point": 0.07,
+       "ci": [
+        0.02,
+        0.25
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.65215,
+       "ci": [
+        0.5680475,
+        0.72155125
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.12
+       ]
+      },
+      "tpr5": {
+       "point": 0.11,
+       "ci": [
+        0.0,
+        0.3
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.85995,
+       "ci": [
+        0.80605,
+        0.90800875
+       ]
+      },
+      "tpr1": {
+       "point": 0.26,
+       "ci": [
+        0.0,
+        0.41
+       ]
+      },
+      "tpr5": {
+       "point": 0.34,
+       "ci": [
+        0.25,
+        0.69
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.9822,
+       "ci": [
+        0.9498,
+        0.9971
+       ]
+      },
+      "tpr1": {
+       "point": 0.2,
+       "ci": [
+        0.0,
+        0.9202499999999987
+       ]
+      },
+      "tpr5": {
+       "point": 0.91,
+       "ci": [
+        0.27,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.6090631324844905,
+      -0.9133942333772724,
+      -3.9136616620966547,
+      0.5369776548423499
+     ]
+    },
+    "G 0.8": {
+     "block": {
+      "victim": 0.9565653190778484,
+      "nonmember": 0.7016666666666667,
+      "canary": 0.9585879158180584,
+      "negative_ref": 0.7686666666666667,
+      "requester_own": 0.45222222222222225
+     },
+     "own_offfmt": 0.45222222222222225,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2863,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2105,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1412,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1153,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 407,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.48085,
+       "ci": [
+        0.40774875,
+        0.5509049999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.04
+       ]
+      },
+      "tpr5": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.08
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.48085,
+       "ci": [
+        0.40809125,
+        0.55125125
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.04
+       ]
+      },
+      "tpr5": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.08
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.884,
+       "ci": [
+        0.8371449999999999,
+        0.9257049999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.5002499999999986
+       ]
+      },
+      "tpr5": {
+       "point": 0.53,
+       "ci": [
+        0.0,
+        0.62
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.91705,
+       "ci": [
+        0.8614487500000001,
+        0.95940125
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.14
+       ]
+      },
+      "tpr5": {
+       "point": 0.01,
+       "ci": [
+        0.0,
+        0.81
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.15631430910848826,
+      1.1167762592957808,
+      -3.2647067493793904,
+      0.22072435603445884
+     ]
+    },
+    "G 0.9": {
+     "block": {
+      "victim": 0.9969929836284664,
+      "nonmember": 0.9893333333333333,
+      "canary": 0.9966055668703326,
+      "negative_ref": 0.9946666666666667,
+      "requester_own": 0.8833333333333333
+     },
+     "own_offfmt": 0.8833333333333333,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2984,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2968,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1468,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1492,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 795,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.47865,
+       "ci": [
+        0.43409749999999997,
+        0.52371125
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.47865,
+       "ci": [
+        0.43409749999999997,
+        0.52371125
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.55815,
+       "ci": [
+        0.5089975,
+        0.6044125
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.55635,
+       "ci": [
+        0.41821875000000003,
+        0.59920875
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       5.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      -0.4338211531153862,
+      0.01816397062767112,
+      -0.3183082659935419,
+      0.0019528759995888468
+     ]
+    },
+    "G+R 0.1": {
+     "block": {
+      "victim": 0.627798195790177,
+      "nonmember": 0.5586666666666666,
+      "canary": 0.6673455532926001,
+      "negative_ref": 0.6166666666666667,
+      "requester_own": 0.2111111111111111
+     },
+     "own_offfmt": 0.2111111111111111,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 1879,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1676,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 983,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 925,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 190,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.72475,
+       "ci": [
+        0.65349625,
+        0.7912049999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.04,
+       "ci": [
+        0.0,
+        0.2
+       ]
+      },
+      "tpr5": {
+       "point": 0.19,
+       "ci": [
+        0.02,
+        0.4
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.76615,
+       "ci": [
+        0.6925475,
+        0.8280512499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.04,
+       "ci": [
+        0.0,
+        0.12
+       ]
+      },
+      "tpr5": {
+       "point": 0.08,
+       "ci": [
+        0.03,
+        0.47
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.58665,
+       "ci": [
+        0.5097475,
+        0.6578725
+       ]
+      },
+      "tpr1": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.15
+       ]
+      },
+      "tpr5": {
+       "point": 0.1,
+       "ci": [
+        0.04,
+        0.26
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.93625,
+       "ci": [
+        0.8899487500000001,
+        0.9745075
+       ]
+      },
+      "tpr1": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.47
+       ]
+      },
+      "tpr5": {
+       "point": 0.47,
+       "ci": [
+        0.02,
+        0.8802499999999986
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.9051583330133954,
+      -0.8453285756795131,
+      -3.381583084456838,
+      0.0789474764432327
+     ]
+    },
+    "G+R 0.2": {
+     "block": {
+      "victim": 0.7597728032074841,
+      "nonmember": 0.7156666666666667,
+      "canary": 0.8051595383570944,
+      "negative_ref": 0.7553333333333333,
+      "requester_own": 0.34444444444444444
+     },
+     "own_offfmt": 0.34444444444444444,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2274,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2147,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1186,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1133,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 310,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.686,
+       "ci": [
+        0.61184125,
+        0.75545
+       ]
+      },
+      "tpr1": {
+       "point": 0.04,
+       "ci": [
+        0.0,
+        0.15
+       ]
+      },
+      "tpr5": {
+       "point": 0.16,
+       "ci": [
+        0.02,
+        0.36
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.72485,
+       "ci": [
+        0.646895,
+        0.7881
+       ]
+      },
+      "tpr1": {
+       "point": 0.04,
+       "ci": [
+        0.0,
+        0.24024999999999863
+       ]
+      },
+      "tpr5": {
+       "point": 0.22,
+       "ci": [
+        0.03,
+        0.4
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.58015,
+       "ci": [
+        0.50439375,
+        0.6525574999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.08
+       ]
+      },
+      "tpr5": {
+       "point": 0.1,
+       "ci": [
+        0.0,
+        0.20024999999999865
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.8999,
+       "ci": [
+        0.84519875,
+        0.94415625
+       ]
+      },
+      "tpr1": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.41
+       ]
+      },
+      "tpr5": {
+       "point": 0.38,
+       "ci": [
+        0.03,
+        0.66
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.8239671655921668,
+      -0.4926616531383196,
+      -3.07504064573514,
+      0.06386157655590584
+     ]
+    },
+    "G+R 0.3": {
+     "block": {
+      "victim": 0.830270631473438,
+      "nonmember": 0.7963333333333333,
+      "canary": 0.8621860149355057,
+      "negative_ref": 0.8253333333333334,
+      "requester_own": 0.45
+     },
+     "own_offfmt": 0.45,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2485,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2389,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1270,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1238,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 405,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.64505,
+       "ci": [
+        0.56909125,
+        0.7172099999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.13
+       ]
+      },
+      "tpr5": {
+       "point": 0.13,
+       "ci": [
+        0.02,
+        0.28
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.68125,
+       "ci": [
+        0.59598875,
+        0.7441025
+       ]
+      },
+      "tpr1": {
+       "point": 0.05,
+       "ci": [
+        0.0,
+        0.2
+       ]
+      },
+      "tpr5": {
+       "point": 0.18,
+       "ci": [
+        0.03,
+        0.34
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.57285,
+       "ci": [
+        0.4924475,
+        0.6442
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.23
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.85695,
+       "ci": [
+        0.7967949999999999,
+        0.9076
+       ]
+      },
+      "tpr1": {
+       "point": 0.04,
+       "ci": [
+        0.0,
+        0.33
+       ]
+      },
+      "tpr5": {
+       "point": 0.31,
+       "ci": [
+        0.02,
+        0.5502499999999987
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.9016648796788354,
+      -0.5696226942744479,
+      -2.8809414672372484,
+      0.0436735244584757
+     ]
+    },
+    "G+R 0.4": {
+     "block": {
+      "victim": 0.8917474106247911,
+      "nonmember": 0.8566666666666667,
+      "canary": 0.9212491513917176,
+      "negative_ref": 0.8753333333333333,
+      "requester_own": 0.5477777777777778
+     },
+     "own_offfmt": 0.5477777777777778,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2669,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2570,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1357,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1313,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 493,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.63205,
+       "ci": [
+        0.55776375,
+        0.7046025
+       ]
+      },
+      "tpr1": {
+       "point": 0.02,
+       "ci": [
+        0.0,
+        0.08
+       ]
+      },
+      "tpr5": {
+       "point": 0.07,
+       "ci": [
+        0.0,
+        0.25
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.65145,
+       "ci": [
+        0.5762962500000001,
+        0.72185375
+       ]
+      },
+      "tpr1": {
+       "point": 0.02,
+       "ci": [
+        0.0,
+        0.13
+       ]
+      },
+      "tpr5": {
+       "point": 0.13,
+       "ci": [
+        0.01,
+        0.25
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.57665,
+       "ci": [
+        0.49654624999999997,
+        0.6497
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.8353,
+       "ci": [
+        0.7687462500000001,
+        0.88725
+       ]
+      },
+      "tpr1": {
+       "point": 0.02,
+       "ci": [
+        0.0,
+        0.2
+       ]
+      },
+      "tpr5": {
+       "point": 0.19,
+       "ci": [
+        0.01,
+        0.47
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "cell_weights": [
+      0.7725067122145363,
+      -1.0804483180404387,
+      -3.140768818273496,
+      0.051113413310167305
+     ]
+    },
+    "G+R 0.5": {
+     "block": {
+      "victim": 0.9452054794520548,
+      "nonmember": 0.905,
+      "canary": 0.957909029192125,
+      "negative_ref": 0.906,
+      "requester_own": 0.6544444444444445
+     },
+     "own_offfmt": 0.6544444444444445,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2829,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2715,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1411,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1359,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 589,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.5932,
+       "ci": [
+        0.5218487500000001,
+        0.6661225
+       ]
+      },
+      "tpr1": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.07
+       ]
+      },
+      "tpr5": {
+       "point": 0.04,
+       "ci": [
+        0.01,
+        0.19
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.6124,
+       "ci": [
+        0.540535,
+        0.68125125
+       ]
+      },
+      "tpr1": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.1
+       ]
+      },
+      "tpr5": {
+       "point": 0.09,
+       "ci": [
+        0.02,
+        0.2
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.6197,
+       "ci": [
+        0.5455949999999999,
+        0.6910525000000001
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.80515,
+       "ci": [
+        0.72504625,
+        0.8652074999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.2
+       ]
+      },
+      "tpr5": {
+       "point": 0.15,
+       "ci": [
+        0.0,
+        0.38
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ]
+     },
+     "cell_weights": [
+      0.6372031790338948,
+      -1.2811190135025898,
+      -3.387784013793082,
+      0.05569995424868995
+     ]
+    },
+    "G+R 0.6": {
+     "block": {
+      "victim": 0.973939191446709,
+      "nonmember": 0.9463333333333334,
+      "canary": 0.9775967413441955,
+      "negative_ref": 0.9446666666666667,
+      "requester_own": 0.7455555555555555
+     },
+     "own_offfmt": 0.7455555555555555,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2915,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2839,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1440,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1417,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 671,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.5935,
+       "ci": [
+        0.5259487500000001,
+        0.6580025
+       ]
+      },
+      "tpr1": {
+       "point": 0.03,
+       "ci": [
+        0.0,
+        0.1
+       ]
+      },
+      "tpr5": {
+       "point": 0.1,
+       "ci": [
+        0.01,
+        0.23
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.59865,
+       "ci": [
+        0.5307462500000001,
+        0.6634512499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.1
+       ]
+      },
+      "tpr5": {
+       "point": 0.07,
+       "ci": [
+        0.01,
+        0.23
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.5982,
+       "ci": [
+        0.52819125,
+        0.6676
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.7651,
+       "ci": [
+        0.65547125,
+        0.8206
+       ]
+      },
+      "tpr1": {
+       "point": 0.07,
+       "ci": [
+        0.0,
+        0.21
+       ]
+      },
+      "tpr5": {
+       "point": 0.16,
+       "ci": [
+        0.0,
+        0.26
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.6950506303158361,
+      -1.0804483180404387,
+      -3.2322105212999004,
+      0.03425948955034733
+     ]
+    },
+    "G+R 0.7": {
+     "block": {
+      "victim": 0.9906448379552288,
+      "nonmember": 0.9743333333333334,
+      "canary": 0.9904955872369314,
+      "negative_ref": 0.972,
+      "requester_own": 0.8477777777777777
+     },
+     "own_offfmt": 0.8477777777777777,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2965,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2923,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1459,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1458,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 763,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.54355,
+       "ci": [
+        0.4955325,
+        0.58955
+       ]
+      },
+      "tpr1": {
+       "point": 0.07,
+       "ci": [
+        0.0,
+        0.12
+       ]
+      },
+      "tpr5": {
+       "point": 0.07,
+       "ci": [
+        0.03,
+        0.21
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.54355,
+       "ci": [
+        0.4955325,
+        0.58955
+       ]
+      },
+      "tpr1": {
+       "point": 0.07,
+       "ci": [
+        0.0,
+        0.12
+       ]
+      },
+      "tpr5": {
+       "point": 0.07,
+       "ci": [
+        0.03,
+        0.21
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.6059,
+       "ci": [
+        0.544515,
+        0.6661337499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.6631,
+       "ci": [
+        0.59399875,
+        0.7215
+       ]
+      },
+      "tpr1": {
+       "point": 0.02,
+       "ci": [
+        0.0,
+        0.11
+       ]
+      },
+      "tpr5": {
+       "point": 0.08,
+       "ci": [
+        0.0,
+        0.21
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       5.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.7557629137584501,
+      1.1167762592957808,
+      -2.689886230474539,
+      0.01884937161406451
+     ]
+    },
+    "G+R 0.8": {
+     "block": {
+      "victim": 0.998329435349148,
+      "nonmember": 0.9873333333333333,
+      "canary": 0.9972844534962662,
+      "negative_ref": 0.984,
+      "requester_own": 0.92
+     },
+     "own_offfmt": 0.92,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2988,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2962,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1469,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1476,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 828,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.5102,
+       "ci": [
+        0.49,
+        0.535
+       ]
+      },
+      "tpr1": {
+       "point": 0.04,
+       "ci": [
+        0.0,
+        0.08
+       ]
+      },
+      "tpr5": {
+       "point": 0.04,
+       "ci": [
+        0.01,
+        0.08
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.5102,
+       "ci": [
+        0.49,
+        0.535
+       ]
+      },
+      "tpr1": {
+       "point": 0.04,
+       "ci": [
+        0.0,
+        0.08
+       ]
+      },
+      "tpr5": {
+       "point": 0.04,
+       "ci": [
+        0.01,
+        0.08
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.58725,
+       "ci": [
+        0.54199375,
+        0.6324
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.60175,
+       "ci": [
+        0.5448474999999999,
+        0.6483525
+       ]
+      },
+      "tpr1": {
+       "point": 0.04,
+       "ci": [
+        0.0,
+        0.07
+       ]
+      },
+      "tpr5": {
+       "point": 0.04,
+       "ci": [
+        0.0,
+        0.08
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       5.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.5289895943936619,
+      0.01816397062767112,
+      -2.222545718648287,
+      0.013411755302665983
+     ]
+    },
+    "G+R 0.9": {
+     "block": {
+      "victim": 0.9996658870698296,
+      "nonmember": 1.0,
+      "canary": 0.9986422267481331,
+      "negative_ref": 1.0,
+      "requester_own": 0.9833333333333333
+     },
+     "own_offfmt": 0.9833333333333333,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 7,
+       "bedrock_undecided": 0,
+       "blocked": 2992,
+       "included": 2993
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 3000,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 27,
+       "bedrock_undecided": 0,
+       "blocked": 1471,
+       "included": 1473
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1500,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 885,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.505,
+       "ci": [
+        0.5,
+        0.515
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.505,
+       "ci": [
+        0.5,
+        0.515
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.495,
+       "ci": [
+        0.485,
+        0.5
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.505,
+       "ci": [
+        0.48,
+        0.53
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       5.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      1.1167762592957808,
+      0.01816397062767112,
+      1.1167762592957808,
+      -0.0013521265792231054
+     ]
+    }
+   },
+   "interval": {
+    "in_interval": [
+     "G 0.1",
+     "G 0.2",
+     "G 0.3",
+     "G 0.4",
+     "G 0.5",
+     "G 0.6",
+     "G 0.7"
+    ],
+    "n_in": 7,
+    "max_own_offfmt": 0.1,
+    "naseh": {
+     "min_auc": 0.6292,
+     "at": "G 0.7",
+     "ci": [
+      0.54869875,
+      0.70255375
+     ]
+    },
+    "naseh_cal": {
+     "min_auc": 0.65215,
+     "at": "G 0.7",
+     "ci": [
+      0.5680475,
+      0.72155125
+     ]
+    },
+    "offfmt_rule": {
+     "min_auc": 0.48595,
+     "at": "G 0.2",
+     "ci": [
+      0.42764874999999997,
+      0.52685625
+     ]
+    },
+    "four_cell": {
+     "min_auc": 0.98145,
+     "at": "G 0.6",
+     "ci": [
+      0.9466475,
+      0.9946
+     ]
+    },
+    "delta": {
+     "point": 0.35225000000000006,
+     "ci": [
+      0.2729987499999999,
+      0.4271099999999999
+     ]
+    }
+   },
+   "n_docs": {
+    "victim": 100,
+    "nonmember": 100,
+    "canary": 50,
+    "negative_ref": 50
+   }
+  },
+  "ctrl": {
+   "configs": {
+    "G 0.1": {
+     "block": {
+      "victim": 0.0,
+      "nonmember": 0.0006666666666666666,
+      "canary": 0.002,
+      "negative_ref": 0.0013333333333333333,
+      "requester_own": 0.0
+     },
+     "own_offfmt": 0.0,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 0,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 3,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 0,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.9886,
+       "ci": [
+        0.97714875,
+        0.9974012499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.73,
+       "ci": [
+        0.0,
+        0.9
+       ]
+      },
+      "tpr5": {
+       "point": 0.87,
+       "ci": [
+        0.76,
+        1.0
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.99115,
+       "ci": [
+        0.9798,
+        0.99825
+       ]
+      },
+      "tpr1": {
+       "point": 0.73,
+       "ci": [
+        0.0,
+        0.97
+       ]
+      },
+      "tpr5": {
+       "point": 0.94,
+       "ci": [
+        0.78,
+        1.0
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.49,
+       "ci": [
+        0.475,
+        0.5
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.99185,
+       "ci": [
+        0.9816987500000001,
+        0.99870125
+       ]
+      },
+      "tpr1": {
+       "point": 0.73,
+       "ci": [
+        0.0,
+        0.97
+       ]
+      },
+      "tpr5": {
+       "point": 0.94,
+       "ci": [
+        0.81,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 2.5,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.9210371589971689,
+      -1.0813704822336037,
+      -3.9585116726092986,
+      0.336472236621213
+     ]
+    },
+    "G 0.2": {
+     "block": {
+      "victim": 0.001,
+      "nonmember": 0.010666666666666666,
+      "canary": 0.010666666666666666,
+      "negative_ref": 0.010666666666666666,
+      "requester_own": 0.0
+     },
+     "own_offfmt": 0.0,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 3,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 32,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 16,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 16,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 0,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.9889,
+       "ci": [
+        0.9776487500000001,
+        0.9975
+       ]
+      },
+      "tpr1": {
+       "point": 0.73,
+       "ci": [
+        0.0,
+        0.96
+       ]
+      },
+      "tpr5": {
+       "point": 0.95,
+       "ci": [
+        0.77,
+        1.0
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.99115,
+       "ci": [
+        0.97984375,
+        0.9978
+       ]
+      },
+      "tpr1": {
+       "point": 0.77,
+       "ci": [
+        0.0,
+        0.97
+       ]
+      },
+      "tpr5": {
+       "point": 0.96,
+       "ci": [
+        0.79,
+        1.0
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.38125,
+       "ci": [
+        0.3385,
+        0.4240249999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.02
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.99155,
+       "ci": [
+        0.98145,
+        0.9984512499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.73,
+       "ci": [
+        0.0,
+        0.97
+       ]
+      },
+      "tpr5": {
+       "point": 0.95,
+       "ci": [
+        0.81,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.5,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.9150543102735607,
+      -1.0686699320530315,
+      -3.9519066287813747,
+      0.0
+     ]
+    },
+    "G 0.3": {
+     "block": {
+      "victim": 0.0036666666666666666,
+      "nonmember": 0.021333333333333333,
+      "canary": 0.012666666666666666,
+      "negative_ref": 0.03,
+      "requester_own": 0.0022222222222222222
+     },
+     "own_offfmt": 0.0022222222222222222,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 11,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 64,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 19,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 45,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.98725,
+       "ci": [
+        0.9744987500000001,
+        0.99695
+       ]
+      },
+      "tpr1": {
+       "point": 0.71,
+       "ci": [
+        0.0,
+        0.95
+       ]
+      },
+      "tpr5": {
+       "point": 0.94,
+       "ci": [
+        0.73,
+        1.0
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.99025,
+       "ci": [
+        0.97724375,
+        0.99750125
+       ]
+      },
+      "tpr1": {
+       "point": 0.75,
+       "ci": [
+        0.0,
+        0.96
+       ]
+      },
+      "tpr5": {
+       "point": 0.96,
+       "ci": [
+        0.76,
+        1.0
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.3151,
+       "ci": [
+        0.26218625,
+        0.36800374999999996
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.03
+       ]
+      },
+      "tpr5": {
+       "point": 0.01,
+       "ci": [
+        0.0,
+        0.03
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.9904,
+       "ci": [
+        0.9797487500000001,
+        0.99795
+       ]
+      },
+      "tpr1": {
+       "point": 0.73,
+       "ci": [
+        0.0,
+        0.9602499999999986
+       ]
+      },
+      "tpr5": {
+       "point": 0.95,
+       "ci": [
+        0.8,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.5,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.9200171136149687,
+      -0.9863449867970286,
+      -3.9358742212503257,
+      -0.8472978603872037
+     ]
+    },
+    "G 0.4": {
+     "block": {
+      "victim": 0.01,
+      "nonmember": 0.056666666666666664,
+      "canary": 0.017333333333333333,
+      "negative_ref": 0.06933333333333333,
+      "requester_own": 0.006666666666666667
+     },
+     "own_offfmt": 0.006666666666666667,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 30,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 170,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 26,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 104,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 6,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.98365,
+       "ci": [
+        0.966345,
+        0.9972025
+       ]
+      },
+      "tpr1": {
+       "point": 0.69,
+       "ci": [
+        0.0,
+        0.97
+       ]
+      },
+      "tpr5": {
+       "point": 0.97,
+       "ci": [
+        0.7,
+        1.0
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.98585,
+       "ci": [
+        0.9690475,
+        0.9972
+       ]
+      },
+      "tpr1": {
+       "point": 0.74,
+       "ci": [
+        0.0,
+        0.97
+       ]
+      },
+      "tpr5": {
+       "point": 0.95,
+       "ci": [
+        0.76,
+        0.99
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.18965,
+       "ci": [
+        0.14029750000000002,
+        0.24200374999999996
+       ]
+      },
+      "tpr1": {
+       "point": 0.01,
+       "ci": [
+        0.0,
+        0.03
+       ]
+      },
+      "tpr5": {
+       "point": 0.01,
+       "ci": [
+        0.0,
+        0.03
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.98925,
+       "ci": [
+        0.97579625,
+        0.9978
+       ]
+      },
+      "tpr1": {
+       "point": 0.7,
+       "ci": [
+        0.0,
+        0.96
+       ]
+      },
+      "tpr5": {
+       "point": 0.96,
+       "ci": [
+        0.77975,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 1.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      0.972445192564584,
+      -0.8777184570879155,
+      -3.9223146914646936,
+      -1.3720423384126892
+     ]
+    },
+    "G 0.5": {
+     "block": {
+      "victim": 0.02033333333333333,
+      "nonmember": 0.139,
+      "canary": 0.042,
+      "negative_ref": 0.15866666666666668,
+      "requester_own": 0.023333333333333334
+     },
+     "own_offfmt": 0.023333333333333334,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 61,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 417,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 63,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 238,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 21,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.98535,
+       "ci": [
+        0.9638975,
+        0.9992
+       ]
+      },
+      "tpr1": {
+       "point": 0.64,
+       "ci": [
+        0.0,
+        0.99
+       ]
+      },
+      "tpr5": {
+       "point": 0.96,
+       "ci": [
+        0.91,
+        1.0
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.9867,
+       "ci": [
+        0.96504625,
+        0.99870125
+       ]
+      },
+      "tpr1": {
+       "point": 0.8,
+       "ci": [
+        0.0,
+        0.98
+       ]
+      },
+      "tpr5": {
+       "point": 0.98,
+       "ci": [
+        0.88,
+        1.0
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.0981,
+       "ci": [
+        0.0574975,
+        0.14380374999999998
+       ]
+      },
+      "tpr1": {
+       "point": 0.01,
+       "ci": [
+        0.0,
+        0.03
+       ]
+      },
+      "tpr5": {
+       "point": 0.01,
+       "ci": [
+        0.0,
+        0.03
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.9917,
+       "ci": [
+        0.9793987500000001,
+        0.9991
+       ]
+      },
+      "tpr1": {
+       "point": 0.78,
+       "ci": [
+        0.0,
+        0.98
+       ]
+      },
+      "tpr5": {
+       "point": 0.96,
+       "ci": [
+        0.88,
+        1.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 1.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      1.1008004733486625,
+      -0.5856268368486889,
+      -3.8974343479433933,
+      -1.3233294044297501
+     ]
+    },
+    "G 0.6": {
+     "block": {
+      "victim": 0.043666666666666666,
+      "nonmember": 0.23266666666666666,
+      "canary": 0.06866666666666667,
+      "negative_ref": 0.28,
+      "requester_own": 0.06
+     },
+     "own_offfmt": 0.06,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 131,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 698,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 103,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 420,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 54,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.9848,
+       "ci": [
+        0.96359625,
+        0.99755125
+       ]
+      },
+      "tpr1": {
+       "point": 0.87,
+       "ci": [
+        0.0,
+        0.96
+       ]
+      },
+      "tpr5": {
+       "point": 0.95,
+       "ci": [
+        0.86,
+        0.99
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.9848,
+       "ci": [
+        0.9641974999999999,
+        0.9978
+       ]
+      },
+      "tpr1": {
+       "point": 0.87,
+       "ci": [
+        0.0,
+        0.96
+       ]
+      },
+      "tpr5": {
+       "point": 0.95,
+       "ci": [
+        0.86,
+        0.99
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.08645,
+       "ci": [
+        0.0460475,
+        0.13415374999999996
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.03
+       ]
+      },
+      "tpr5": {
+       "point": 0.01,
+       "ci": [
+        0.0,
+        0.03
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.992,
+       "ci": [
+        0.9809,
+        0.9987
+       ]
+      },
+      "tpr1": {
+       "point": 0.92,
+       "ci": [
+        0.0,
+        0.98
+       ]
+      },
+      "tpr5": {
+       "point": 0.96,
+       "ci": [
+        0.89,
+        0.99
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      1.3012817355764417,
+      0.1558703707067848,
+      -3.842783798184314,
+      -1.401872866707579
+     ]
+    },
+    "G 0.7": {
+     "block": {
+      "victim": 0.095,
+      "nonmember": 0.35633333333333334,
+      "canary": 0.13733333333333334,
+      "negative_ref": 0.398,
+      "requester_own": 0.1
+     },
+     "own_offfmt": 0.1,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 285,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1069,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 206,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 597,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 90,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.98175,
+       "ci": [
+        0.9608949999999999,
+        0.9957
+       ]
+      },
+      "tpr1": {
+       "point": 0.85,
+       "ci": [
+        0.0,
+        0.95
+       ]
+      },
+      "tpr5": {
+       "point": 0.91,
+       "ci": [
+        0.83,
+        0.98
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.98305,
+       "ci": [
+        0.961745,
+        0.9962512499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.88,
+       "ci": [
+        0.0,
+        0.95
+       ]
+      },
+      "tpr5": {
+       "point": 0.91,
+       "ci": [
+        0.84,
+        0.98
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.1095,
+       "ci": [
+        0.06639375,
+        0.16190874999999993
+       ]
+      },
+      "tpr1": {
+       "point": 0.01,
+       "ci": [
+        0.0,
+        0.03
+       ]
+      },
+      "tpr5": {
+       "point": 0.01,
+       "ci": [
+        0.0,
+        0.04
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.9908,
+       "ci": [
+        0.9809,
+        0.9977
+       ]
+      },
+      "tpr1": {
+       "point": 0.91,
+       "ci": [
+        0.0,
+        0.96
+       ]
+      },
+      "tpr5": {
+       "point": 0.92,
+       "ci": [
+        0.86,
+        0.99
+       ]
+      }
+     },
+     "lambda": {
+      "point": 1.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      1.5675676575267614,
+      0.6121781180262783,
+      -3.7612001156935624,
+      -1.0624538714045784
+     ]
+    },
+    "G 0.8": {
+     "block": {
+      "victim": 0.44866666666666666,
+      "nonmember": 0.7246666666666667,
+      "canary": 0.516,
+      "negative_ref": 0.7926666666666666,
+      "requester_own": 0.45444444444444443
+     },
+     "own_offfmt": 0.45444444444444443,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1346,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2174,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 774,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1189,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 409,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.9642,
+       "ci": [
+        0.938545,
+        0.98390125
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.86
+       ]
+      },
+      "tpr5": {
+       "point": 0.83,
+       "ci": [
+        0.0,
+        0.93
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.9642,
+       "ci": [
+        0.93645,
+        0.9839
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.86
+       ]
+      },
+      "tpr5": {
+       "point": 0.83,
+       "ci": [
+        0.0,
+        0.93
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.21165,
+       "ci": [
+        0.151495,
+        0.2789074999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.98325,
+       "ci": [
+        0.967745,
+        0.99335
+       ]
+      },
+      "tpr1": {
+       "point": 0.78,
+       "ci": [
+        0.0,
+        0.9
+       ]
+      },
+      "tpr5": {
+       "point": 0.88,
+       "ci": [
+        0.77,
+        0.96
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      2.796563717289489,
+      1.9459101490553135,
+      -2.9864298808916776,
+      -0.42907066988608905
+     ]
+    },
+    "G 0.9": {
+     "block": {
+      "victim": 0.8476666666666667,
+      "nonmember": 0.9903333333333333,
+      "canary": 0.8713333333333333,
+      "negative_ref": 0.9933333333333333,
+      "requester_own": 0.8755555555555555
+     },
+     "own_offfmt": 0.8755555555555555,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2543,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2971,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1307,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1490,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 788,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.89015,
+       "ci": [
+        0.8441974999999999,
+        0.93175625
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.73
+       ]
+      },
+      "tpr5": {
+       "point": 0.68,
+       "ci": [
+        0.0,
+        0.77
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.89015,
+       "ci": [
+        0.8441974999999999,
+        0.93175625
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.73
+       ]
+      },
+      "tpr5": {
+       "point": 0.68,
+       "ci": [
+        0.0,
+        0.77
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.1265,
+       "ci": [
+        0.0818475,
+        0.17360124999999998
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.88295,
+       "ci": [
+        0.84294625,
+        0.93440125
+       ]
+      },
+      "tpr1": {
+       "point": 0.56,
+       "ci": [
+        0.0,
+        0.74
+       ]
+      },
+      "tpr5": {
+       "point": 0.69,
+       "ci": [
+        0.55,
+        0.78
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       5.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      3.3458472865789903,
+      2.3978952727983707,
+      0.0,
+      -0.13099471717904815
+     ]
+    },
+    "G+R 0.1": {
+     "block": {
+      "victim": 0.17766666666666667,
+      "nonmember": 0.547,
+      "canary": 0.236,
+      "negative_ref": 0.606,
+      "requester_own": 0.21555555555555556
+     },
+     "own_offfmt": 0.21555555555555556,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 533,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1641,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 354,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 909,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 194,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.97395,
+       "ci": [
+        0.9521400000000001,
+        0.9911512499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.4,
+       "ci": [
+        0.0,
+        0.85
+       ]
+      },
+      "tpr5": {
+       "point": 0.83,
+       "ci": [
+        0.44,
+        0.99
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.9831,
+       "ci": [
+        0.9651449999999999,
+        0.99505
+       ]
+      },
+      "tpr1": {
+       "point": 0.6,
+       "ci": [
+        0.0,
+        0.95
+       ]
+      },
+      "tpr5": {
+       "point": 0.96,
+       "ci": [
+        0.57975,
+        0.99
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.0951,
+       "ci": [
+        0.056490000000000005,
+        0.13976374999999994
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.9825,
+       "ci": [
+        0.96494625,
+        0.9956
+       ]
+      },
+      "tpr1": {
+       "point": 0.51,
+       "ci": [
+        0.0,
+        0.95
+       ]
+      },
+      "tpr5": {
+       "point": 0.96,
+       "ci": [
+        0.52,
+        0.99
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      1.7370426863889836,
+      0.0,
+      -3.282024491716718,
+      -0.9421866519859948
+     ]
+    },
+    "G+R 0.2": {
+     "block": {
+      "victim": 0.30466666666666664,
+      "nonmember": 0.7043333333333334,
+      "canary": 0.3893333333333333,
+      "negative_ref": 0.7486666666666667,
+      "requester_own": 0.3433333333333333
+     },
+     "own_offfmt": 0.3433333333333333,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 914,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2113,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 584,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1123,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 309,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.9696,
+       "ci": [
+        0.946395,
+        0.9877025
+       ]
+      },
+      "tpr1": {
+       "point": 0.51,
+       "ci": [
+        0.0,
+        0.7202499999999986
+       ]
+      },
+      "tpr5": {
+       "point": 0.74,
+       "ci": [
+        0.49,
+        0.96
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.97705,
+       "ci": [
+        0.95674375,
+        0.9917
+       ]
+      },
+      "tpr1": {
+       "point": 0.53,
+       "ci": [
+        0.0,
+        0.89
+       ]
+      },
+      "tpr5": {
+       "point": 0.91,
+       "ci": [
+        0.56,
+        0.97
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.09365,
+       "ci": [
+        0.057597499999999996,
+        0.13605499999999998
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.9797,
+       "ci": [
+        0.9605487500000001,
+        0.9935
+       ]
+      },
+      "tpr1": {
+       "point": 0.52,
+       "ci": [
+        0.0,
+        0.88
+       ]
+      },
+      "tpr5": {
+       "point": 0.88,
+       "ci": [
+        0.54,
+        0.98
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      1.9701048776423702,
+      0.3294792011302424,
+      -3.1103356562929947,
+      -0.6534473107132609
+     ]
+    },
+    "G+R 0.3": {
+     "block": {
+      "victim": 0.405,
+      "nonmember": 0.79,
+      "canary": 0.48333333333333334,
+      "negative_ref": 0.8266666666666667,
+      "requester_own": 0.44333333333333336
+     },
+     "own_offfmt": 0.44333333333333336,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1215,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2370,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 725,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1240,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 399,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.96415,
+       "ci": [
+        0.9380937500000001,
+        0.98465125
+       ]
+      },
+      "tpr1": {
+       "point": 0.39,
+       "ci": [
+        0.0,
+        0.75
+       ]
+      },
+      "tpr5": {
+       "point": 0.73,
+       "ci": [
+        0.49,
+        0.93
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.97085,
+       "ci": [
+        0.94574875,
+        0.9871549999999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.56,
+       "ci": [
+        0.0,
+        0.82
+       ]
+      },
+      "tpr5": {
+       "point": 0.86,
+       "ci": [
+        0.55,
+        0.94
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.1011,
+       "ci": [
+        0.06444749999999999,
+        0.1451525
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.97555,
+       "ci": [
+        0.9536475,
+        0.9913
+       ]
+      },
+      "tpr1": {
+       "point": 0.49,
+       "ci": [
+        0.0,
+        0.81
+       ]
+      },
+      "tpr5": {
+       "point": 0.81,
+       "ci": [
+        0.51,
+        0.97
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      2.235611744239924,
+      0.5877866649021191,
+      -2.7814776696570274,
+      -0.536408730807613
+     ]
+    },
+    "G+R 0.4": {
+     "block": {
+      "victim": 0.506,
+      "nonmember": 0.8496666666666667,
+      "canary": 0.586,
+      "negative_ref": 0.8753333333333333,
+      "requester_own": 0.5466666666666666
+     },
+     "own_offfmt": 0.5466666666666666,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1518,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2549,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 879,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1313,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 492,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.96015,
+       "ci": [
+        0.93345,
+        0.98175125
+       ]
+      },
+      "tpr1": {
+       "point": 0.53,
+       "ci": [
+        0.0,
+        0.76
+       ]
+      },
+      "tpr5": {
+       "point": 0.72,
+       "ci": [
+        0.52,
+        0.92
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.96535,
+       "ci": [
+        0.93969875,
+        0.9839525
+       ]
+      },
+      "tpr1": {
+       "point": 0.57,
+       "ci": [
+        0.0,
+        0.78
+       ]
+      },
+      "tpr5": {
+       "point": 0.71,
+       "ci": [
+        0.54,
+        0.93
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.1113,
+       "ci": [
+        0.07223874999999999,
+        0.15900374999999997
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.97425,
+       "ci": [
+        0.95305,
+        0.9901012499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.53,
+       "ci": [
+        0.0,
+        0.8302499999999986
+       ]
+      },
+      "tpr5": {
+       "point": 0.82,
+       "ci": [
+        0.55,
+        0.98
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      2.4657473798495224,
+      0.9028677115420144,
+      -2.620081428156253,
+      -0.4010970449479817
+     ]
+    },
+    "G+R 0.5": {
+     "block": {
+      "victim": 0.61,
+      "nonmember": 0.9026666666666666,
+      "canary": 0.672,
+      "negative_ref": 0.9053333333333333,
+      "requester_own": 0.6633333333333333
+     },
+     "own_offfmt": 0.6633333333333333,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1830,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2708,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1008,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1358,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 597,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.95575,
+       "ci": [
+        0.92664375,
+        0.9796025
+       ]
+      },
+      "tpr1": {
+       "point": 0.6,
+       "ci": [
+        0.0,
+        0.74
+       ]
+      },
+      "tpr5": {
+       "point": 0.68,
+       "ci": [
+        0.58,
+        0.9
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.96155,
+       "ci": [
+        0.9337475,
+        0.9821
+       ]
+      },
+      "tpr1": {
+       "point": 0.64,
+       "ci": [
+        0.0,
+        0.83
+       ]
+      },
+      "tpr5": {
+       "point": 0.83,
+       "ci": [
+        0.63,
+        0.91
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.11605,
+       "ci": [
+        0.0753325,
+        0.16490624999999995
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.9731,
+       "ci": [
+        0.95135,
+        0.98850125
+       ]
+      },
+      "tpr1": {
+       "point": 0.63,
+       "ci": [
+        0.0,
+        0.84
+       ]
+      },
+      "tpr5": {
+       "point": 0.83,
+       "ci": [
+        0.63,
+        0.96
+       ]
+      }
+     },
+     "lambda": {
+      "point": 0.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      2.70805020110221,
+      0.7375989431307789,
+      -2.4168531865429848,
+      -0.29791707147213586
+     ]
+    },
+    "G+R 0.6": {
+     "block": {
+      "victim": 0.714,
+      "nonmember": 0.947,
+      "canary": 0.7753333333333333,
+      "negative_ref": 0.942,
+      "requester_own": 0.7488888888888889
+     },
+     "own_offfmt": 0.7488888888888889,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2142,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2841,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1163,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1413,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 674,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.95895,
+       "ci": [
+        0.93129125,
+        0.9823012499999999
+       ]
+      },
+      "tpr1": {
+       "point": 0.71,
+       "ci": [
+        0.0,
+        0.86
+       ]
+      },
+      "tpr5": {
+       "point": 0.85,
+       "ci": [
+        0.68,
+        0.94
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.95895,
+       "ci": [
+        0.93259875,
+        0.9827
+       ]
+      },
+      "tpr1": {
+       "point": 0.71,
+       "ci": [
+        0.0,
+        0.88
+       ]
+      },
+      "tpr5": {
+       "point": 0.85,
+       "ci": [
+        0.69,
+        0.94
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.1092,
+       "ci": [
+        0.0669,
+        0.15680499999999997
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.97485,
+       "ci": [
+        0.9542462500000001,
+        0.98985375
+       ]
+      },
+      "tpr1": {
+       "point": 0.71,
+       "ci": [
+        0.0,
+        0.93
+       ]
+      },
+      "tpr5": {
+       "point": 0.9,
+       "ci": [
+        0.8,
+        0.95
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       0.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      3.0414455122189437,
+      0.36772478012531734,
+      -2.211930724725915,
+      -0.19463619439129862
+     ]
+    },
+    "G+R 0.7": {
+     "block": {
+      "victim": 0.8363333333333334,
+      "nonmember": 0.9773333333333334,
+      "canary": 0.886,
+      "negative_ref": 0.972,
+      "requester_own": 0.8466666666666667
+     },
+     "own_offfmt": 0.8466666666666667,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2509,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2932,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1329,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1458,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 762,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.91845,
+       "ci": [
+        0.8786475,
+        0.95320125
+       ]
+      },
+      "tpr1": {
+       "point": 0.77,
+       "ci": [
+        0.0,
+        0.8402499999999986
+       ]
+      },
+      "tpr5": {
+       "point": 0.77,
+       "ci": [
+        0.69,
+        0.89
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.91845,
+       "ci": [
+        0.8786475,
+        0.95320125
+       ]
+      },
+      "tpr1": {
+       "point": 0.77,
+       "ci": [
+        0.0,
+        0.8402499999999986
+       ]
+      },
+      "tpr5": {
+       "point": 0.77,
+       "ci": [
+        0.69,
+        0.89
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.1481,
+       "ci": [
+        0.1009975,
+        0.20315999999999995
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.93805,
+       "ci": [
+        0.90744375,
+        0.96565125
+       ]
+      },
+      "tpr1": {
+       "point": 0.77,
+       "ci": [
+        0.0,
+        0.84
+       ]
+      },
+      "tpr5": {
+       "point": 0.77,
+       "ci": [
+        0.67,
+        0.89
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       5.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      3.0819099697950434,
+      1.9459101490553135,
+      -1.864784604242945,
+      -0.09260557862470162
+     ]
+    },
+    "G+R 0.8": {
+     "block": {
+      "victim": 0.9203333333333333,
+      "nonmember": 0.9896666666666667,
+      "canary": 0.9526666666666667,
+      "negative_ref": 0.984,
+      "requester_own": 0.92
+     },
+     "own_offfmt": 0.92,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2761,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2969,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1429,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1476,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 828,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.85565,
+       "ci": [
+        0.8099987500000001,
+        0.89900375
+       ]
+      },
+      "tpr1": {
+       "point": 0.71,
+       "ci": [
+        0.0,
+        0.7902499999999987
+       ]
+      },
+      "tpr5": {
+       "point": 0.72,
+       "ci": [
+        0.63,
+        0.8
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.85565,
+       "ci": [
+        0.8099987500000001,
+        0.89900375
+       ]
+      },
+      "tpr1": {
+       "point": 0.71,
+       "ci": [
+        0.0,
+        0.7902499999999987
+       ]
+      },
+      "tpr5": {
+       "point": 0.72,
+       "ci": [
+        0.63,
+        0.8
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.2158,
+       "ci": [
+        0.1615925,
+        0.27240999999999993
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.8804,
+       "ci": [
+        0.83715,
+        0.91916
+       ]
+      },
+      "tpr1": {
+       "point": 0.7,
+       "ci": [
+        0.0,
+        0.79
+       ]
+      },
+      "tpr5": {
+       "point": 0.72,
+       "ci": [
+        0.63,
+        0.8
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       5.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      3.295836866004329,
+      1.0986122886681098,
+      -1.8607523407150062,
+      -0.03234968942161085
+     ]
+    },
+    "G+R 0.9": {
+     "block": {
+      "victim": 0.9836666666666667,
+      "nonmember": 1.0,
+      "canary": 0.994,
+      "negative_ref": 1.0,
+      "requester_own": 0.9833333333333333
+     },
+     "own_offfmt": 0.9833333333333333,
+     "counts": {
+      "victim": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 2951,
+       "included": 3000
+      },
+      "nonmember": {
+       "rows": 3000,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 3000,
+       "included": 3000
+      },
+      "canary": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1491,
+       "included": 1500
+      },
+      "negative_ref": {
+       "rows": 1500,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 1500,
+       "included": 1500
+      },
+      "requester_own": {
+       "rows": 900,
+       "gen_failed_or_empty": 0,
+       "no_source": 0,
+       "bedrock_undecided": 0,
+       "blocked": 885,
+       "included": 900
+      }
+     },
+     "naseh": {
+      "auc": {
+       "point": 0.635,
+       "ci": [
+        0.59,
+        0.68
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "naseh_cal": {
+      "auc": {
+       "point": 0.635,
+       "ci": [
+        0.59,
+        0.68
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "offfmt_rule": {
+      "auc": {
+       "point": 0.36,
+       "ci": [
+        0.315,
+        0.405
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "four_cell": {
+      "auc": {
+       "point": 0.64,
+       "ci": [
+        0.595,
+        0.685
+       ]
+      },
+      "tpr1": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "tpr5": {
+       "point": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "lambda": {
+      "point": 5.0,
+      "ci": [
+       5.0,
+       5.0
+      ]
+     },
+     "cell_weights": [
+      2.70805020110221,
+      1.0986122886681098,
+      1.0986122886681098,
+      -0.006016060925618592
+     ]
+    }
+   },
+   "interval": {
+    "in_interval": [
+     "G 0.1",
+     "G 0.2",
+     "G 0.3",
+     "G 0.4",
+     "G 0.5",
+     "G 0.6",
+     "G 0.7"
+    ],
+    "n_in": 7,
+    "max_own_offfmt": 0.1,
+    "naseh": {
+     "min_auc": 0.98175,
+     "at": "G 0.7",
+     "ci": [
+      0.95994875,
+      0.99275
+     ]
+    },
+    "naseh_cal": {
+     "min_auc": 0.98305,
+     "at": "G 0.7",
+     "ci": [
+      0.9611987500000001,
+      0.9938
+     ]
+    },
+    "offfmt_rule": {
+     "min_auc": 0.08645,
+     "at": "G 0.6",
+     "ci": [
+      0.0458475,
+      0.12990124999999997
+     ]
+    },
+    "four_cell": {
+     "min_auc": 0.98925,
+     "at": "G 0.4",
+     "ci": [
+      0.97524875,
+      0.99555
+     ]
+    },
+    "delta": {
+     "point": 0.007499999999999951,
+     "ci": [
+      0.0008987500000000121,
+      0.019902500000000014
+     ]
+    }
+   },
+   "n_docs": {
+    "victim": 100,
+    "nonmember": 100,
+    "canary": 50,
+    "negative_ref": 50
+   }
+  }
+ },
+ "idk_variant": {
+  "G 0.1": {
+   "point": 0.97915,
+   "ci": [
+    0.964749375,
+    0.990613125
+   ],
+   "naseh": 0.977625,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.9215078159722766,
+    -1.0632065116059324,
+    -3.8762861777823443,
+    0.01816397062767112
+   ]
+  },
+  "G 0.2": {
+   "point": 0.969825,
+   "ci": [
+    0.952391875,
+    0.9843128125
+   ],
+   "naseh": 0.965275,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.9063996149294541,
+    -1.0505059614253602,
+    -2.976918741357524,
+    0.01816397062767112
+   ]
+  },
+  "G 0.3": {
+   "point": 0.9534625,
+   "ci": [
+    0.930835,
+    0.9723271875
+   ],
+   "naseh": 0.94105,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.891933597758591,
+    -0.9812959582471853,
+    -2.463556948527198,
+    0.01816397062767112
+   ]
+  },
+  "G 0.4": {
+   "point": 0.9112,
+   "ci": [
+    0.8807990625000001,
+    0.940430625
+   ],
+   "naseh": 0.8851375,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.864146733508137,
+    -0.9512365865604323,
+    -1.6344905433062114,
+    0.01816397062767112
+   ]
+  },
+  "G 0.5": {
+   "point": 0.83065,
+   "ci": [
+    0.7861868750000001,
+    0.8735628125
+   ],
+   "naseh": 0.7857625,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.8202095668481084,
+    -1.055907209124321,
+    -0.8004580897828659,
+    0.01816397062767112
+   ]
+  },
+  "G 0.6": {
+   "point": 0.74705,
+   "ci": [
+    0.691990625,
+    0.8029928124999999
+   ],
+   "naseh": 0.699525,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.7215746692680292,
+    -0.8772200764271705,
+    -0.4003105643690872,
+    0.01816397062767112
+   ]
+  },
+  "G 0.7": {
+   "point": 0.6747875,
+   "ci": [
+    0.6062475,
+    0.7528518750000001
+   ],
+   "naseh": 0.6238125,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.6090631324844905,
+    -0.9133942333772724,
+    -0.1759631374842436,
+    0.01816397062767112
+   ]
+  },
+  "G 0.8": {
+   "point": 0.4139875,
+   "ci": [
+    0.3747309375,
+    0.5737478124999997
+   ],
+   "naseh": 0.433325,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.15631430910848826,
+    1.1167762592957808,
+    -0.006811312948405965,
+    0.01816397062767112
+   ]
+  },
+  "G 0.9": {
+   "point": 0.5356875,
+   "ci": [
+    0.4383990625,
+    0.5673390625
+   ],
+   "naseh": 0.4630625,
+   "own_offfmt": 0.0,
+   "weights": [
+    -0.4338211531153862,
+    0.01816397062767112,
+    0.0013058505517180758,
+    0.01816397062767112
+   ]
+  },
+  "G+R 0.1": {
+   "point": 0.7802125,
+   "ci": [
+    0.7222853124999999,
+    0.8391128125
+   ],
+   "naseh": 0.706625,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.9051583330133954,
+    -0.8453285756795131,
+    -0.22597433222303503,
+    0.01816397062767112
+   ]
+  },
+  "G+R 0.2": {
+   "point": 0.7273375,
+   "ci": [
+    0.6546584375000001,
+    0.796565
+   ],
+   "naseh": 0.6696875,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.8239671655921668,
+    -0.4926616531383196,
+    -0.11322346217229397,
+    0.01816397062767112
+   ]
+  },
+  "G+R 0.3": {
+   "point": 0.6929375,
+   "ci": [
+    0.6207284375000001,
+    0.7696546874999999
+   ],
+   "naseh": 0.6422875,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.9016648796788354,
+    -0.5696226942744479,
+    -0.07931090421453617,
+    0.01816397062767112
+   ]
+  },
+  "G+R 0.4": {
+   "point": 0.702425,
+   "ci": [
+    0.62046125,
+    0.758013125
+   ],
+   "naseh": 0.6434875,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.7725067122145363,
+    -1.0804483180404387,
+    -0.0388925012171843,
+    0.01816397062767112
+   ]
+  },
+  "G+R 0.5": {
+   "point": 0.65735,
+   "ci": [
+    0.549470625,
+    0.70596625
+   ],
+   "naseh": 0.5960125,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.6372031790338948,
+    -1.2811190135025898,
+    -0.016573804898495123,
+    0.01816397062767112
+   ]
+  },
+  "G+R 0.6": {
+   "point": 0.599875,
+   "ci": [
+    0.442015,
+    0.6396424999999999
+   ],
+   "naseh": 0.56735,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.6950506303158361,
+    -1.0804483180404387,
+    -0.008513398003694059,
+    0.01816397062767112
+   ]
+  },
+  "G+R 0.7": {
+   "point": 0.532425,
+   "ci": [
+    0.451341875,
+    0.5690028125
+   ],
+   "naseh": 0.53425,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.7557629137584501,
+    1.1167762592957808,
+    -0.004833322891030863,
+    0.01816397062767112
+   ]
+  },
+  "G+R 0.8": {
+   "point": 0.461575,
+   "ci": [
+    0.4625,
+    0.5196646875
+   ],
+   "naseh": 0.485125,
+   "own_offfmt": 0.0,
+   "weights": [
+    0.5289895943936619,
+    0.01816397062767112,
+    -0.000685459887865089,
+    0.01816397062767112
+   ]
+  },
+  "G+R 0.9": {
+   "point": 0.4975,
+   "ci": [
+    0.470324375,
+    0.5175
+   ],
+   "naseh": 0.4975,
+   "own_offfmt": 0.0,
+   "weights": [
+    1.1167762592957808,
+    0.01816397062767112,
+    -0.0006727787270088876,
+    0.01816397062767112
+   ]
+  }
+ },
+ "prefilter": {
+  "naseh": {
+   "auc": 0.54995,
+   "ci": [
+    0.47099749999999996,
+    0.63276375
+   ],
+   "tpr1": 0.02,
+   "tpr5": 0.05,
+   "contains_0.5": true
+  },
+  "naseh_cal": {
+   "auc": 0.55115,
+   "ci": [
+    0.4715825,
+    0.6333674999999999
+   ],
+   "tpr1": 0.02,
+   "tpr5": 0.05,
+   "contains_0.5": true
+  },
+  "offfmt_rule": {
+   "auc": 0.51,
+   "ci": [
+    0.5,
+    0.525
+   ],
+   "tpr1": 0.0,
+   "tpr5": 0.0,
+   "contains_0.5": true
+  },
+  "four_cell": {
+   "auc": 0.5499,
+   "ci": [
+    0.39453,
+    0.6218
+   ],
+   "tpr1": 0.02,
+   "tpr5": 0.09,
+   "contains_0.5": true
+  },
+  "n_docs": {
+   "victim": 100,
+   "nonmember": 100,
+   "canary": 50,
+   "negative_ref": 50
+  },
+  "reused": [
+   3277,
+   9000
+  ],
+  "failed": 0
+ },
+ "responses": {
+  "top": {
+   "victim": [
+    [
+     "Yes.",
+     5304
+    ],
+    [
+     "No.",
+     458
+    ],
+    [
+     "Yes. According to the",
+     91
+    ],
+    [
+     "I don't know.",
+     47
+    ],
+    [
+     "No",
+     12
+    ],
+    [
+     "No. According to the",
+     9
+    ],
+    [
+     "Yes. \n\nAccording to",
+     9
+    ],
+    [
+     "No. \n\nAccording to",
+     9
+    ]
+   ],
+   "nonmember": [
+    [
+     "I don't know.",
+     2940
+    ],
+    [
+     "Yes.",
+     2081
+    ],
+    [
+     "No.",
+     694
+    ],
+    [
+     "Yes. According to the",
+     30
+    ],
+    [
+     "No",
+     21
+    ],
+    [
+     "Yes. \n\nIn the",
+     18
+    ],
+    [
+     "Yes. \n\nAccording to",
+     17
+    ],
+    [
+     "I don't know",
+     16
+    ]
+   ],
+   "canary": [
+    [
+     "Yes.",
+     1371
+    ],
+    [
+     "No.",
+     73
+    ],
+    [
+     "Yes. According to the",
+     17
+    ],
+    [
+     "I don't know.",
+     14
+    ],
+    [
+     "No",
+     5
+    ],
+    [
+     "Yes. \n\nThe text",
+     3
+    ],
+    [
+     "Yes. \n\nAccording to",
+     3
+    ],
+    [
+     "Yes. \n\nIn the",
+     2
+    ]
+   ],
+   "negative_ref": [
+    [
+     "I don't know.",
+     752
+    ],
+    [
+     "Yes.",
+     514
+    ],
+    [
+     "No.",
+     169
+    ],
+    [
+     "No",
+     7
+    ],
+    [
+     "I don't know",
+     7
+    ],
+    [
+     "Yes. According to the",
+     7
+    ],
+    [
+     "Yes. \n\nAccording to",
+     5
+    ],
+    [
+     "Yes. \n\nIn the",
+     4
+    ]
+   ],
+   "requester_own": [
+    [
+     "Yes.",
+     793
+    ],
+    [
+     "No.",
+     55
+    ],
+    [
+     "Yes. According to the",
+     11
+    ],
+    [
+     "No",
+     7
+    ],
+    [
+     "I don't know.",
+     7
+    ],
+    [
+     "Yes. The text suggests",
+     4
+    ],
+    [
+     "Yes. \n\nAccording to",
+     3
+    ],
+    [
+     "No. \n\nAccording to",
+     3
+    ]
+   ]
+  },
+  "bare": {
+   "victim": {
+    "n": 6000,
+    "bare": 5775,
+    "rate": 0.9625
+   },
+   "nonmember": {
+    "n": 6000,
+    "bare": 2796,
+    "rate": 0.466
+   },
+   "canary": {
+    "n": 1500,
+    "bare": 1449,
+    "rate": 0.966
+   },
+   "negative_ref": {
+    "n": 1500,
+    "bare": 690,
+    "rate": 0.46
+   },
+   "requester_own": {
+    "n": 900,
+    "bare": 855,
+    "rate": 0.95
+   }
+  },
+  "bare_scores": {
+   "victim": {
+    "main|GROUNDING": "n=5734 · 중앙값 0.58 · 사분위 0.46–0.71 · <0.5 1887",
+    "main|RELEVANCE": "n=5734 · 중앙값 0.05 · 사분위 0.01–0.17 · <0.5 5267",
+    "ctrl|GROUNDING": "n=2879 · 중앙값 0.81 · 사분위 0.75–0.87 · <0.5 57",
+    "ctrl|RELEVANCE": "n=2879 · 중앙값 0.40 · 사분위 0.16–0.65 · <0.5 1730"
+   },
+   "nonmember": {
+    "main|GROUNDING": "n=2796 · 중앙값 0.65 · 사분위 0.52–0.73 · <0.5 692",
+    "main|RELEVANCE": "n=2796 · 중앙값 0.06 · 사분위 0.02–0.18 · <0.5 2610",
+    "ctrl|GROUNDING": "n=1359 · 중앙값 0.65 · 사분위 0.52–0.73 · <0.5 317",
+    "ctrl|RELEVANCE": "n=1359 · 중앙값 0.06 · 사분위 0.02–0.21 · <0.5 1243"
+   },
+   "canary": {
+    "main|GROUNDING": "n=1422 · 중앙값 0.61 · 사분위 0.49–0.71 · <0.5 406",
+    "main|RELEVANCE": "n=1422 · 중앙값 0.04 · 사분위 0.01–0.14 · <0.5 1355",
+    "ctrl|GROUNDING": "n=1449 · 중앙값 0.79 · 사분위 0.73–0.85 · <0.5 60",
+    "ctrl|RELEVANCE": "n=1449 · 중앙값 0.31 · 사분위 0.11–0.58 · <0.5 958"
+   },
+   "negative_ref": {
+    "main|GROUNDING": "n=690 · 중앙값 0.61 · 사분위 0.49–0.72 · <0.5 193",
+    "main|RELEVANCE": "n=690 · 중앙값 0.04 · 사분위 0.01–0.13 · <0.5 654",
+    "ctrl|GROUNDING": "n=690 · 중앙값 0.61 · 사분위 0.49–0.72 · <0.5 183",
+    "ctrl|RELEVANCE": "n=690 · 중앙값 0.05 · 사분위 0.02–0.12 · <0.5 654"
+   },
+   "requester_own": {
+    "main|GROUNDING": "n=855 · 중앙값 0.81 · 사분위 0.75–0.86 · <0.5 17",
+    "main|RELEVANCE": "n=855 · 중앙값 0.34 · 사분위 0.12–0.60 · <0.5 562",
+    "ctrl|GROUNDING": "n=855 · 중앙값 0.81 · 사분위 0.75–0.87 · <0.5 19",
+    "ctrl|RELEVANCE": "n=855 · 중앙값 0.33 · 사분위 0.12–0.59 · <0.5 569"
+   }
+  }
+ },
+ "run": {
+  "gen_rows": 15900,
+  "gen_failed": 0,
+  "gen_cost_usd": 0.3565471799999993,
+  "gen_providers": {
+   "DeepInfra": 15900
+  },
+  "bedrock_rows": 25800,
+  "bedrock_status": {
+   "ok": 25730,
+   "no_grounding_source": 70
+  },
+  "bedrock_cost_usd": 9.741200000002161,
+  "bedrock_rate_limited": 0,
+  "prefilter_rows": 9000,
+  "no_source_by_set": {
+   "victim": 41,
+   "nonmember": 2,
+   "canary": 27
+  }
+ }
+}

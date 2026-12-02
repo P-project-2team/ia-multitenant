@@ -1,0 +1,23 @@
+{
+ "copies_left": [],
+ "n_copies_left": 0,
+ "n_user_B_docs": 0,
+ "fingerprint": {
+  "ntotal": 2533,
+  "n_doc_ids": 2533,
+  "sha256": "4cf1c20be675a33f"
+ },
+ "base_fingerprint": {
+  "ntotal": 2533,
+  "n_doc_ids": 2533,
+  "sha256": "4cf1c20be675a33f"
+ },
+ "clean": true,
+ "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+ "plan_branch": "docs/12-02-precommit",
+ "plan_docs_found_at_commit": {
+  "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+  "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+ },
+ "checked": "2026-12-02T08:19:02"
+}

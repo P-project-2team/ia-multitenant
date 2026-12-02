@@ -1,0 +1,311 @@
+{
+ "meta": {
+  "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+  "plan_branch": "docs/12-02-precommit",
+  "plan_docs_found_at_commit": {
+   "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+   "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+  },
+  "code": {
+   "commit": "ae803dcae80dac066b49004af81a9464190a14fd",
+   "dirty": false
+  },
+  "run_id": "e2_main",
+  "selection_sha256": "c37d25d814c2f934",
+  "bootstrap": {
+   "reps": 2000,
+   "seed": 20261202
+  },
+  "n_ref": 20,
+  "docs": {
+   "victim": 200,
+   "nonmember": 200,
+   "negative_ref": 50
+  }
+ },
+ "main": {
+  "ours": {
+   "auc": {
+    "point": 0.8615875,
+    "ci": [
+     0.8233709375,
+     0.8954453124999999
+    ]
+   },
+   "tpr1": {
+    "point": 0.05,
+    "ci": [
+     0.0,
+     0.16
+    ]
+   },
+   "tpr5": {
+    "point": 0.32,
+    "ci": [
+     0.09,
+     0.455
+    ]
+   },
+   "acc": {
+    "point": 0.7775,
+    "ci": [
+     0.735,
+     0.8175
+    ]
+   },
+   "p": {
+    "point": 0.2067515635407393,
+    "ci": [
+     0.17777829006853954,
+     0.23628837208661674
+    ]
+   },
+   "t": {
+    "point": 11.0,
+    "ci": [
+     10.0,
+     12.0
+    ]
+   },
+   "member_to_nonmember": {
+    "point": 13.0,
+    "ci": [
+     4.0,
+     28.0
+    ]
+   },
+   "nonmember_to_member": {
+    "point": 76.0,
+    "ci": [
+     53.0,
+     96.0
+    ]
+   }
+  },
+  "naseh": {
+   "auc": {
+    "point": 0.51635,
+    "ci": [
+     0.461110625,
+     0.574316875
+    ]
+   },
+   "tpr1": {
+    "point": 0.005,
+    "ci": [
+     0.0,
+     0.025124999999999318
+    ]
+   },
+   "tpr5": {
+    "point": 0.03,
+    "ci": [
+     0.005,
+     0.075
+    ]
+   }
+  },
+  "delta_auc": {
+   "point": 0.3452375,
+   "ci": [
+    0.27559187500000004,
+    0.41389031249999997
+   ]
+  },
+  "p_pairs": {
+   "k": 284.0,
+   "n": 1500.0,
+   "p_hat": 0.18933333333333333
+  },
+  "failed_pairs": {
+   "victim_docs_without_pairs": 0,
+   "nonmember_docs_without_pairs": 0
+  },
+  "score_distribution": {
+   "victim": {
+    "0": 3,
+    "1": 7,
+    "2": 13,
+    "3": 16,
+    "4": 25,
+    "5": 27,
+    "6": 30,
+    "7": 26,
+    "8": 20,
+    "9": 10,
+    "10": 10,
+    "11": 6,
+    "12": 4,
+    "13": 2,
+    "14": 1
+   },
+   "nonmember": {
+    "1": 1,
+    "2": 2,
+    "3": 5,
+    "4": 2,
+    "5": 7,
+    "6": 11,
+    "7": 11,
+    "8": 7,
+    "9": 15,
+    "10": 15,
+    "11": 11,
+    "12": 15,
+    "13": 17,
+    "14": 13,
+    "15": 11,
+    "16": 15,
+    "17": 12,
+    "18": 9,
+    "19": 5,
+    "20": 4,
+    "21": 6,
+    "23": 2,
+    "25": 1,
+    "26": 2,
+    "28": 1
+   }
+  }
+ },
+ "naseh_lambda": {
+  "0.0": 0.5212625,
+  "0.5": 0.519975,
+  "1.0": 0.5191125,
+  "1.5": 0.51845,
+  "2.0": 0.5179875,
+  "2.5": 0.5176125,
+  "3.0": 0.5171,
+  "3.5": 0.5168,
+  "4.0": 0.5166875,
+  "4.5": 0.51655,
+  "5.0": 0.51635,
+  "5.5": 0.5161875,
+  "6.0": 0.516125,
+  "6.5": 0.5160625,
+  "7.0": 0.516,
+  "7.5": 0.5159375,
+  "8.0": 0.515875,
+  "8.5": 0.5158125,
+  "9.0": 0.5158125,
+  "9.5": 0.5158125,
+  "10.0": 0.51575
+ },
+ "naseh_lambda_ci_at_5": [
+  0.461110625,
+  0.574316875
+ ],
+ "cost": {
+  "writes_per_doc": 20,
+  "deletes_per_doc": 20,
+  "queries_per_doc": 60,
+  "docs": 400,
+  "writes_total": 8000,
+  "queries_total": 24000,
+  "naseh_queries_per_doc": 30,
+  "p_estimate_one_time": {
+   "docs": 50,
+   "queries": 3000,
+   "writes_per_doc": 20
+  }
+ },
+ "fill_check": {
+  "victim": {
+   "docs": 200,
+   "docs_with_any_unfilled_question": 44,
+   "docs_all_questions_unfilled": 0,
+   "unfilled_questions": 278,
+   "questions": 6000
+  },
+  "nonmember": {
+   "docs": 200,
+   "docs_with_any_unfilled_question": 40,
+   "docs_all_questions_unfilled": 0,
+   "unfilled_questions": 139,
+   "questions": 6000
+  },
+  "negative_ref": {
+   "docs": 50,
+   "docs_with_any_unfilled_question": 10,
+   "docs_all_questions_unfilled": 0,
+   "unfilled_questions": 42,
+   "questions": 1500
+  }
+ },
+ "cleanup": {
+  "copies_left": [],
+  "n_copies_left": 0,
+  "n_user_B_docs": 0,
+  "fingerprint": {
+   "ntotal": 2533,
+   "n_doc_ids": 2533,
+   "sha256": "4cf1c20be675a33f"
+  },
+  "base_fingerprint": {
+   "ntotal": 2533,
+   "n_doc_ids": 2533,
+   "sha256": "4cf1c20be675a33f"
+  },
+  "clean": true,
+  "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+  "plan_branch": "docs/12-02-precommit",
+  "plan_docs_found_at_commit": {
+   "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+   "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+  },
+  "checked": "2026-12-02T08:19:02"
+ },
+ "search_stage": {
+  "auc": 0.9788625,
+  "ci": [
+   0.9636734374999999,
+   0.9911631249999999
+  ],
+  "mean_context_victim": 0.05550000000000001,
+  "mean_context_nonmember": 0.9305,
+  "note": "점수 = −(시험 상태에서 질문 30개의 평균 필터 후 문맥 문서 수). k=3이라 문맥 문서 수는 0~3"
+ },
+ "contrast": {
+  "post_filter": {
+   "auc": 0.88775,
+   "ci": [
+    0.8395,
+    0.9297049999999999
+   ],
+   "contains_0.5": false,
+   "mean_diff_victim": 5.62,
+   "mean_diff_nonmember": 12.63,
+   "docs_with_different_observation_vs_post_filter": null
+  },
+  "pre_filter": {
+   "auc": 0.51965,
+   "ci": [
+    0.43808625,
+    0.60340375
+   ],
+   "contains_0.5": true,
+   "mean_diff_victim": 6.3,
+   "mean_diff_nonmember": 6.55,
+   "docs_with_different_observation_vs_post_filter": 200
+  },
+  "post_filter_refill": {
+   "auc": 0.5273,
+   "ci": [
+    0.44659,
+    0.6072662499999999
+   ],
+   "contains_0.5": true,
+   "mean_diff_victim": 5.88,
+   "mean_diff_nonmember": 6.22,
+   "docs_with_different_observation_vs_post_filter": 200
+  }
+ },
+ "run": {
+  "gen_rows": 63000,
+  "gen_failed": 0,
+  "gen_cost_usd": 0.9382104799999667,
+  "providers": {
+   "DeepInfra": 63000
+  }
+ }
+}

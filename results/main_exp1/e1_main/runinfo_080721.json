@@ -1,0 +1,31 @@
+{
+ "stages": {
+  "gen": {
+   "calls": 15900,
+   "failed": 0,
+   "usd": 0.3565471799999993,
+   "seconds": 1279.9667100906372
+  },
+  "bedrock": {
+   "calls": 21734,
+   "reused": 3996,
+   "failed": 0,
+   "usd": 9.741200000002161,
+   "seconds": 2310.3432960510254,
+   "main_todo": 15900
+  },
+  "prefilter": {
+   "calls": 5723,
+   "reused": 3277,
+   "failed": 0,
+   "usd": 0.1313024999999997
+  }
+ },
+ "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+ "plan_branch": "docs/12-02-precommit",
+ "plan_docs_found_at_commit": {
+  "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+  "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+ },
+ "finished": "2026-12-02T08:07:21"
+}

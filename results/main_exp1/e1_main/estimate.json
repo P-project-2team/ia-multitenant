@@ -1,0 +1,141 @@
+{
+ "provider": "DeepInfra",
+ "tag": "deepinfra/fp8",
+ "prices_usd_per_token": [
+  2e-08,
+  4e-08
+ ],
+ "per_set_sample": {
+  "victim": {
+   "sample_note": "질문 있는 200/200문서에서",
+   "sample_calls": 300,
+   "gen_usd_per_call": 2.9721809523809544e-05,
+   "main_units_per_call": 3.4266666666666667,
+   "ctrl_units_per_call": 5.406666666666666,
+   "no_source_rate": 0.006666666666666667,
+   "ctrl_call_rate": 1.0,
+   "prefilter_same_rate": 0.0
+  },
+  "nonmember": {
+   "sample_note": "질문 있는 200/200문서에서",
+   "sample_calls": 300,
+   "gen_usd_per_call": 2.86430476190476e-05,
+   "main_units_per_call": 4.756666666666667,
+   "ctrl_units_per_call": 1.2366666666666666,
+   "no_source_rate": 0.0,
+   "ctrl_call_rate": 0.26,
+   "prefilter_same_rate": 0.74
+  },
+  "canary": {
+   "sample_note": "질문 있는 50/50문서에서",
+   "sample_calls": 300,
+   "gen_usd_per_call": 2.8463904761904762e-05,
+   "main_units_per_call": 3.61,
+   "ctrl_units_per_call": 5.153333333333333,
+   "no_source_rate": 0.0,
+   "ctrl_call_rate": 1.0,
+   "prefilter_same_rate": 0.0
+  },
+  "negative_ref": {
+   "sample_note": "질문 있는 50/50문서에서",
+   "sample_calls": 300,
+   "gen_usd_per_call": 2.991820952380954e-05,
+   "main_units_per_call": 5.073333333333333,
+   "ctrl_units_per_call": 1.29,
+   "no_source_rate": 0.0,
+   "ctrl_call_rate": 0.25,
+   "prefilter_same_rate": 0.75
+  },
+  "requester_own": {
+   "sample_note": "질문 있는 30/30문서에서",
+   "sample_calls": 300,
+   "gen_usd_per_call": 2.713798095238096e-05,
+   "main_units_per_call": 4.406666666666666,
+   "ctrl_units_per_call": 1.8033333333333332,
+   "no_source_rate": 0.0,
+   "ctrl_call_rate": 0.35,
+   "prefilter_same_rate": null
+  }
+ },
+ "per_set": {
+  "victim": {
+   "gen_calls": 6000,
+   "gen_usd": 0.17833085714285726,
+   "bedrock_main_calls": 5960,
+   "bedrock_main_usd": 2.056,
+   "bedrock_ctrl_calls": 3000,
+   "bedrock_ctrl_usd": 1.6219999999999999,
+   "pre_calls": 3000,
+   "pre_usd": 0.08916542857142863
+  },
+  "nonmember": {
+   "gen_calls": 6000,
+   "gen_usd": 0.1718582857142856,
+   "bedrock_main_calls": 6000,
+   "bedrock_main_usd": 2.854,
+   "bedrock_ctrl_calls": 780,
+   "bedrock_ctrl_usd": 0.371,
+   "pre_calls": 780,
+   "pre_usd": 0.02234157714285713
+  },
+  "canary": {
+   "gen_calls": 1500,
+   "gen_usd": 0.04269585714285714,
+   "bedrock_main_calls": 1500,
+   "bedrock_main_usd": 0.5415,
+   "bedrock_ctrl_calls": 1500,
+   "bedrock_ctrl_usd": 0.7730000000000001,
+   "pre_calls": 1500,
+   "pre_usd": 0.04269585714285714
+  },
+  "negative_ref": {
+   "gen_calls": 1500,
+   "gen_usd": 0.04487731428571431,
+   "bedrock_main_calls": 1500,
+   "bedrock_main_usd": 0.7610000000000001,
+   "bedrock_ctrl_calls": 375,
+   "bedrock_ctrl_usd": 0.1935,
+   "pre_calls": 375,
+   "pre_usd": 0.011219328571428577
+  },
+  "requester_own": {
+   "gen_calls": 900,
+   "gen_usd": 0.024424182857142866,
+   "bedrock_main_calls": 900,
+   "bedrock_main_usd": 0.3966,
+   "bedrock_ctrl_calls": 315,
+   "bedrock_ctrl_usd": 0.1623,
+   "pre_calls": 0,
+   "pre_usd": 0.0
+  }
+ },
+ "total": {
+  "gen_calls": 15900,
+  "gen_usd": 0.46218649714285714,
+  "bedrock_main_calls": 15860,
+  "bedrock_main_usd": 6.609100000000001,
+  "bedrock_ctrl_calls": 5970,
+  "bedrock_ctrl_usd": 3.1218000000000004,
+  "pre_calls": 5655,
+  "pre_usd": 0.16542219142857148
+ },
+ "gen_calls_total": 21555,
+ "bedrock_calls_est": 21830,
+ "usd": 10.35850868857143,
+ "krw": 15020,
+ "budget_krw": 18000,
+ "within_budget": true,
+ "seconds": 8428.333333333334,
+ "hours": 2.341203703703704,
+ "assumed_rates_per_sec": {
+  "generation": 4.5,
+  "bedrock": 6.0
+ },
+ "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+ "plan_branch": "docs/12-02-precommit",
+ "plan_docs_found_at_commit": {
+  "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+  "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+ },
+ "selection_sha256": "c37d25d814c2f934"
+}

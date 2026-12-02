@@ -1,0 +1,23 @@
+{
+ "auc": 0.9802,
+ "ci": [
+  0.96621,
+  0.9911646875
+ ],
+ "contains_0972": true,
+ "paper_auc": 0.972,
+ "n_docs": {
+  "victim": 200,
+  "nonmember": 200
+ },
+ "failed_or_empty": {
+  "victim": 0,
+  "nonmember": 0
+ },
+ "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+ "plan_branch": "docs/12-02-precommit",
+ "plan_docs_found_at_commit": {
+  "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+  "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+ }
+}
