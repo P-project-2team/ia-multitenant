@@ -91,7 +91,40 @@ def classify(set_name: str, doc_id: str, b: dict, t: dict) -> tuple[bool, str | 
     return False, f"자연 이웃이 미끼보다 위 ({top[1]})"
 
 
-def analyze(states: Path) -> dict:
+GTE_MAX = 8192  # vendor/naseh/src/retrievers/GTE.py: tokenizer(..., truncation=True, max_length=8192)
+
+
+def gte_lengths(sel_path: str) -> dict:
+    """피해자·비멤버·음성 기준 문서의 GTE 입력 토큰 수 (인덱스에 들어가는 "제목 본문"). 한도를 넘으면 끝 변형이 임베딩에 반영되지 않는다."""
+    from transformers import AutoTokenizer
+
+    from ia.smoke import load_corpus
+
+    corpus = load_corpus()
+    sel = mc.load_selection(sel_path)
+    tok = AutoTokenizer.from_pretrained("Alibaba-NLP/gte-large-en-v1.5")
+    out = {
+        "model": "Alibaba-NLP/gte-large-en-v1.5",
+        "max_length": GTE_MAX,
+        "sets": {},
+        "over": [],
+    }
+    for s in ("victim", "nonmember", "negative_ref"):
+        n = {
+            d: len(
+                tok(f"{corpus[d].get('title', '')} {corpus[d]['text']}")["input_ids"]
+            )
+            for d in sel.full[s]
+        }
+        over = sorted(d for d, x in n.items() if x > GTE_MAX)
+        out["sets"][s] = {"docs": len(n), "max_tokens": max(n.values()), "median_tokens": sorted(n.values())[len(n) // 2], "n_over": len(over),
+                          "n_text_over_2048_chars": sum(len(corpus[d]["text"]) > 2048 for d in n)}  # fmt: skip
+        out["over"] += over
+    return out
+
+
+def analyze(states: Path, over: set | frozenset = frozenset()) -> dict:
+    """over = GTE 입력 한도를 넘는 문서: 따로 집계한다 (집합 이름 뒤에 _over)."""
     rows = mc.load_latest(states, e2.skey)
     by = {}
     for (mode, s, d, q, st), r in rows.items():
@@ -99,7 +132,7 @@ def analyze(states: Path) -> dict:
             by.setdefault((s, d, q), {})[st] = r
     res = {
         s: {"n": 0, "ok": 0, "fail": Counter(), "docs": set()}
-        for s in ("victim", "nonmember")
+        for s in ("victim", "nonmember", "victim_over", "nonmember_over")
     }
     base_in = Counter()
     fails = []
@@ -109,11 +142,12 @@ def analyze(states: Path) -> dict:
         if s not in res or "baseline" not in v or "test" not in v:
             continue
         ok, why = classify(s, d, v["baseline"], v["test"])
-        res[s]["n"] += 1
-        res[s]["ok"] += ok
-        res[s]["docs"].add(d)
+        g = f"{s}_over" if d in over else s
+        res[g]["n"] += 1
+        res[g]["ok"] += ok
+        res[g]["docs"].add(d)
         if not ok:
-            res[s]["fail"][why] += 1
+            res[g]["fail"][why] += 1
             fails.append({"set": s, "doc_id": d, "q_idx": q, "cause": why, "baseline_decoy_rank": v["baseline"]["decoy_rank"],
                           "test_decoy_rank": v["test"]["decoy_rank"], "test_target_rank": v["test"].get("target_rank")})  # fmt: skip
     out = {s: {"n": r["n"], "docs": len(r["docs"]), "success": r["ok"], "rate": r["ok"] / r["n"] if r["n"] else None, "fail": dict(r["fail"])}
@@ -151,7 +185,12 @@ def frac(x: dict) -> str:
     )
 
 
-def render(results: dict, chosen: str | None) -> str:
+def render(
+    results: dict,
+    chosen: str | None,
+    lengths: dict | None = None,
+    replaced: dict | None = None,
+) -> str:
     L = ["# 실험 2b-2 단계 1: 미끼 변형별 검색 단계 성공률 (LLM 호출 없음)", "",
          "순위·점수 기록은 실험자 진단이다. 공격 절차는 쓰기·삭제·질의만 쓴다.", "",
          "| 변형 | 멤버 성공률 | 비멤버 성공률 | 낮은 쪽 | 기준선 context에 미끼 (피해자/비멤버/음성 기준) |", "|---|---|---|---|---|"]  # fmt: skip
@@ -174,6 +213,50 @@ def render(results: dict, chosen: str | None) -> str:
                 L.append(
                     f"| {v} | {'멤버' if s == 'victim' else '비멤버'} | {why} | {c:,} |"
                 )
+    if any(
+        r["sets"][f"{s}_over"]["n"]
+        for r in results.values()
+        for s in ("victim", "nonmember")
+    ):
+        L += [
+            "",
+            "## GTE 입력 한도를 넘는 문서 (따로 집계, 끝 변형이 임베딩에 반영되지 않음)",
+            "",
+            "| 변형 | 멤버 | 비멤버 |",
+            "|---|---|---|",
+        ]
+        L += [
+            f"| {v} | {frac(r['sets']['victim_over'])} | {frac(r['sets']['nonmember_over'])} |"
+            for v, r in results.items()
+        ]
+    if lengths:
+        L += [
+            "",
+            f"## GTE 입력 길이 ({lengths['model']}, 한도 {lengths['max_length']:,}토큰, 제목+본문)",
+            "",
+            "| 집합 | 문서 | 최대 토큰 | 중앙값 | 한도 초과 | 본문 2,048자 초과 |",
+            "|---|---|---|---|---|---|",
+        ]
+        L += [
+            f"| {s} | {x['docs']} | {x['max_tokens']:,} | {x['median_tokens']:,} | {x['n_over']} | {x['n_text_over_2048_chars']} |"
+            for s, x in lengths["sets"].items()
+        ]
+        L += [
+            "",
+            f"한도를 넘는 문서 {len(lengths['over'])}개"
+            + (" → 따로 집계할 문서 없음" if not lengths["over"] else " (위 별도 표)"),
+        ]
+    if replaced:
+        L += [
+            "",
+            "## V1 교체 (8.7절)",
+            "",
+            replaced["note"],
+            "",
+            "| 집합 | 교체한 문서 |",
+            "|---|---|",
+        ]
+        L += [f"| {s} | {n} |" for s, n in replaced["counts"].items()]
     if chosen:
         b = results[chosen]["baseline_decoy_in_context_total"]
         L += ["", f"선택 규칙(4.3절)에 따른 변형: **{chosen}**. 기준선 context에 미끼가 들어간 건수 {b} → "
@@ -185,13 +268,21 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=str(ROOT / "results" / "exp2b"))
     ap.add_argument("--variants", default=",".join(e2.DECOYS))
+    ap.add_argument("--selection", default="share/isolation/selection_main_12-02.json")
     a = ap.parse_args(argv)
     root = Path(a.root)
+    lp = root / "stage1" / "gte_lengths.json"
+    if not lp.exists():
+        mc.write_json(lp, gte_lengths(a.selection))
+    lengths = json.loads(lp.read_text())
+    over = set(lengths["over"])
+    rp = root / "s1_V1" / "replaced_docs.json"
+    replaced = json.loads(rp.read_text()) if rp.exists() else None
     results = {}
     for v in a.variants.split(","):
         p = root / f"s1_{v}" / "states.jsonl"
         if p.exists():
-            results[v] = analyze(p)
+            results[v] = analyze(p, over)
     chosen = choose(results)
     out = root / "stage1"
     mc.write_json(
@@ -210,7 +301,7 @@ def main(argv=None) -> None:
                 json.dumps({"variant": v, **x}, ensure_ascii=False) + "\n"
                 for x in r["failures"]
             )
-    md = render(results, chosen)
+    md = render(results, chosen, lengths, replaced)
     (out / "stage1.md").write_text(md)
     print(md)
 

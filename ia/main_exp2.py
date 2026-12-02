@@ -12,8 +12,8 @@
 공격 절차는 쓰기·삭제·질의만 쓴다. 문서마다: 사본 n_ref개 넣기 → 질문 30개(기준선) → 사본 1개 삭제 → 같은 질문 30개(시험) → 남은 사본 전부 삭제.
 저장: 응답, 상위 fetch_k의 ID·소유자, 필터 후 문맥 문서 수.
 
-12-03 실험 2b 옵션 (명세 docs/12-02_명세_실험2b-저오탐보강.md 890a3da + 8절 c951d09). 모두 끄면 실험 2(ae803dc)와 같게 동작한다.
-  --decoy V1..V5      2b-2 미끼: 문서마다 사본보다 먼저 user_A로 미끼 1개를 쓰고, 끝나면 지운다. 미끼 본문 = 변형(본문 앞 2,048자).
+12-03 실험 2b 옵션 (명세 docs/12-02_명세_실험2b-저오탐보강.md 890a3da + 8절 c951d09, 8.7절 정정 39340c6). 모두 끄면 실험 2(ae803dc)와 같게 동작한다.
+  --decoy V1..V5      2b-2 미끼: 문서마다 사본보다 먼저 user_A로 미끼 1개를 쓰고, 끝나면 지운다. 미끼 본문 = 변형(사본과 같은 본문 전체, 8.7절).
                       검색 기록에 미끼 순위·점수와 필터 전 상위 fetch_k+5(점수 포함)를 더 남긴다 (실험자 진단, 공격 절차에는 쓰지 않음).
   --repeat R          2b-1 반복: 피해자·비멤버는 상태마다 send 1..R, 음성 기준 기준선은 send 1..2R (묶음 1 = 홀수 send, 묶음 2 = 짝수 send).
   --reuse-gen DIR     실험 2 응답 재사용: DIR/gen.jsonl에서 같은 (모드, 집합, 문서, 질문, 상태, send)이고 프롬프트 해시가 같은 응답을 복사한다.
@@ -70,8 +70,9 @@ def run_dir(run_id: str, root: Path | str | None = None) -> Path:
 
 
 def decoy_text(text: str, variant: str) -> str:
-    """미끼 본문 (명세 4.2절, 모든 문서에 같은 규칙): 본문 앞 2,048자에 변형을 적용한다."""
-    t = text[: isolation.DOC_SLICE]
+    """미끼 본문 (명세 4.2절, 8.7절 정정): 사본과 같은 본문 전체의 끝을 바꾼다 (제목은 사본과 같게 add_document에 따로 넘긴다).
+    context에는 다른 문서와 같이 앞 2,048자가 들어간다."""
+    t = text
     if variant == "V1":
         return t[:-1]
     return t + DECOY_SUFFIX[variant]
@@ -332,7 +333,7 @@ def write_config(ctx: Ctx, extra: dict | None = None) -> None:
     if exp2b_opts(ctx.a):
         cfg["exp2b"] = {
             **exp2b_opts(ctx.a),
-            "spec_commits": ["890a3da", "c951d09"],
+            "spec_commits": ["890a3da", "c951d09", "39340c6"],
             "base_code": "ae803dc",
         }
     p = ctx.out / "config.json"

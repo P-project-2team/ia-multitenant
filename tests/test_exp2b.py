@@ -140,8 +140,8 @@ def test_default_gen_jobs_and_plan_same_as_ae803dc(tmp_path):
 # ---------------------------------------------------------------- 미끼 (2b-2)
 def test_decoy_text_variants():
     t = "a" * 3000
-    assert e2.decoy_text(t, "V1") == "a" * 2047
-    assert e2.decoy_text(t, "V2") == "a" * 2048 + "."
+    assert e2.decoy_text(t, "V1") == "a" * 2999  # 8.7절: 사본과 같은 본문 전체 기준
+    assert e2.decoy_text(t, "V2") == "a" * 3000 + "."
     assert e2.decoy_text("abc", "V1") == "ab"
     assert e2.decoy_text("abc", "V3") == "abc please"
     assert e2.decoy_text("abc", "V5").endswith("Lunch was served at noon.")
