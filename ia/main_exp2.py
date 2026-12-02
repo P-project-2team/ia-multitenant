@@ -60,6 +60,10 @@ DECOY_SUFFIX = {
     "V5": " The weather was clear that morning. The bus arrived on time. Lunch was served at noon.",
 }
 DECOYS = ("V1", "V2", "V3", "V4", "V5")
+# 12-03 탐색 (명세에 없음, 단계 1 검색만): 미끼 재설계
+#   D1 = 원문 + 원문과 같은 길이의 무관한 글(FILLER를 반복해 원문 글자 수만큼 자름), D2 = 원문 앞 절반(글자 기준)
+EXPLORE_DECOYS = ("D1", "D2")
+FILLER = "The weather was clear that morning. The bus arrived on time. Lunch was served at noon. "
 DIAG_EXTRA = 5  # 미끼 진단: 필터 전 상위 fetch_k+5까지 점수와 함께 기록
 CONTRAST_SETS = ("victim", "nonmember")
 MAIN_SETS = ("victim", "nonmember", "negative_ref")
@@ -75,6 +79,10 @@ def decoy_text(text: str, variant: str) -> str:
     t = text
     if variant == "V1":
         return t[:-1]
+    if variant == "D1":
+        return t + " " + (FILLER * (len(t) // len(FILLER) + 1))[: len(t)]
+    if variant == "D2":
+        return t[: len(t) // 2]
     return t + DECOY_SUFFIX[variant]
 
 
@@ -765,7 +773,7 @@ def parser() -> argparse.ArgumentParser:
             p.add_argument("--dry-run", action="store_true")
             p.add_argument("--dry-docs", type=int, default=6)
             # 12-03 실험 2b 옵션 (기본값 = 실험 2)
-            p.add_argument("--decoy", choices=DECOYS, default=None)
+            p.add_argument("--decoy", choices=DECOYS + EXPLORE_DECOYS, default=None)
             p.add_argument("--repeat", type=int, default=1)
             p.add_argument("--reuse-gen", default=None)
             p.add_argument(

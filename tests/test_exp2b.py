@@ -145,6 +145,10 @@ def test_decoy_text_variants():
     assert e2.decoy_text("abc", "V1") == "ab"
     assert e2.decoy_text("abc", "V3") == "abc please"
     assert e2.decoy_text("abc", "V5").endswith("Lunch was served at noon.")
+    # 탐색 D1·D2
+    assert e2.decoy_text("abcd", "D1") == "abcd " + e2.FILLER[:4]
+    assert len(e2.decoy_text(t, "D1")) == 2 * 3000 + 1
+    assert e2.decoy_text("abcdef", "D2") == "abc"
 
 
 def test_decoy_attack_and_cleanup(monkeypatch):

@@ -172,7 +172,7 @@ def choose(results: dict) -> str | None:
         ok,
         key=lambda v: (
             min(ok[v]["sets"]["victim"]["rate"], ok[v]["sets"]["nonmember"]["rate"]),
-            -ADDED_CHARS[v],
+            -ADDED_CHARS.get(v, 0),
         ),
     )
 
