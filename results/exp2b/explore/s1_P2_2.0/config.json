@@ -50,12 +50,12 @@
   "max_tokens": 5,
   "concurrency": 10
  },
- "started": "2026-12-03T12:04:34",
+ "started": "2026-12-03T12:57:26",
  "n_ref": 20,
  "exp2b": {
   "decoy": "P2_2.0",
   "repeat": 1,
-  "reuse_gen": "../ia-main-impl/results/main_exp2/e2_main",
+  "reuse_gen": null,
   "reuse_states": null,
   "main_only": true,
   "main_docs": null,
@@ -83,6 +83,27 @@
   },
   {
    "started": "2026-12-03T12:04:34",
+   "code": {
+    "commit": "cc0d860a17da077348d92b93d9ccf1404143e9b7",
+    "dirty": false
+   }
+  },
+  {
+   "started": "2026-12-03T12:27:22",
+   "code": {
+    "commit": "cc0d860a17da077348d92b93d9ccf1404143e9b7",
+    "dirty": false
+   }
+  },
+  {
+   "started": "2026-12-03T12:51:31",
+   "code": {
+    "commit": "cc0d860a17da077348d92b93d9ccf1404143e9b7",
+    "dirty": false
+   }
+  },
+  {
+   "started": "2026-12-03T12:57:26",
    "code": {
     "commit": "cc0d860a17da077348d92b93d9ccf1404143e9b7",
     "dirty": false

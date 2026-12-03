@@ -1,9 +1,9 @@
 {
- "stopped": "2026-12-03T12:04:36",
+ "stopped": "2026-12-03T12:52:02",
  "stage": "gen",
- "reason": "재사용 짝이 맞지 않음: 원본 없음 0건, 프롬프트 다름 7613건 (reuse_failures.json) → 재사용하지 않는다",
+ "reason": "[생성] 멈춤: 실패율 7/100 > 5%",
  "rows_per_file": {
-  "gen.jsonl": 0,
+  "gen.jsonl": 24969,
   "states.jsonl": 27000,
   "states_naseh.jsonl": 0
  },
