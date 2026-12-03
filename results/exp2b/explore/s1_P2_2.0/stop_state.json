@@ -1,0 +1,20 @@
+{
+ "stopped": "2026-12-03T12:04:36",
+ "stage": "gen",
+ "reason": "재사용 짝이 맞지 않음: 원본 없음 0건, 프롬프트 다름 7613건 (reuse_failures.json) → 재사용하지 않는다",
+ "rows_per_file": {
+  "gen.jsonl": 0,
+  "states.jsonl": 27000,
+  "states_naseh.jsonl": 0
+ },
+ "code": {
+  "commit": "cc0d860a17da077348d92b93d9ccf1404143e9b7",
+  "dirty": false
+ },
+ "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+ "plan_branch": "docs/12-02-precommit",
+ "plan_docs_found_at_commit": {
+  "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+  "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+ }
+}
