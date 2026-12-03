@@ -1,0 +1,20 @@
+{
+ "stopped": "2026-12-04T04:11:26",
+ "stage": "gen",
+ "reason": "[생성] 멈춤: 속도 제한이 계속됨 (최근 100건 중 50건)",
+ "rows_per_file": {
+  "gen.jsonl": 31893,
+  "states.jsonl": 36000,
+  "states_naseh.jsonl": 0
+ },
+ "code": {
+  "commit": "ea80e72809c1cfb2a9a4399484dbedb8a0d655a5",
+  "dirty": false
+ },
+ "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+ "plan_branch": "docs/12-02-precommit",
+ "plan_docs_found_at_commit": {
+  "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+  "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+ }
+}
