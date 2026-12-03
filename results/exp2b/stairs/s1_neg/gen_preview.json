@@ -1,0 +1,11 @@
+{
+ "calls": 6000,
+ "usd": 0.1294357771428574,
+ "krw": 188,
+ "by_set_state": {
+  "negative_ref|s16": 1500,
+  "negative_ref|s17": 1500,
+  "negative_ref|s18": 1500,
+  "negative_ref|test": 1500
+ }
+}
