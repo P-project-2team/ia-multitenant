@@ -315,3 +315,61 @@ def test_front_decoy_matches_scan():
     assert e2.decoy_variant("P2_2.0") == "P2_2.0"
     with pytest.raises(argparse.ArgumentTypeError):
         e2.decoy_variant("P2_0")
+
+
+# ---------------------------------------------------------------- 2b-3 계단 (--stairs)
+def test_stairs_parse():
+    assert e2.parse_stairs("18,17,16") == (18, 17, 16)
+    for bad in ("16,17", "18,18", "x", "", "-1"):
+        with pytest.raises(argparse.ArgumentTypeError):
+            e2.parse_stairs(bad)
+    with pytest.raises(ValueError):
+        e2.check_stairs((19,), 20)  # 시험 상태(19개)와 같으면 안 됨
+    e2.check_stairs((18, 17, 16), 20)
+
+
+def test_stairs_attack_states_and_cleanup(monkeypatch):
+    idx, corpus = make_index(monkeypatch)
+    fp = mc.index_fingerprint(idx)
+    qs = [{"q_idx": i, "question": corpus["neg1"]["text"] + f" w{i}"} for i in range(2)]
+    rows = e2.attack_doc(
+        idx, corpus, "neg1", qs, 5, "post_filter", "nonmember", stairs=(3, 2)
+    )
+    by = {}
+    for r in rows:
+        by.setdefault(r["state"], []).append(r)
+    assert list(by) == ["baseline", "test", "s3", "s2"] and all(
+        len(v) == 2 for v in by.values()
+    )
+    # 남은 사본 수가 상태마다 하나씩 준다 (상위 fetch_k=5 안의 사본 수)
+    assert [by[s][0]["n_copies_in_raw"] for s in by] == [5, 4, 3, 2]
+    assert e2.verify_clean(idx, fp)["clean"]
+    # 계단을 끈 기본값은 계단 없는 결과와 같다
+    idx2, _ = make_index(monkeypatch)
+    plain = e2.attack_doc(idx2, corpus, "neg1", qs, 5, "post_filter", "nonmember")
+    assert plain == by["baseline"] + by["test"]
+
+
+def test_stairs_gen_jobs_and_opts(tmp_path):
+    rows = [{"stage": "state", "mode": "post_filter", "set": "negative_ref", "doc_id": "n0", "q_idx": 0, "state": st,
+             "raw": [], "docs": [], "n_context": 0, "status": "ok"} for st in ("baseline", "test", "s18")]  # fmt: skip
+    (tmp_path / "states.jsonl").write_text(
+        "\n".join(json.dumps(r) for r in rows) + "\n"
+    )
+    items = [
+        {
+            "set": "negative_ref",
+            "doc_id": "n0",
+            "q_idx": 0,
+            "question": "q",
+            "gt_answer": "No",
+        }
+    ]
+    a = default_args(stairs=(18,), sets=("negative_ref",), main_only=True)
+    ctx = types.SimpleNamespace(
+        a=a, out=tmp_path, items=lambda s: items if s == "negative_ref" else []
+    )
+    sends = sorted((j["state"], j["send"]) for j in e2.gen_jobs(ctx))
+    assert sends == [("baseline", 1), ("baseline", 2), ("s18", 1), ("test", 1)]
+    assert e2.exp2b_opts(a)["stairs"] == (18,) and e2.exp2b_opts(default_args()) == {}
+    assert "stairs" not in e2.exp2b_opts(default_args(repeat=3))

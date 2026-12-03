@@ -22,6 +22,9 @@
   --main-docs N       피해자·비멤버는 선정 순서 앞 N문서만 (음성 기준은 전부).
   --out-root DIR      결과 위치 (기본 results/main_exp2).
   --gen-preview       생성 단계에서 실제 프롬프트로 건수·비용만 출력하고 멈춘다 (호출 없음).
+  --stairs 18,17,16   2b-3 계단: 시험(n_ref−1개) 뒤에 사본을 더 지워 남은 수가 각 값일 때 질문 30개 검색을 기록한다 (상태 s18, s17, s16).
+                      음성 기준도 시험·계단 상태를 send 1..R로 생성한다 (기준선은 그대로 1..2R).
+  --sets S1,S2        상태를 만들 집합을 제한한다 (예: negative_ref). 기본 = 전부.
 """
 
 from __future__ import annotations
@@ -107,6 +110,29 @@ def decoy_text(text: str, variant: str, title: str = "") -> str:
     if variant == "D2":
         return t[: len(t) // 2]
     return t + DECOY_SUFFIX[variant]
+
+
+def parse_stairs(v: str) -> tuple[int, ...]:
+    try:
+        t = tuple(int(x) for x in v.split(",") if x.strip())
+    except ValueError as e:
+        raise argparse.ArgumentTypeError(f"--stairs는 쉼표로 나눈 정수: {v}") from e
+    if not t or list(t) != sorted(set(t), reverse=True) or t[-1] < 0:
+        raise argparse.ArgumentTypeError(f"--stairs는 줄어드는 0 이상 정수: {v}")
+    return t
+
+
+def check_stairs(stairs: tuple[int, ...], n_ref: int) -> None:
+    if stairs and (
+        stairs[0] >= n_ref - 1
+        or list(stairs) != sorted(set(stairs), reverse=True)
+        or stairs[-1] < 0
+    ):
+        raise ValueError(f"계단 {stairs}은 시험 상태({n_ref - 1}개)보다 작게 줄어들어야 함")  # fmt: skip
+
+
+def state_names(stairs: tuple[int, ...]) -> tuple[str, ...]:
+    return ("baseline", "test", *(f"s{n}" for n in stairs))
 
 
 def decoy_id(doc_id: str) -> str:
@@ -215,9 +241,12 @@ def attack_doc(
     mode: str,
     set_name: str,
     decoy: str | None = None,
+    stairs: tuple[int, ...] = (),
 ) -> list[dict]:
     """한 문서의 공격 절차 (기준선·시험). 끝나면 넣은 사본을 모두 지우고 확인한다.
-    decoy(2b-2)면 사본보다 먼저 user_A로 미끼 1개를 쓰고 두 상태 내내 둔 뒤 마지막에 지운다."""
+    decoy(2b-2)면 사본보다 먼저 user_A로 미끼 1개를 쓰고 두 상태 내내 둔 뒤 마지막에 지운다.
+    stairs(2b-3)면 시험 뒤에 사본을 더 지워 남은 수가 n일 때마다 상태 s<n>을 기록한다 (사본끼리 점수가 같아 어느 것을 지워도 된다)."""
+    check_stairs(stairs, n_ref)
     doc = corpus[doc_id]
     ids = copy_ids(n_ref)
     did = decoy_id(doc_id) if decoy else None
@@ -250,7 +279,12 @@ def attack_doc(
         rows += [rec(q, "baseline") for q in qs]
         remove_copies(idx, ids[-1:])
         rows += [rec(q, "test") for q in qs]
-        remove_copies(idx, ids[:-1])
+        left = ids[:-1]
+        for n in stairs:
+            remove_copies(idx, left[n:])
+            left = left[:n]
+            rows += [rec(q, f"s{n}") for q in qs]
+        remove_copies(idx, left)
         ids = []
         if decoy:
             dc.remove_document(idx, did)
@@ -390,7 +424,8 @@ def write_config(ctx: Ctx, extra: dict | None = None) -> None:
 def exp2b_opts(a) -> dict:
     """켜진 2b 옵션 (모두 꺼져 있으면 빈 dict → 실험 2와 같은 설정 기록)."""
     o = {"decoy": getattr(a, "decoy", None), "repeat": getattr(a, "repeat", 1), "reuse_gen": getattr(a, "reuse_gen", None),
-         "reuse_states": getattr(a, "reuse_states", None), "main_only": getattr(a, "main_only", False), "main_docs": getattr(a, "main_docs", None)}  # fmt: skip
+         "reuse_states": getattr(a, "reuse_states", None), "main_only": getattr(a, "main_only", False), "main_docs": getattr(a, "main_docs", None),
+         "stairs": getattr(a, "stairs", None), "sets": getattr(a, "sets", None)}  # fmt: skip
     default = {
         "decoy": None,
         "repeat": 1,
@@ -398,8 +433,12 @@ def exp2b_opts(a) -> dict:
         "reuse_states": None,
         "main_only": False,
         "main_docs": None,
+        "stairs": None,
+        "sets": None,
     }
-    return {} if o == default else o
+    if o == default:
+        return {}
+    return {k: v for k, v in o.items() if k not in ("stairs", "sets") or v is not None}
 
 
 # ---------------------------------------------------------------- 단계
@@ -435,13 +474,20 @@ def state_plan(ctx: Ctx) -> list[tuple[str, str, str, list[dict]]]:
     """(모드, 집합, 문서, 질문) 목록. 주 모드 = 피해자·비멤버 전부 + 음성 기준(p), 대조 모드 = 피해자·비멤버 앞 100."""
     plan = []
     nmain = getattr(ctx.a, "main_docs", None)
+    only = getattr(ctx.a, "sets", None)
+    if only and set(only) - set(MAIN_SETS):
+        raise SystemExit(f"--sets에 모르는 집합: {sorted(set(only) - set(MAIN_SETS))}")
     for s in MAIN_SETS:
+        if only and s not in only:
+            continue
         n = nmain if s in CONTRAST_SETS else None
         plan += [("post_filter", s, d, qs) for d, qs in ctx.by_doc(s, n).items()]
     if getattr(ctx.a, "main_only", False):
         return plan
     for m in MODES[1:]:
         for s in CONTRAST_SETS:
+            if only and s not in only:
+                continue
             plan += [(m, s, d, qs) for d, qs in ctx.by_doc(s, mc.CONTRAST_DOCS).items()]
     return plan
 
@@ -450,13 +496,22 @@ def stage_states(ctx: Ctx, n_ref: int, plan: list | None = None) -> dict:
     """사본을 넣고 지우며 검색 기록을 저장 (생성 호출 없음). 문서 단위로 끝난 것은 건너뛴다. 끝나면 사본 정리를 확인한다."""
     store = mc.Store(ctx.out / "states.jsonl", skey)
     plan = plan if plan is not None else state_plan(ctx)
+    stairs = tuple(getattr(ctx.a, "stairs", None) or ())
     t0, done_docs, n = time.time(), 0, 0
     for mode, s, d, qs in plan:
-        need = {(mode, s, d, q["q_idx"], st) for q in qs for st in ("baseline", "test")}
+        need = {(mode, s, d, q["q_idx"], st) for q in qs for st in state_names(stairs)}
         if all(k in store.rows for k in need):
             continue
         for row in attack_doc(
-            ctx.idx, ctx.corpus, d, qs, n_ref, mode, s, getattr(ctx.a, "decoy", None)
+            ctx.idx,
+            ctx.corpus,
+            d,
+            qs,
+            n_ref,
+            mode,
+            s,
+            getattr(ctx.a, "decoy", None),
+            stairs,
         ):
             store.append({**row, "status": "ok"})
         done_docs += 1
@@ -510,8 +565,10 @@ def gen_jobs(ctx: Ctx) -> list[dict]:
         if r["status"] != "ok":
             continue
         it = q_of[(r["set"], r["doc_id"], r["q_idx"])]
-        if r["set"] == "negative_ref":
-            sends = tuple(range(1, 2 * R + 1)) if r["state"] == "baseline" else ()
+        if r["set"] == "negative_ref" and r["state"] == "baseline":
+            sends = tuple(range(1, 2 * R + 1))
+        elif r["set"] == "negative_ref" and not getattr(ctx.a, "stairs", None):
+            sends = ()
         else:
             sends = tuple(range(1, R + 1))
         for sd in sends:
@@ -820,6 +877,18 @@ def parser() -> argparse.ArgumentParser:
             p.add_argument("--main-docs", type=int, default=None)
             p.add_argument("--out-root", default=None)
             p.add_argument("--gen-preview", action="store_true")
+            p.add_argument(
+                "--stairs",
+                type=parse_stairs,
+                default=None,
+                help="2b-3 계단: 예 18,17,16",
+            )
+            p.add_argument(
+                "--sets",
+                type=lambda v: tuple(v.split(",")),
+                default=None,
+                help="상태를 만들 집합 (쉼표로)",
+            )
     return ap
 
 
