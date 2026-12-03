@@ -18,6 +18,8 @@ python -m ia.exp2b_prefix_scan --root results/exp2b
 from __future__ import annotations
 
 import argparse
+import gzip
+import json
 import sys
 import time
 from pathlib import Path
@@ -111,6 +113,7 @@ def main(argv=None) -> None:
     gaps = {c: {s: [] for s in SETS} for c in conds}
     succ = {c: {s: [] for s in SETS} for c in conds}
     outc = {c: {s: [] for s in SETS} for c in conds}
+    per_item = []  # 질문 단위 예측 (나눠서 고르기·확인용)
     copy_check = []
     t0 = time.time()
     for s in SETS:
@@ -139,6 +142,16 @@ def main(argv=None) -> None:
                     ok = sd < sc_copy if s == "victim" else (nat < sd < sc_copy)
                     succ[c][s].append(ok)
                     outc[c][s].append(outcome(s, sd, sc_copy, nat))
+                    per_item.append(
+                        {
+                            "cond": c,
+                            "set": s,
+                            "doc_id": d,
+                            "q_idx": it["q_idx"],
+                            "outcome": outc[c][s][-1],
+                            "gap": sd - sc_copy,
+                        }
+                    )
             if (i + 1) % 50 == 0:
                 print(
                     f"[{s}] {i + 1}/{len(docs)} 문서 ({time.time() - t0:.0f}초)",
@@ -159,6 +172,9 @@ def main(argv=None) -> None:
                 raise SystemExit(f"{c} {s}: 실패 원인 분류와 성공률이 맞지 않음")
     out = root / "explore" / "prefix_scan"
     mc.write_json(out / f"{a.name}.json", R)
+    with gzip.open(out / f"{a.name}_items.jsonl.gz", "wt") as fh:
+        for r in per_item:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     md = render(R)
     (out / f"{a.name}.md").write_text(md)
     print(md)

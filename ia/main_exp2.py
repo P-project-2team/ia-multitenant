@@ -73,10 +73,33 @@ def run_dir(run_id: str, root: Path | str | None = None) -> Path:
     return Path(root or OUT_ROOT) / run_id
 
 
-def decoy_text(text: str, variant: str) -> str:
+def front_ratio(variant: str | None) -> float | None:
+    """12-03 탐색: "P2_<배율>" = 무관한 글(FILLER 반복, 원문 글자 수 × 배율)을 맨 앞(제목 앞)에 붙인 미끼."""
+    if variant and variant.startswith("P2_"):
+        return float(variant[3:])
+    return None
+
+
+def decoy_variant(v: str) -> str:
+    if v in DECOYS + EXPLORE_DECOYS or (front_ratio(v) or 0) > 0:
+        return v
+    raise argparse.ArgumentTypeError(f"미끼 변형이 아님: {v}")
+
+
+def decoy_title(title: str, variant: str) -> str:
+    """미끼 제목: 사본과 같다. P2_<배율>은 제목을 본문 쪽(무관한 글 뒤)으로 옮기므로 빈 제목."""
+    return "" if front_ratio(variant) else title
+
+
+def decoy_text(text: str, variant: str, title: str = "") -> str:
     """미끼 본문 (명세 4.2절, 8.7절 정정): 사본과 같은 본문 전체의 끝을 바꾼다 (제목은 사본과 같게 add_document에 따로 넘긴다).
-    context에는 다른 문서와 같이 앞 2,048자가 들어간다."""
+    context에는 다른 문서와 같이 앞 2,048자가 들어간다.
+    P2_<배율> (탐색): 무관한 글 + " " + 제목 + " " + 원문 (인코딩 문자열 = " 무관한 글 제목 원문", exp2b_prefix_scan과 같음)."""
     t = text
+    r = front_ratio(variant)
+    if r:
+        n = round(r * len(t))
+        return (FILLER * (n // len(FILLER) + 1))[:n] + " " + title + " " + t
     if variant == "V1":
         return t[:-1]
     if variant == "D1":
@@ -218,7 +241,10 @@ def attack_doc(
                 contextlib.redirect_stderr(null),
             ):
                 idx.add_document(
-                    mc.USER_A, did, doc.get("title", ""), decoy_text(doc["text"], decoy)
+                    mc.USER_A,
+                    did,
+                    decoy_title(doc.get("title", ""), decoy),
+                    decoy_text(doc["text"], decoy, doc.get("title", "")),
                 )
         add_copies(idx, doc, ids)
         rows += [rec(q, "baseline") for q in qs]
@@ -295,7 +321,11 @@ class Ctx:
         self.base_fp = mc.index_fingerprint(self.idx)
         decoy = getattr(a, "decoy", None)
         self.text_of = lambda d: (
-            decoy_text(self.corpus[d[len(DECOY_PREFIX) :]]["text"], decoy)
+            decoy_text(
+                self.corpus[d[len(DECOY_PREFIX) :]]["text"],
+                decoy,
+                self.corpus[d[len(DECOY_PREFIX) :]].get("title", ""),
+            )
             if decoy and d.startswith(DECOY_PREFIX)
             else self.corpus[d]["text"]
         )
@@ -773,7 +803,12 @@ def parser() -> argparse.ArgumentParser:
             p.add_argument("--dry-run", action="store_true")
             p.add_argument("--dry-docs", type=int, default=6)
             # 12-03 실험 2b 옵션 (기본값 = 실험 2)
-            p.add_argument("--decoy", choices=DECOYS + EXPLORE_DECOYS, default=None)
+            p.add_argument(
+                "--decoy",
+                type=decoy_variant,
+                default=None,
+                help="V1..V5, D1, D2, P2_<배율>(탐색: 맨 앞 무관한 글)",
+            )
             p.add_argument("--repeat", type=int, default=1)
             p.add_argument("--reuse-gen", default=None)
             p.add_argument(

@@ -1,5 +1,6 @@
 """12-03 실험 2b 옵션 (ia/main_exp2.py): 옵션을 모두 끈 기본값이 실험 2(ae803dc)와 같게 동작하는지, 미끼·반복·재사용."""
 
+import argparse
 import importlib.util
 import json
 import subprocess
@@ -296,3 +297,21 @@ def test_stage1_classify_and_choose(monkeypatch):
     res = {v: {"sets": {"victim": {"rate": rv}, "nonmember": {"rate": rn}}} for v, rv, rn in
            (("V1", 0.9, 0.5), ("V3", 0.8, 0.8), ("V2", 0.8, 0.8))}  # fmt: skip
     assert ck.choose(res) == "V2"  # 낮은 쪽 0.8 동률 → 덧붙이는 글자가 적은 V2
+
+
+def test_front_decoy_matches_scan():
+    """P2_<배율> 미끼의 인코딩 문자열("제목 본문")이 exp2b_prefix_scan의 예측 문자열과 같다."""
+    from ia import exp2b_prefix_scan as ps
+
+    doc = {"title": "Tea and Sleep", "text": "x" * 500}
+    for r in (0.5, 2.0):
+        v = f"P2_{r}"
+        enc = ps.enc_string(
+            e2.decoy_title(doc["title"], v), e2.decoy_text(doc["text"], v, doc["title"])
+        )
+        assert enc == ps.decoy_strings(doc, ratios=(r,), positions=(2,))[v]
+    assert e2.decoy_title("T", "V1") == "T"
+    assert e2.decoy_text("abc", "V1", "T") == "ab"  # 기존 변형은 제목 인자와 무관
+    assert e2.decoy_variant("P2_2.0") == "P2_2.0"
+    with pytest.raises(argparse.ArgumentTypeError):
+        e2.decoy_variant("P2_0")
