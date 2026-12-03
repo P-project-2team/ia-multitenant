@@ -373,3 +373,26 @@ def test_stairs_gen_jobs_and_opts(tmp_path):
     assert sends == [("baseline", 1), ("baseline", 2), ("s18", 1), ("test", 1)]
     assert e2.exp2b_opts(a)["stairs"] == (18,) and e2.exp2b_opts(default_args()) == {}
     assert "stairs" not in e2.exp2b_opts(default_args(repeat=3))
+
+
+def test_modes_filter_plan():
+    items = {s: [{"set": s, "doc_id": f"{s}{d}", "q_idx": 0, "question": "q", "gt_answer": "Yes"} for d in range(3)]
+             for s in ("victim", "nonmember", "negative_ref")}  # fmt: skip
+
+    class C:
+        def __init__(self, a):
+            self.a = a
+
+        def by_doc(self, s, n=None):
+            out = {it["doc_id"]: [it] for it in items[s]}
+            return {d: out[d] for d in (list(out)[:n] if n else list(out))}
+
+    a = default_args(
+        modes=("pre_filter", "post_filter_refill"), sets=("victim", "nonmember")
+    )
+    plan = e2.state_plan(C(a))
+    assert {m for m, *_ in plan} == {"pre_filter", "post_filter_refill"} and len(
+        plan
+    ) == 12
+    assert e2.exp2b_opts(a)["modes"] == ("pre_filter", "post_filter_refill")
+    assert "modes" not in e2.exp2b_opts(default_args(repeat=2))

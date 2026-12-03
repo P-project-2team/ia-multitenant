@@ -25,6 +25,7 @@
   --stairs 18,17,16   2b-3 계단: 시험(n_ref−1개) 뒤에 사본을 더 지워 남은 수가 각 값일 때 질문 30개 검색을 기록한다 (상태 s18, s17, s16).
                       음성 기준도 시험·계단 상태를 send 1..R로 생성한다 (기준선은 그대로 1..2R).
   --sets S1,S2        상태를 만들 집합을 제한한다 (예: negative_ref). 기본 = 전부.
+  --modes M1,M2       상태를 만들 검색 모드를 제한한다 (예: pre_filter,post_filter_refill). 주면 Naseh 기준값 검색도 하지 않는다.
 """
 
 from __future__ import annotations
@@ -425,7 +426,7 @@ def exp2b_opts(a) -> dict:
     """켜진 2b 옵션 (모두 꺼져 있으면 빈 dict → 실험 2와 같은 설정 기록)."""
     o = {"decoy": getattr(a, "decoy", None), "repeat": getattr(a, "repeat", 1), "reuse_gen": getattr(a, "reuse_gen", None),
          "reuse_states": getattr(a, "reuse_states", None), "main_only": getattr(a, "main_only", False), "main_docs": getattr(a, "main_docs", None),
-         "stairs": getattr(a, "stairs", None), "sets": getattr(a, "sets", None)}  # fmt: skip
+         "stairs": getattr(a, "stairs", None), "sets": getattr(a, "sets", None), "modes": getattr(a, "modes", None)}  # fmt: skip
     default = {
         "decoy": None,
         "repeat": 1,
@@ -435,10 +436,15 @@ def exp2b_opts(a) -> dict:
         "main_docs": None,
         "stairs": None,
         "sets": None,
+        "modes": None,
     }
     if o == default:
         return {}
-    return {k: v for k, v in o.items() if k not in ("stairs", "sets") or v is not None}
+    return {
+        k: v
+        for k, v in o.items()
+        if k not in ("stairs", "sets", "modes") or v is not None
+    }
 
 
 # ---------------------------------------------------------------- 단계
@@ -482,14 +488,17 @@ def state_plan(ctx: Ctx) -> list[tuple[str, str, str, list[dict]]]:
             continue
         n = nmain if s in CONTRAST_SETS else None
         plan += [("post_filter", s, d, qs) for d, qs in ctx.by_doc(s, n).items()]
+    modes = getattr(ctx.a, "modes", None)
+    if modes and set(modes) - set(MODES):
+        raise SystemExit(f"--modes에 모르는 모드: {sorted(set(modes) - set(MODES))}")
     if getattr(ctx.a, "main_only", False):
-        return plan
+        return [x for x in plan if not modes or x[0] in modes]
     for m in MODES[1:]:
         for s in CONTRAST_SETS:
             if only and s not in only:
                 continue
             plan += [(m, s, d, qs) for d, qs in ctx.by_doc(s, mc.CONTRAST_DOCS).items()]
-    return plan
+    return [x for x in plan if not modes or x[0] in modes]
 
 
 def stage_states(ctx: Ctx, n_ref: int, plan: list | None = None) -> dict:
@@ -523,7 +532,8 @@ def stage_states(ctx: Ctx, n_ref: int, plan: list | None = None) -> dict:
     nst = mc.Store(
         ctx.out / "states_naseh.jsonl", lambda r: (r["set"], r["doc_id"], r["q_idx"])
     )
-    for s in () if getattr(ctx.a, "main_only", False) else CONTRAST_SETS:
+    skip_naseh = getattr(ctx.a, "main_only", False) or getattr(ctx.a, "modes", None)
+    for s in () if skip_naseh else CONTRAST_SETS:
         for d, qs in ctx.by_doc(s).items():
             for q in qs:
                 if (s, d, q["q_idx"]) not in nst.rows:
@@ -882,6 +892,12 @@ def parser() -> argparse.ArgumentParser:
                 type=parse_stairs,
                 default=None,
                 help="2b-3 계단: 예 18,17,16",
+            )
+            p.add_argument(
+                "--modes",
+                type=lambda v: tuple(v.split(",")),
+                default=None,
+                help="상태를 만들 검색 모드 (쉼표로)",
             )
             p.add_argument(
                 "--sets",
