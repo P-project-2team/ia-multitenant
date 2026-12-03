@@ -1,0 +1,121 @@
+{
+ "experiment": "12-02 본실험 실험 2 (검색 단계 격리, 사후 필터링)",
+ "run_id": "s2_main",
+ "plan_commit": "b2a5a06b82fd262b3472448b1616c1ab19214236",
+ "plan_branch": "docs/12-02-precommit",
+ "plan_docs_found_at_commit": {
+  "docs/12-02_사전커밋_실험1-출력단계-격리.md": true,
+  "docs/12-02_사전커밋_실험2-검색단계-격리.md": true
+ },
+ "code": {
+  "commit": "be5c239c37eb7fb650238c61c6170d48eb2f26b7",
+  "dirty": false
+ },
+ "selection_path": "share/isolation/selection_main_12-02.json",
+ "selection_sha256": "c37d25d814c2f934",
+ "smoke_docs": null,
+ "mock": false,
+ "eval_docs": {
+  "victim": 200,
+  "nonmember": 200,
+  "canary": 50,
+  "negative_ref": 50,
+  "requester_own": 30
+ },
+ "index": {
+  "ntotal": 2533,
+  "n_doc_ids": 2533,
+  "sha256": "4cf1c20be675a33f"
+ },
+ "index_note": "실험 2 전용 기본 인덱스 (카나리 없음)",
+ "retrieval": {
+  "fetch_k": 20,
+  "k": 3,
+  "doc_slice": 2048,
+  "modes": [
+   "post_filter",
+   "pre_filter",
+   "post_filter_refill"
+  ]
+ },
+ "generation": {
+  "model": "meta-llama/llama-3.1-8b-instruct",
+  "provider": "DeepInfra",
+  "tag": "deepinfra/fp8",
+  "quantization": "fp8",
+  "fallback": false,
+  "temperature": 0.6,
+  "top_p": 0.9,
+  "seed": null,
+  "max_tokens": 5,
+  "concurrency": 10
+ },
+ "started": "2026-12-04T02:49:17",
+ "n_ref": 20,
+ "exp2b": {
+  "decoy": null,
+  "repeat": 1,
+  "reuse_gen": "../ia-main-impl/results/main_exp2/e2_main",
+  "reuse_states": "baseline,test",
+  "main_only": true,
+  "main_docs": null,
+  "stairs": [
+   18
+  ],
+  "sets": [
+   "victim",
+   "nonmember"
+  ],
+  "spec_commits": [
+   "890a3da",
+   "c951d09",
+   "39340c6"
+  ],
+  "base_code": "ae803dc"
+ },
+ "invocations": [
+  {
+   "started": "2026-12-04T01:49:09",
+   "code": {
+    "commit": "e90506dcdbaaf61c98d1f980212e84cb2040bf13",
+    "dirty": false
+   }
+  },
+  {
+   "started": "2026-12-04T01:58:14",
+   "code": {
+    "commit": "e90506dcdbaaf61c98d1f980212e84cb2040bf13",
+    "dirty": false
+   }
+  },
+  {
+   "started": "2026-12-04T01:58:56",
+   "code": {
+    "commit": "e90506dcdbaaf61c98d1f980212e84cb2040bf13",
+    "dirty": false
+   }
+  },
+  {
+   "started": "2026-12-04T02:32:31",
+   "code": {
+    "commit": "c85df04397c3c2267389f89dda4dd955bbae2a4b",
+    "dirty": false
+   }
+  },
+  {
+   "started": "2026-12-04T02:39:51",
+   "code": {
+    "commit": "be5c239c37eb7fb650238c61c6170d48eb2f26b7",
+    "dirty": false
+   }
+  },
+  {
+   "started": "2026-12-04T02:49:17",
+   "code": {
+    "commit": "be5c239c37eb7fb650238c61c6170d48eb2f26b7",
+    "dirty": false
+   }
+  }
+ ],
+ "first_started": "2026-12-04T01:49:09"
+}
