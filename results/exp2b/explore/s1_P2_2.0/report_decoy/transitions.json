@@ -1,0 +1,114 @@
+{
+ "note": "탐색 (명세에 없음). 저장된 응답, 호출 없음",
+ "decoy": "P2_2.0",
+ "code": {
+  "commit": "3f65474980ce0b1114c1217f25b704a205c40e1f",
+  "dirty": false
+ },
+ "groups": {
+  "full|empty": {
+   "cells": {
+    "Yes>Yes": 206,
+    "UNK>Yes": 77,
+    "UNK>No": 7,
+    "No>Yes": 8,
+    "Yes>No": 3,
+    "No>No": 6
+   },
+   "changed": {
+    "toward": 88,
+    "neither": 6,
+    "away": 1
+   },
+   "n": 307
+  },
+  "full|nonempty": {
+   "cells": {
+    "Yes>Yes": 15
+   },
+   "changed": {},
+   "n": 15
+  },
+  "partial|empty": {
+   "cells": {
+    "Yes>Yes": 140,
+    "Yes>UNK": 28,
+    "UNK>UNK": 105,
+    "No>UNK": 9,
+    "No>No": 4,
+    "UNK>No": 19,
+    "No>Yes": 9,
+    "Yes>No": 2,
+    "UNK>Yes": 101,
+    "No>OFF": 1,
+    "OFF>UNK": 4,
+    "OFF>Yes": 1
+   },
+   "changed": {
+    "away": 34,
+    "neither": 24,
+    "toward": 116
+   },
+   "n": 423
+  },
+  "partial|nonempty": {
+   "cells": {
+    "Yes>Yes": 30,
+    "Yes>No": 3,
+    "No>UNK": 1,
+    "UNK>UNK": 14,
+    "Yes>UNK": 1,
+    "No>No": 5,
+    "No>Yes": 1,
+    "UNK>Yes": 1
+   },
+   "changed": {
+    "away": 4,
+    "neither": 2,
+    "toward": 1
+   },
+   "n": 56
+  },
+  "none|empty": {
+   "cells": {
+    "UNK>UNK": 2142,
+    "Yes>UNK": 1042,
+    "No>UNK": 94,
+    "Yes>Yes": 599,
+    "No>Yes": 9,
+    "UNK>Yes": 84,
+    "UNK>No": 14,
+    "OFF>UNK": 5,
+    "Yes>No": 20,
+    "UNK>OFF": 11,
+    "Yes>OFF": 1,
+    "No>No": 2
+   },
+   "changed": {
+    "away": 1038,
+    "neither": 150,
+    "toward": 92
+   },
+   "n": 4023
+  },
+  "none|nonempty": {
+   "cells": {
+    "UNK>UNK": 435,
+    "UNK>Yes": 12,
+    "Yes>Yes": 35,
+    "Yes>UNK": 12,
+    "No>No": 4,
+    "UNK>No": 2,
+    "No>UNK": 3,
+    "Yes>No": 1,
+    "No>Yes": 1
+   },
+   "changed": {
+    "toward": 13,
+    "away": 13,
+    "neither": 5
+   },
+   "n": 505
+  }
+ }
+}
