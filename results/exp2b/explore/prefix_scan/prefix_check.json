@@ -1,0 +1,126 @@
+{
+ "note": "탐색 (명세에 없음). LLM 호출·인덱스 조작 없음",
+ "gte_max": 8192,
+ "tokens": {
+  "0.1": {
+   "docs": 400,
+   "median": 399.0,
+   "max": 1386,
+   "frac_over": 0.0,
+   "n_over": 0
+  },
+  "0.25": {
+   "docs": 400,
+   "median": 452.0,
+   "max": 1585,
+   "frac_over": 0.0,
+   "n_over": 0
+  },
+  "0.5": {
+   "docs": 400,
+   "median": 537.0,
+   "max": 1920,
+   "frac_over": 0.0,
+   "n_over": 0
+  },
+  "1.0": {
+   "docs": 400,
+   "median": 709.0,
+   "max": 2587,
+   "frac_over": 0.0,
+   "n_over": 0
+  },
+  "1.5": {
+   "docs": 400,
+   "median": 879.0,
+   "max": 3255,
+   "frac_over": 0.0,
+   "n_over": 0
+  },
+  "2.0": {
+   "docs": 400,
+   "median": 1048.5,
+   "max": 3922,
+   "frac_over": 0.0,
+   "n_over": 0
+  },
+  "2.5": {
+   "docs": 400,
+   "median": 1220.0,
+   "max": 4591,
+   "frac_over": 0.0,
+   "n_over": 0
+  },
+  "3.0": {
+   "docs": 400,
+   "median": 1389.5,
+   "max": 5259,
+   "frac_over": 0.0,
+   "n_over": 0
+  },
+  "4.0": {
+   "docs": 400,
+   "median": 1728.0,
+   "max": 6594,
+   "frac_over": 0.0,
+   "n_over": 0
+  }
+ },
+ "probe_docs_per_set": 100,
+ "probe": {
+  "P2_0.0": {
+   "n": 6000,
+   "median": 0.0,
+   "frac_above_copy": 0.0,
+   "filler_chars_median": 0.0
+  },
+  "P2_0.02": {
+   "n": 6000,
+   "median": 0.003496319055557251,
+   "frac_above_copy": 0.7421666666666666,
+   "filler_chars_median": 32.0
+  },
+  "P2_0.05": {
+   "n": 6000,
+   "median": 0.007069230079650879,
+   "frac_above_copy": 0.8258333333333333,
+   "filler_chars_median": 80.0
+  },
+  "P2_0.1": {
+   "n": 6000,
+   "median": 0.007188677787780762,
+   "frac_above_copy": 0.8263333333333334,
+   "filler_chars_median": 160.0
+  },
+  "P2_0.15": {
+   "n": 6000,
+   "median": 0.0046249330043792725,
+   "frac_above_copy": 0.6943333333333334,
+   "filler_chars_median": 239.5
+  },
+  "P2_0.25": {
+   "n": 6000,
+   "median": 0.0016081631183624268,
+   "frac_above_copy": 0.5605,
+   "filler_chars_median": 399.5
+  },
+  "P2_0.1_alt": {
+   "n": 6000,
+   "median": -0.0037751495838165283,
+   "frac_above_copy": 0.3586666666666667,
+   "filler_chars_median": 160.0
+  },
+  "P2_0.1_sentcut": {
+   "n": 6000,
+   "median": 0.00697249174118042,
+   "frac_above_copy": 0.8296666666666667,
+   "filler_chars_median": 147.0
+  },
+  "P2_1sent": {
+   "n": 6000,
+   "median": 0.0030440986156463623,
+   "frac_above_copy": 0.7466666666666667,
+   "filler_chars_median": 35.0
+  }
+ }
+}
