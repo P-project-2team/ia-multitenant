@@ -163,3 +163,16 @@
 - 코드를 쓰기 전에 레포 구조와 실험 2 코드를 읽고 **계획부터 보여 줄 것** (특히 실험 2 검색 함수의 입출력과, 백엔드를 어디에 끼울지)
 - 브랜치에서 작업하고 PR로 올린다 (main 직접 푸시 금지)
 - 0단계에서 하나라도 실패하면 보고하고 멈춘다
+
+## 10. 진행 상태 (12/05, 은상 지시로 중단)
+
+- 작업은 브랜치에만 둔다 (PR·main 머지 없음). 환경·0단계: `feat/12-04-exp3-pgvector`, 결과: `results/12-05-exp3-stage0`. 예비실험 러너: `feat/12-05-exp3-pilot`.
+- 예비실험 러너 `ia/main_exp3.py` (커밋 3f7abd4, 테스트 통과): pgvector 검색, 번호 사본, 삽입만 쓰는 절차, n_ref 측정, 문서마다 vacuum 정리. 실험 2 러너는 고치지 않았다.
+- 예비실험 계획: 피해자·비멤버 각 20문서 + 음성 기준 50문서, 응답은 새로 생성(약 5,400건, 약 120원 예상, 상한 500원), 같은 문서의 실험 2 결과와 나란히 보고.
+- **실행은 아직 결과 없음.** n_ref 측정 중에 멈췄다 (`results/main_exp3/e3_pilot`에는 config.json만 있음). 다시 시작하면 처음부터 잰다.
+- 다시 시작할 때 (실행하는 컴퓨터 기준):
+  1. `docker compose -f docker/pgvector/compose.yml up -d`
+  2. `python -m ia.main_exp3 run --run-id e3_pilot --stage states` (n_ref + 상태 기록, 0원, 처음이면 GTE 임베딩 캐시 계산에 약 17분 추가)
+  3. 시험 상태 A 문맥 수가 멤버 ≈ 0 / 비멤버 ≈ 1로 갈리는지 확인. 안 갈리면 생성하지 않는다
+  4. `--stage preview` (견적, 0원) → `--stage gen` (생성. 실행하는 컴퓨터에 `OPENROUTER_API_KEY`가 환경 변수나 레포 루트 `.env`에 있어야 한다)
+  5. `python -m ia.main_exp3 report --run-id e3_pilot` (실험 2 결과 `results/main_exp2/e2_main/`이 필요: `results/main-12-02` 브랜치에서 꺼낸다)
