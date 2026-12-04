@@ -177,3 +177,12 @@
   3. 시험 상태 A 문맥 수가 멤버 ≈ 0 / 비멤버 ≈ 1로 갈리는지 확인. 안 갈리면 생성하지 않는다
   4. `--stage preview` (견적, 0원) → `--stage gen` (생성. 실행하는 컴퓨터에 `OPENROUTER_API_KEY`가 환경 변수나 레포 루트 `.env`에 있어야 한다)
   5. `python -m ia.main_exp3 report --run-id e3_pilot` (실험 2 결과 `results/main_exp2/e2_main/`이 필요: `results/main-12-02` 브랜치에서 꺼낸다)
+
+### 10.1 예비실험 결과 (12/05, e3_pilot, 코드 0cbdc0f, 생성 6,000건 ₩65)
+
+- 절차: 계단식(2b-3)을 삽입만으로 (사본 38 → 39 → 40개), n_ref = ef_search = 40 (설정값 가정), 피해자·비멤버·음성 기준 각 20문서, λ·문턱은 음성 기준 20문서로 다시 정함 (λ = 1.86).
+- **판정: 실패.** AUC 0.945 (하한 0.846 통과), TPR@FPR 5% 0.250 (하한 0.621 미달). 기준: 2b-3 AUC 0.94, TPR@FPR 5% 0.690, 오차 10%.
+- **원인: 규모 축소.** 비멤버 20문서에서 FPR 5% = 오탐 1문서라 비멤버 한 문서(S = 0.138)가 TPR을 정했다. 같은 20/20문서의 2b-3(faiss)도 TPR@FPR 5% 0.300으로 같이 미달.
+  실험 3과 같은 문서 faiss의 AUC 짝지은 차이 구간 [−0.055, +0.039] (0 포함) — pgvector 때문이라는 증거 없음.
+- 결과·보고서: 브랜치 `results/12-05-exp3-pilot`의 `results/main_exp3/e3_pilot/report/` (report.md, cause.md).
+
