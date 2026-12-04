@@ -76,19 +76,21 @@ def test_mode_is_pgvector_only():
     assert e3.MODE == "pgvector_post_filter"
 
 
+def test_n_ref_is_ef_search_setting():
+    """공격자가 설정값을 안다고 가정: n_ref = hnsw.ef_search (재지 않는다)."""
+    assert e3.n_ref_from_settings(pgi.load_config()) == 40
+
+
 def test_insert_only_order_counts_and_cleanup(ctx):
     qs = [
         {"q_idx": 0, "question": "apple banana secret"},
         {"q_idx": 1, "question": "kiwi"},
     ]
     rows = e3.attack_doc(ctx, "victim", "v0", qs, n_ref=4)
-    assert [r["state"] for r in rows] == [
-        "test",
-        "test",
-        "baseline",
-        "baseline",
-    ]  # 시험 먼저, 기준선 나중
-    assert [r["n_copies_in_index"] for r in rows] == [3, 3, 4, 4]
+    # 계단식을 삽입만으로: n−2 → n−1(시험) → n(기준선)
+    want = [e3.STAIR, e3.STAIR, "test", "test", "baseline", "baseline"]
+    assert [r["state"] for r in rows] == want
+    assert [r["n_copies_in_index"] for r in rows] == [2, 2, 3, 3, 4, 4]
     for r in rows:
         assert r["mode"] == e3.MODE and r["plan_commit"] is None
         assert all(
