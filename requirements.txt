@@ -14,3 +14,5 @@ pyyaml
 pytest
 simple_parsing @ git+https://github.com/lebrice/SimpleParsing.git
 boto3  # Bedrock 근거 검사 확인 (ia/bedrock_guard.py, 12-02)
+psycopg[binary]  # 실험 3 pgvector 검색 백엔드 (ia/pg_index.py, 12-04)
+pgvector
