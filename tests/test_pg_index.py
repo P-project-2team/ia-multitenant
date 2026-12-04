@@ -62,9 +62,13 @@ def pg():
     p.conn.close()
 
 
-def test_default_config_leaves_undecided_values_open():
+def test_default_config_values():
     c = pgi.load_config()
-    assert c["owner_index"] is None  # 아직 정하지 않은 값 (명세 8절)
+    assert c["owner_index"] is False and c["n_ref"] == "measure"  # 12/05 확정
+    assert (
+        c["contrast"]["hnsw.iterative_scan"] == "strict_order"
+        and c["contrast"]["docs"] == 100
+    )
     assert c["background_n"] == "full" and c["mode"] == pgi.MODE  # 12/05 확정
     assert (
         c["reset_mode"] == "vacuum" and c["attack_procedure"] == "insert_only"
@@ -75,7 +79,7 @@ def test_default_config_leaves_undecided_values_open():
         "hnsw.max_scan_tuples": 20000,
     }
     with pytest.raises(ValueError):
-        pgi.require(c, "owner_index")
+        pgi.require({**c, "owner_index": None}, "owner_index")  # null이면 멈춤
 
 
 def test_filtered_search_only_allowed_owners(pg):
