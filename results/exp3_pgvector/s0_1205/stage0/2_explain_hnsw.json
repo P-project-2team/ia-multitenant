@@ -1,0 +1,5817 @@
+{
+ "pass": true,
+ "summary": {
+  "owner_index=False background=500 (rows 500)": {
+   "filtered_hnsw": 0,
+   "unfiltered_limit20_hnsw": 0,
+   "unfiltered_limit40_hnsw": 0,
+   "n": 9
+  },
+  "owner_index=False background=1000 (rows 1000)": {
+   "filtered_hnsw": 9,
+   "unfiltered_limit20_hnsw": 0,
+   "unfiltered_limit40_hnsw": 0,
+   "n": 9
+  },
+  "owner_index=False background=2000 (rows 2000)": {
+   "filtered_hnsw": 9,
+   "unfiltered_limit20_hnsw": 0,
+   "unfiltered_limit40_hnsw": 0,
+   "n": 9
+  },
+  "owner_index=False background=full (rows 2533)": {
+   "filtered_hnsw": 9,
+   "unfiltered_limit20_hnsw": 9,
+   "unfiltered_limit40_hnsw": 0,
+   "n": 9
+  },
+  "owner_index=True background=500 (rows 500)": {
+   "filtered_hnsw": 0,
+   "unfiltered_limit20_hnsw": 0,
+   "unfiltered_limit40_hnsw": 0,
+   "n": 9
+  },
+  "owner_index=True background=1000 (rows 1000)": {
+   "filtered_hnsw": 9,
+   "unfiltered_limit20_hnsw": 0,
+   "unfiltered_limit40_hnsw": 0,
+   "n": 9
+  },
+  "owner_index=True background=2000 (rows 2000)": {
+   "filtered_hnsw": 9,
+   "unfiltered_limit20_hnsw": 0,
+   "unfiltered_limit40_hnsw": 0,
+   "n": 9
+  },
+  "owner_index=True background=full (rows 2533)": {
+   "filtered_hnsw": 9,
+   "unfiltered_limit20_hnsw": 9,
+   "unfiltered_limit40_hnsw": 0,
+   "n": 9
+  }
+ },
+ "rows": [
+  {
+   "owner_index": false,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 4
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": false,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 500,
+   "n_rows": 500,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "filtered_uses_hnsw": false,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 300,
+     "removed_by_filter": 200
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 500,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 4
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 1000,
+   "n_rows": 1000,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 1000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": 2000,
+   "n_rows": 2000,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": false,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2000,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 2
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  },
+  {
+   "owner_index": true,
+   "background": "full",
+   "n_rows": 2533,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "filtered_uses_hnsw": true,
+   "filtered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 3,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": "(owner = ANY ('{user_A,shared}'::text[]))",
+     "rows": 3,
+     "removed_by_filter": 1
+    }
+   ],
+   "unfiltered_uses_hnsw": true,
+   "unfiltered_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Index Scan",
+     "index": "exp3_docs_hnsw",
+     "filter": null,
+     "rows": 20,
+     "removed_by_filter": null
+    }
+   ],
+   "unfiltered_ef_uses_hnsw": false,
+   "unfiltered_ef_nodes": [
+    {
+     "depth": 0,
+     "type": "Limit",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 1,
+     "type": "Sort",
+     "index": null,
+     "filter": null,
+     "rows": 40,
+     "removed_by_filter": null
+    },
+    {
+     "depth": 2,
+     "type": "Seq Scan",
+     "index": null,
+     "filter": null,
+     "rows": 2533,
+     "removed_by_filter": null
+    }
+   ]
+  }
+ ],
+ "rule": "전체 크기에서 권한 질의(LIMIT 3)가 HNSW Index Scan이어야 통과 (owner 인덱스 on·off). 무필터 점검 질의(LIMIT 20·40)와 작은 크기는 기록만. 강제 설정 없음.",
+ "sec": 4.8
+}

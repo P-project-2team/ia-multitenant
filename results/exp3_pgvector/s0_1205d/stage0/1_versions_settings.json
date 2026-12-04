@@ -1,0 +1,51 @@
+{
+ "pass": true,
+ "versions": {
+  "postgres": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "server_version_num": "170012",
+  "pgvector": "0.8.7"
+ },
+ "settings": {
+  "hnsw.ef_search": "40",
+  "hnsw.iterative_scan": "off",
+  "hnsw.max_scan_tuples": "20000",
+  "max_parallel_maintenance_workers": "2",
+  "maintenance_work_mem": "64MB",
+  "enable_seqscan": "on",
+  "enable_indexscan": "on",
+  "autovacuum": "on"
+ },
+ "session_matches_config": {
+  "hnsw.ef_search": true,
+  "hnsw.iterative_scan": true,
+  "hnsw.max_scan_tuples": true
+ },
+ "index_info": {
+  "indexes": [
+   {
+    "name": "exp3_docs_hnsw",
+    "method": "hnsw",
+    "reloptions": null,
+    "def": "CREATE INDEX exp3_docs_hnsw ON public.exp3_docs USING hnsw (embedding vector_ip_ops)",
+    "bytes": 20602880
+   },
+   {
+    "name": "exp3_docs_pkey",
+    "method": "btree",
+    "reloptions": null,
+    "def": "CREATE UNIQUE INDEX exp3_docs_pkey ON public.exp3_docs USING btree (doc_id)",
+    "bytes": 155648
+   }
+  ],
+  "hnsw_params_config": {
+   "_doc": "null = pgvector 기본값 사용 (실제 값은 메타데이터에 기록)",
+   "m": null,
+   "ef_construction": null
+  },
+  "hnsw_defaults_note": "reloptions가 비어 있으면 pgvector 기본값 (m = 16, ef_construction = 64, pgvector README)",
+  "opclass": "vector_ip_ops",
+  "operator": "<#>",
+  "owner_index": false
+ },
+ "sec": 0.9
+}

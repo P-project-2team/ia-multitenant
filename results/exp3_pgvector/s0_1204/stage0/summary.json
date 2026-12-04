@@ -1,0 +1,20 @@
+{
+ "0": {
+  "name": "vector_identity",
+  "pass": true,
+  "sec": 2.1
+ },
+ "1": {
+  "name": "versions_settings",
+  "pass": true,
+  "sec": 1.0
+ },
+ "2": {
+  "name": "explain_hnsw",
+  "pass": false,
+  "sec": 4.7
+ },
+ "stopped_at": 2,
+ "all_pass": false,
+ "sec": 1281.1
+}

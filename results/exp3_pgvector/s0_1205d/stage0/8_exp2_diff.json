@@ -1,0 +1,604 @@
+{
+ "pass": true,
+ "rows": [
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "n_copies": 0,
+   "exp2_docs": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "pg_docs": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "n_copies": 0,
+   "exp2_docs": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "pg_docs": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "n_copies": 0,
+   "exp2_docs": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "pg_docs": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "n_copies": 5,
+   "exp2_docs": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "pg_docs": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "n_copies": 5,
+   "exp2_docs": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "pg_docs": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "n_copies": 5,
+   "exp2_docs": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "pg_docs": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "n_copies": 39,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "n_copies": 39,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "n_copies": 39,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "n_copies": 60,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "n_copies": 60,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "n_copies": 60,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "n_copies": 0,
+   "exp2_docs": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "pg_docs": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "n_copies": 0,
+   "exp2_docs": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "pg_docs": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "n_copies": 0,
+   "exp2_docs": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "pg_docs": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "n_copies": 5,
+   "exp2_docs": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "pg_docs": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "n_copies": 5,
+   "exp2_docs": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "pg_docs": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "n_copies": 5,
+   "exp2_docs": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "pg_docs": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "n_copies": 39,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "n_copies": 39,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "n_copies": 39,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "n_copies": 60,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "n_copies": 60,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "n_copies": 60,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "n_copies": 0,
+   "exp2_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "pg_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "n_copies": 0,
+   "exp2_docs": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "pg_docs": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "n_copies": 0,
+   "exp2_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "pg_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "n_copies": 5,
+   "exp2_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "pg_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "n_copies": 5,
+   "exp2_docs": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "pg_docs": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "n_copies": 5,
+   "exp2_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "pg_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "same": true,
+   "exp2_n": 3,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "n_copies": 39,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "n_copies": 39,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "n_copies": 39,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "n_copies": 60,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "n_copies": 60,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  },
+  {
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "n_copies": 60,
+   "exp2_docs": [],
+   "pg_docs": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "same": false,
+   "exp2_n": 0,
+   "pg_n": 3
+  }
+ ],
+ "n_same": 18,
+ "n": 36,
+ "differences": [
+  "후보 수: 실험 2는 정확 검색 상위 fetch_k=20을 앱 코드에서 거른다. pgvector는 HNSW가 찾은 ef_search(기본 40)개 후보 안에서 WHERE로 거른다.",
+  "근사 검색: HNSW 후보는 정확한 상위 ef_search개가 아닐 수 있다 (3번 항목 비교).",
+  "다시 채우기: iterative_scan=off면 둘 다 모자라도 다시 채우지 않는다. pgvector는 iterative_scan을 켜면 채운다 (7번).",
+  "삭제: faiss IndexFlat.remove_ids는 즉시 사라진다. PostgreSQL은 DELETE 뒤 VACUUM 전까지 죽은 행이 인덱스에 남는다 (5번).",
+  "재현성: faiss 정확 검색은 인덱스를 다시 만들어도 같다. HNSW는 구축마다 그래프가 달라질 수 있다 (6번).",
+  "실행 계획: 플래너가 순차 스캔(정확 검색)을 고르면 HNSW 동작이 아니다 (2번). 강제 설정은 쓰지 않는다.",
+  "raw(필터 전 상위): 실험 2는 같은 후보에서 기록하지만, pgvector 백엔드는 필터 없는 질의를 따로 한다 (명세 8절 질문).",
+  "무필터 질의의 실행 계획은 LIMIT에 따라 바뀐다: 2,533행에서 LIMIT 20 이하는 HNSW, 30 이상은 순차 스캔(정확 검색). 실험 2의 fetch_k=20 raw는 HNSW 범위 안이다."
+ ],
+ "stage_results": {
+  "0": true,
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true
+ },
+ "sec": 11.6
+}

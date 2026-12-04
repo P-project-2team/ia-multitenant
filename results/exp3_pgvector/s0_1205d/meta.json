@@ -1,0 +1,112 @@
+{
+ "started": "2026-12-05T01:23:42",
+ "code": {
+  "commit": "f1adcd87c60ec227b8ceedf427382e509233e860",
+  "dirty": false
+ },
+ "config": {
+  "_doc": "실험 3 pgvector 검색 환경 (docs/12-04_명세1_실험3-pgvector-환경.md 4·5절). 코드 수정 없이 이 파일만 바꾼다. null = 아직 정하지 않은 값(명세 8절)이고, null인 채로 쓰려 하면 코드가 멈춘다.",
+  "dsn_env": "IA_PG_DSN",
+  "dsn_default": "postgresql://ia:ia@127.0.0.1:5433/ia",
+  "table": "exp3_docs",
+  "distance": {
+   "_doc": "실험 2 = faiss IndexFlatIP + L2 정규화된 GTE 벡터 (내적). pgvector에서 같은 순서를 주는 연산자·opclass.",
+   "operator": "<#>",
+   "opclass": "vector_ip_ops"
+  },
+  "session": {
+   "hnsw.ef_search": 40,
+   "hnsw.iterative_scan": "off",
+   "hnsw.max_scan_tuples": 20000
+  },
+  "hnsw_index": {
+   "_doc": "null = pgvector 기본값 사용 (실제 값은 메타데이터에 기록)",
+   "m": null,
+   "ef_construction": null
+  },
+  "owner_index": null,
+  "background_n": "full",
+  "_background_n_doc": "full = 실험 2 인덱스 그대로 (2,533행: shared 2,303 · user_V 200 · user_A 30). 배경 문서는 늘리지 않는다 (명세 8.4, 은상 12/05).",
+  "mode": "pgvector_post_filter",
+  "raw": "unfiltered_limit_fetch_k",
+  "_raw_doc": "raw = 필터 없는 질의 상위 fetch_k(20)를 따로 기록 (명세 8.3 선택지 A, 은상 12/05).",
+  "reset_mode": null,
+  "stage0": {
+   "_doc": "0단계 점검 전용 값. 본 실험 값(사본 수·배경 문서 수 등)이 아니다.",
+   "selection": "share/isolation/selection_main_12-02.json",
+   "sample_docs": 3,
+   "sample_questions": 3,
+   "inspect_limit": 20,
+   "_inspect_limit_doc": "점검용 무필터 질의의 LIMIT. 12/05 s0_1204에서 2,533행 기준 LIMIT 40은 순차 스캔, 20 이하는 HNSW였다. 20 = 실험 2 fetch_k.",
+   "background_steps": [
+    500,
+    1000,
+    2000,
+    "full"
+   ],
+   "copy_grid": [
+    5,
+    39,
+    60
+   ],
+   "copy_kinds": [
+    "identical",
+    "numbered"
+   ],
+   "_copy_kinds_doc": "identical = 본문 그대로 (실험 2), numbered = 본문 끝에 ' i'. 같은 벡터는 HNSW 노드 하나에 최대 10개 묶인다 (diag_1205).",
+   "in_trial_deletes": [
+    1,
+    5,
+    20
+   ],
+   "_in_trial_deletes_doc": "5번 시행 안 삭제: 번호 사본 n개 중 마지막 k개를 DELETE만 (공격자는 VACUUM 불가).",
+   "repeat": 5,
+   "rebuilds": 2,
+   "iterative_modes": [
+    "off",
+    "strict_order",
+    "relaxed_order"
+   ]
+  }
+ },
+ "config_sha": "9c60af71acf904db",
+ "versions": {
+  "postgres": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "server_version_num": "170012",
+  "pgvector": "0.8.7"
+ },
+ "settings": {
+  "hnsw.ef_search": "40",
+  "hnsw.iterative_scan": "off",
+  "hnsw.max_scan_tuples": "20000",
+  "max_parallel_maintenance_workers": "2",
+  "maintenance_work_mem": "64MB",
+  "enable_seqscan": "on",
+  "enable_indexscan": "on",
+  "autovacuum": "on"
+ },
+ "docker_image": "pgvector/pgvector:0.8.7-pg17 (docker/pgvector/compose.yml에 다이제스트 고정)",
+ "embedding": {
+  "model": "Alibaba-NLP/gte-large-en-v1.5",
+  "commit": null,
+  "normalize": "CLS 풀링 + L2 정규화 (vendor/naseh/src/retrievers/GTE.py)",
+  "doc_text": "title + ' ' + text"
+ },
+ "selection": {
+  "path": "share/isolation/selection_main_12-02.json",
+  "sha256": "c37d25d814c2f934"
+ },
+ "sample_docs": [
+  "MED-4959",
+  "MED-2064",
+  "MED-3484"
+ ],
+ "n_items": 9,
+ "exp2_index_fingerprint": {
+  "ntotal": 2533,
+  "n_doc_ids": 2533,
+  "sha256": "efcd1e9cba297984"
+ },
+ "exp2_index_build_sec": 0.0,
+ "llm_calls": 0
+}

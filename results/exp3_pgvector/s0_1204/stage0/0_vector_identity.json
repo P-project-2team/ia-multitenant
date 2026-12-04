@@ -1,0 +1,24 @@
+{
+ "pass": true,
+ "n_rows": 2533,
+ "n_faiss": 2533,
+ "n_vector_mismatch": 0,
+ "mismatch": [],
+ "owners_equal": true,
+ "faiss_fingerprint": {
+  "ntotal": 2533,
+  "n_doc_ids": 2533,
+  "sha256": "efcd1e9cba297984"
+ },
+ "pg_fingerprint": {
+  "ntotal": 2533,
+  "sha256": "140820b886e7b538"
+ },
+ "max_abs_diff_original_vs_copy_vector": {
+  "MED-4959": 0.0,
+  "MED-2064": 0.0,
+  "MED-3484": 0.0
+ },
+ "note": "사본 벡터는 add_document와 같은 encode_documents(batch_size=1). 원본과 차이가 0이면 거리 0인 동점.",
+ "sec": 2.1
+}

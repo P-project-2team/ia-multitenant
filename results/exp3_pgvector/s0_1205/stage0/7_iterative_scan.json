@@ -1,0 +1,1414 @@
+{
+ "pass": false,
+ "n_cases": 54,
+ "n_off_short": 0,
+ "n_filled_by_iterative": 0,
+ "rule": "off에서 k개 미만인 경우가 있고, 그 경우 strict_order·relaxed_order가 모두 k개를 채워야 통과 (없으면 확인 불가 = 실패)",
+ "rows": [
+  {
+   "owner_index": false,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "off": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "strict_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "relaxed_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "off": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "strict_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "relaxed_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "off": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "strict_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "relaxed_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "off": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "strict_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "relaxed_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "off": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "strict_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "relaxed_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "off": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "strict_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "relaxed_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "off": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "strict_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "relaxed_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "off": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "strict_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "relaxed_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "off": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "strict_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "relaxed_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "off": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "strict_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "relaxed_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "off": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "strict_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "relaxed_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "off": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "strict_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "relaxed_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "off": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "strict_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "relaxed_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "off": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "strict_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "relaxed_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "off": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "strict_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "relaxed_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ]
+  },
+  {
+   "owner_index": false,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "off": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "strict_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "relaxed_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "off": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "strict_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "relaxed_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "off": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "strict_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "relaxed_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "off": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "strict_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "relaxed_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "off": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "strict_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "relaxed_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "off": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "strict_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "relaxed_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-4959",
+   "q_idx": 0,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "off": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "strict_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ],
+   "relaxed_order": [
+    "MED-1288",
+    "MED-1570",
+    "MED-5094"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-4959",
+   "q_idx": 1,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "off": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "strict_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ],
+   "relaxed_order": [
+    "MED-4381",
+    "MED-4960",
+    "MED-1285"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-4959",
+   "q_idx": 2,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "off": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "strict_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ],
+   "relaxed_order": [
+    "MED-4960",
+    "MED-3034",
+    "MED-4966"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "off": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "strict_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "relaxed_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "off": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "strict_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "relaxed_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-2064",
+   "q_idx": 0,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "off": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "strict_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ],
+   "relaxed_order": [
+    "MED-2693",
+    "MED-4040",
+    "MED-2073"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-2064",
+   "q_idx": 1,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-4040",
+    "MED-5076"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-2064",
+   "q_idx": 2,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "off": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "strict_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ],
+   "relaxed_order": [
+    "MED-2073",
+    "MED-5076",
+    "MED-5074"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "off": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "strict_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "relaxed_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "n_copies": 5,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "off": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "strict_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "relaxed_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "n_copies": 39,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-3484",
+   "q_idx": 0,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-1564"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-3484",
+   "q_idx": 1,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "off": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "strict_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ],
+   "relaxed_order": [
+    "MED-4448",
+    "MED-2323",
+    "MED-5116"
+   ]
+  },
+  {
+   "owner_index": true,
+   "doc_id": "MED-3484",
+   "q_idx": 2,
+   "n_copies": 60,
+   "exact_top_k": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "off": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "strict_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ],
+   "relaxed_order": [
+    "MED-5116",
+    "MED-4448",
+    "MED-4051"
+   ]
+  }
+ ],
+ "sec": 38.1
+}

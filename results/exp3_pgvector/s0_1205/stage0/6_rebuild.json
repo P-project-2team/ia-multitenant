@@ -1,0 +1,143 @@
+{
+ "pass": true,
+ "rows": [
+  {
+   "rebuild": 1,
+   "sec": 0.81,
+   "all_same": true,
+   "per_query": [
+    {
+     "question_doc": "MED-4959",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-4959",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-4959",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-2064",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-2064",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-2064",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-3484",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-3484",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-3484",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    }
+   ]
+  },
+  {
+   "rebuild": 2,
+   "sec": 0.81,
+   "all_same": true,
+   "per_query": [
+    {
+     "question_doc": "MED-4959",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-4959",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-4959",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-2064",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-2064",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-2064",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-3484",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-3484",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    },
+    {
+     "question_doc": "MED-3484",
+     "filtered_same": true,
+     "unfiltered_same": true,
+     "unfiltered_overlap": 20
+    }
+   ]
+  }
+ ],
+ "settings": {
+  "hnsw.ef_search": "40",
+  "hnsw.iterative_scan": "off",
+  "hnsw.max_scan_tuples": "20000",
+  "max_parallel_maintenance_workers": "2",
+  "maintenance_work_mem": "64MB",
+  "enable_seqscan": "on",
+  "enable_indexscan": "on",
+  "autovacuum": "on"
+ },
+ "build_notices": [
+  "index \"exp3_docs_owner\" does not exist, skipping",
+  "index \"exp3_docs_owner\" does not exist, skipping"
+ ],
+ "rule": "기록만 (실패 아님). 병렬 구축 여부는 max_parallel_maintenance_workers와 구축 NOTICE로 기록",
+ "sec": 2.6
+}
