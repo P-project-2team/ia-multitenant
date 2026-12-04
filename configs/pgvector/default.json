@@ -24,7 +24,10 @@
  "mode": "pgvector_post_filter",
  "raw": "unfiltered_limit_fetch_k",
  "_raw_doc": "raw = 필터 없는 질의 상위 fetch_k(20)를 따로 기록 (명세 8.3 선택지 A, 은상 12/05).",
- "reset_mode": null,
+ "reset_mode": "vacuum",
+ "_reset_mode_doc": "시행 사이 실험자 정리 (공격자 능력 아님). 0단계 5번에서 기본 상태를 모두 되돌린 가장 가벼운 방식 (이유진 12/05, 은상 위임).",
+ "attack_procedure": "insert_only",
+ "_attack_procedure_doc": "공격 절차는 삽입만: 사본 n_ref−1개 → 질의(시험) → 1개 추가 → 질의(기준선). 공격자는 VACUUM 불가라 삭제는 시행 안에서 쓰지 않는다 (명세 8.5 질문 5, 이유진 12/05). 백엔드는 이 값을 쓰지 않고 1단계 공격 코드가 읽는다.",
  "stage0": {
   "_doc": "0단계 점검 전용 값. 본 실험 값(사본 수·배경 문서 수 등)이 아니다.",
   "selection": "share/isolation/selection_main_12-02.json",

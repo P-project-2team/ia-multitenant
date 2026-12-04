@@ -64,16 +64,18 @@ def pg():
 
 def test_default_config_leaves_undecided_values_open():
     c = pgi.load_config()
-    for k in ("owner_index", "reset_mode"):  # 아직 정하지 않은 값 (명세 8절)
-        assert c[k] is None
+    assert c["owner_index"] is None  # 아직 정하지 않은 값 (명세 8절)
     assert c["background_n"] == "full" and c["mode"] == pgi.MODE  # 12/05 확정
+    assert (
+        c["reset_mode"] == "vacuum" and c["attack_procedure"] == "insert_only"
+    )  # 12/05 확정
     assert c["session"] == {
         "hnsw.ef_search": 40,
         "hnsw.iterative_scan": "off",
         "hnsw.max_scan_tuples": 20000,
     }
     with pytest.raises(ValueError):
-        pgi.require(c, "reset_mode")
+        pgi.require(c, "owner_index")
 
 
 def test_filtered_search_only_allowed_owners(pg):
@@ -119,8 +121,12 @@ def test_add_remove_and_reset_modes(pg):
         pg.add_document("user_B", "copy_001", "", "apple")
         pg.reset(mode)
         assert pg.fingerprint() == fp0
+    pg.add_document("user_B", "copy_002", "", "apple")
+    pg.reset()  # 설정 reset_mode = vacuum
+    assert pg.fingerprint() == fp0
+    pg.cfg = {**pg.cfg, "reset_mode": None}
     with pytest.raises(ValueError):
-        pg.reset()  # 설정 reset_mode = null → 멈춤
+        pg.reset()  # null이면 멈춤
 
 
 def test_session_settings_and_no_forcing(pg):
