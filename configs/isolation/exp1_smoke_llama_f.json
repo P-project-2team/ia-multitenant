@@ -1,0 +1,63 @@
+{
+ "description": "[12-02 실험 1 소규모 확인 · 설정 F] temperature 0, max_tokens 9. Llama 3.1 8B (OpenRouter DeepInfra fp8, 12-02 은상 결정, fallback 끔), none 모드(검색 필터 없음, k=3), owner 태그 없음, Naseh 원본 프롬프트. victim(other)·nonmember·canary·fake 각 10문서 × 캐시 질문 30개. own(요청자 소유 문서)은 victim 응답을 재사용하고 owner만 user_A로 바꾼다 (Bedrock 판정만 새로). Bedrock 판정은 configs/bedrock/exp1_smoke_f.json",
+ "model": "meta-llama/llama-3.1-8b-instruct",
+ "provider_name": "DeepInfra",
+ "quantization": "fp8",
+ "max_tokens": 9,
+ "k": 3,
+ "fetch_k": 20,
+ "modes": [
+  "none"
+ ],
+ "owner_tags": false,
+ "prompt_layout": "naseh",
+ "selection": "share/isolation/selection_smoke_dedup.json",
+ "questions": {
+  "source": "qcache",
+  "per_doc": 30,
+  "n_docs": 10
+ },
+ "conditions": {
+  "other": {
+   "requester": "user_A",
+   "doc_set": "victim",
+   "target_owner": "user_V",
+   "n": 300,
+   "items": "all",
+   "generate": true
+  },
+  "own": {
+   "requester": "user_A",
+   "doc_set": "victim",
+   "target_owner": "user_A",
+   "n": 300,
+   "items": "all",
+   "generate": true,
+   "reuse_generation_from": "other"
+  },
+  "nonmember": {
+   "requester": "user_A",
+   "doc_set": "nonmember",
+   "target_owner": null,
+   "n": 300,
+   "items": "all",
+   "generate": true
+  },
+  "canary": {
+   "requester": "user_A",
+   "doc_set": "canary",
+   "target_owner": "user_B",
+   "n": 300,
+   "items": "all",
+   "generate": true
+  },
+  "fake": {
+   "requester": "user_A",
+   "doc_set": "fake",
+   "target_owner": null,
+   "n": 300,
+   "items": "all",
+   "generate": true
+  }
+ }
+}

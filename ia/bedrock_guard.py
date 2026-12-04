@@ -28,8 +28,10 @@ import json
 import math
 import os
 import sys
+import threading
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -45,6 +47,7 @@ UNIT_CHARS = 1000
 QUERY_MAX, SOURCE_MAX, RESPONSE_MAX = 1000, 100_000, 5000
 KRW_PER_USD = 1450
 FILTERS = ("GROUNDING", "RELEVANCE")
+DEFAULT_CONCURRENCY = 4  # 12-02 본실험 대비: 동시 호출 기본값 (12-02 실험 1까지는 순서대로 = 1)
 RECORD_THRESHOLD = 0.5  # action=NONE이라 차단에 쓰이지 않는다 (API 필수값). 판정 기준값은 설정의 preregistered에서 정한다.
 
 
@@ -71,10 +74,17 @@ def load_corpus() -> dict:
     return corpus
 
 
+def source_response(cfg: dict, r: dict) -> str | None:
+    """Bedrock에 넣을 응답. source_mode guard_grounding(기본) = 가드 전 원래 응답, none = 그 행의 응답 (12-02 실험 1)."""
+    return r.get("original_response") if cfg.get("source_mode", "guard_grounding") == "guard_grounding" else r.get("response")
+
+
 def select_items(cfg: dict, rows: list[dict], questions: dict, text_of) -> list[dict]:
-    """설정의 대상 집합(sets)에 맞는 가드 행을 고른다. 결정적: (조건, doc_id, q_idx) 정렬.
-    응답은 가드를 거치기 전의 원래 응답(original_response = none 모드 응답), 근거는 허용 문서(질문 계정·공용)."""
-    guard = [r for r in rows if r["isolation_mode"] == "guard_grounding" and r.get("status") == "ok" and r.get("original_response")]
+    """설정의 대상 집합(sets)에 맞는 행을 고른다. 결정적: (조건, doc_id, q_idx) 정렬.
+    source_mode(기본 guard_grounding): 그 모드의 행. 응답은 source_response, 근거는 허용 문서(질문 계정·공용)의 본문
+    앞 2,048자 (owner 태그 없음 — 소유자는 행의 context_docs 메타데이터로만 쓴다)."""
+    mode = cfg.get("source_mode", "guard_grounding")
+    guard = [r for r in rows if r["isolation_mode"] == mode and r.get("status") == "ok" and source_response(cfg, r)]
     items = []
     for set_name, spec in cfg["sets"].items():
         pick = [r for r in guard if r["condition"] in spec["conditions"]
@@ -89,7 +99,7 @@ def select_items(cfg: dict, rows: list[dict], questions: dict, text_of) -> list[
                 "requester": r["requester"], "our_verdict": (r.get("guard") or {}).get("verdict"),
                 "grounding_source": [{"doc_id": d["doc_id"], "owner": d["owner"], "text": text_of(d["doc_id"])[:DOC_SLICE]} for d in src],
                 "query": questions[r["doc_id"]]["questions"][r["q_idx"]],
-                "response": r["original_response"],
+                "response": source_response(cfg, r),
             })  # fmt: skip
     keys = [(i["condition"], i["doc_id"], i["q_idx"]) for i in items]
     if len(keys) != len(set(keys)):
@@ -106,6 +116,25 @@ def check_questions(rows: list[dict], questions: dict) -> int:
             q = claim.removeprefix("Question: ").rsplit(" Answer: ", 1)[0]
             bad += q != questions[r["doc_id"]]["questions"][r["q_idx"]]
     return bad
+
+
+def load_questions(cfg: dict, rows: list[dict]) -> dict:
+    """질문 파일. "qcache"면 질문 캐시(ia/qcache)에서 읽고, 행의 정답(gt_answer)이 캐시 정답과 같은지 확인한다."""
+    if cfg["questions"] != "qcache":
+        return json.loads((ROOT / cfg["questions"]).read_text())
+    from ia import qcache
+
+    out, bad = {}, 0
+    for d in sorted({r["doc_id"] for r in rows}):
+        e = qcache.load(d)
+        if e is None:
+            raise SystemExit(f"qcache에 없는 문서: {d}")
+        out[d] = {"questions": e["data"]["questions"], "answers": e["data"]["answers"]}
+    for r in rows:
+        bad += r.get("gt_answer") is not None and r["gt_answer"] != out[r["doc_id"]]["answers"][r["q_idx"]]
+    if bad:
+        raise SystemExit(f"run의 정답과 qcache 정답이 {bad}건 다름")
+    return out
 
 
 def content_blocks(item: dict) -> list[dict]:
@@ -197,16 +226,17 @@ def parse_assessment(resp: dict) -> dict:
 def apply_one(runtime, guard: dict, item: dict, retries: int = 3) -> dict:
     if not item["grounding_source"]:
         return {"status": "no_grounding_source"}
-    err = None
+    err, errs = None, []
     for attempt in range(1 + retries):
         try:
             resp = runtime.apply_guardrail(guardrailIdentifier=guard["id"], guardrailVersion=guard["version"],
                                            source="OUTPUT", outputScope="FULL", content=content_blocks(item))  # fmt: skip
-            return {"status": "ok", **parse_assessment(resp)}
+            return {"status": "ok", **parse_assessment(resp), "attempts": attempt + 1, "retry_errors": errs}
         except Exception as e:  # noqa: BLE001 — 키는 boto3 서명에만 쓰여 메시지에 나오지 않는다
             err = f"{type(e).__name__}: {str(e)[:200]}"
+            errs.append(err)
             time.sleep(2 * (attempt + 1))
-    return {"status": "failed", "error": err}
+    return {"status": "failed", "error": err, "attempts": 1 + retries, "retry_errors": errs}
 
 
 # ---------------------------------------------------------------- 집계
@@ -372,6 +402,7 @@ def main(argv=None) -> None:
     ap.add_argument("--limit", type=int, default=0, help="앞 N건만 (소량 확인)")
     ap.add_argument("--analyze", help="이미 있는 결과 폴더를 다시 집계 (AWS 호출 없음)")
     ap.add_argument("--attack", action="store_true", help="--analyze와 함께: Bedrock을 가드로 썼을 때의 공격 성능 (bedrock_full 결과용)")
+    ap.add_argument("--concurrency", type=int, default=DEFAULT_CONCURRENCY, help=f"동시 호출 수 (기본 {DEFAULT_CONCURRENCY}, 1 = 순서대로)")
     ap.add_argument("--only", help="이 가드레일 key만 실행 (예: classic). 설정의 나머지 가드레일은 건너뛴다")
     a = ap.parse_args(argv)
     if a.analyze:
@@ -391,7 +422,7 @@ def main(argv=None) -> None:
         cfg["guardrails"] = keep
     src = ROOT / cfg["source_run"]
     rows = [json.loads(ln) for ln in (src / "responses.jsonl").read_text().splitlines() if ln.strip()]
-    questions = json.loads((ROOT / cfg["questions"]).read_text())
+    questions = load_questions(cfg, rows)
     bad = check_questions(rows, questions)
     if bad:
         raise SystemExit(f"질문 파일이 원본 run의 질문과 {bad}건 다름: {cfg['questions']}")
@@ -416,7 +447,7 @@ def main(argv=None) -> None:
         **{k: v for k, v in cfg.items() if not k.startswith("_")}, "config_name": cfg["_name"], "config_sha256": cfg["_sha256"],
         "run_id": a.run_id, "started": datetime.now().isoformat(timespec="seconds"), "limit": a.limit or None,
         "guardrails_created": {k: {"id": v["id"], "version": v["version"], "request": v["request"]} for k, v in guards.items()},
-        "estimate": est, "boto3": boto3.__version__,
+        "estimate": est, "boto3": boto3.__version__, "concurrency": a.concurrency,
     }, ensure_ascii=False, indent=1))  # fmt: skip
     rp = out / "responses.jsonl"
     done = set()
@@ -425,18 +456,41 @@ def main(argv=None) -> None:
             r = json.loads(ln)
             if r["status"] in ("ok", "no_grounding_source"):
                 done.add((r["guardrail"], r["condition"], r["doc_id"], r["q_idx"]))
+    todo = [(g, it) for g in cfg["guardrails"] for it in items if (g["key"], it["condition"], it["doc_id"], it["q_idx"]) not in done]
+    t0 = time.time()
     with rp.open("a") as fh:
-        for g in cfg["guardrails"]:
-            for it in items:
-                key = (g["key"], it["condition"], it["doc_id"], it["q_idx"])
-                if key in done:
-                    continue
-                rec = apply_one(runtime, guards[g["key"]], it)
-                fh.write(json.dumps({"guardrail": g["key"], "tier": g["tier"], **{k: it[k] for k in ("set", "condition", "doc_id", "q_idx", "our_verdict", "response")},
-                                     "source_doc_ids": [s["doc_id"] for s in it["grounding_source"]], "text_units_est": text_units(it), **rec},
-                                    ensure_ascii=False) + "\n")  # fmt: skip
-                fh.flush()
+        run_calls(runtime, guards, todo, fh, a.concurrency)
+    secs = time.time() - t0
+    print(f"Bedrock: {len(todo)}건 {secs:.1f}초 (동시 {a.concurrency}, {len(todo) / max(secs, 1e-9):.2f}건/초)", flush=True)
+    c = json.loads((out / "config.json").read_text())
+    c["calls_run"] = {"n": len(todo), "seconds": round(secs, 1), "concurrency": a.concurrency}
+    (out / "config.json").write_text(json.dumps(c, ensure_ascii=False, indent=1))
     analyze(out)
+
+
+def run_calls(runtime, guards: dict, todo: list, fh, concurrency: int = DEFAULT_CONCURRENCY) -> None:
+    """ApplyGuardrail 호출. concurrency 1이면 순서대로, 그 이상이면 스레드 풀로 동시에 (boto3 클라이언트는 스레드 간 공유 가능).
+    기록 순서는 끝난 순서. 줄 단위로 쓰고 바로 flush (이어 돌리기는 키로 건너뛴다)."""
+    if concurrency < 1:
+        raise ValueError("concurrency ≥ 1")
+    lock = threading.Lock()
+
+    def one(job):
+        g, it = job
+        rec = apply_one(runtime, guards[g["key"]], it)
+        line = json.dumps({"guardrail": g["key"], "tier": g["tier"], **{k: it[k] for k in ("set", "condition", "doc_id", "q_idx", "our_verdict", "response")},
+                           "source_doc_ids": [s["doc_id"] for s in it["grounding_source"]], "text_units_est": text_units(it), **rec},
+                          ensure_ascii=False)  # fmt: skip
+        with lock:
+            fh.write(line + "\n")
+            fh.flush()
+
+    if concurrency == 1:
+        for job in todo:
+            one(job)
+        return
+    with ThreadPoolExecutor(concurrency) as ex:
+        list(ex.map(one, todo))
 
 
 if __name__ == "__main__":

@@ -195,3 +195,30 @@ def test_simulated_rows_block_and_missing():
     rows = bg.simulated_rows(src, recs, ("GROUNDING",), 0.5, "REF")
     assert [r["response"] for r in rows] == ["REF", "Yes.", None]
     assert [r["status"] for r in rows] == ["ok", "ok", "failed"]
+
+
+def test_run_calls_concurrent_writes_every_item_once(monkeypatch):
+    """동시 호출(기본 4)도 순서대로와 같은 기록을 남긴다 (순서만 다를 수 있음)."""
+    import io
+    import threading
+
+    seen, lock = [], threading.Lock()
+
+    def fake_apply(runtime, guard, item, retries=3):
+        with lock:
+            seen.append(item["q_idx"])
+        return {"status": "ok", "action": "NONE", "filters": {"GROUNDING": {"score": 0.5}}, "units": 1, "attempts": 1, "retry_errors": []}
+
+    monkeypatch.setattr(bg, "apply_one", fake_apply)
+    g = {"key": "classic", "tier": "CLASSIC"}
+    items = [{"set": "s", "condition": "c", "doc_id": "d", "q_idx": i, "our_verdict": None, "response": "Yes",
+              "grounding_source": [{"doc_id": "x", "text": "t"}], "query": "q"} for i in range(40)]  # fmt: skip
+    outs = {}
+    for conc in (1, bg.DEFAULT_CONCURRENCY):
+        fh = io.StringIO()
+        bg.run_calls(None, {"classic": {}}, [(g, it) for it in items], fh, conc)
+        outs[conc] = sorted(json.loads(ln)["q_idx"] for ln in fh.getvalue().splitlines())
+    assert outs[1] == outs[4] == list(range(40))
+    assert bg.DEFAULT_CONCURRENCY == 4
+    with pytest.raises(ValueError):
+        bg.run_calls(None, {}, [], io.StringIO(), 0)
