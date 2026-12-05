@@ -1,0 +1,193 @@
+{
+ "experiment": "12-05 실험 3 예비실험 (명세 12-04_명세1 8.2)",
+ "run_id": "e3_main",
+ "code": {
+  "commit": "22dcd7d3235a7fba31784439fc981a03a1b433b5",
+  "dirty": false
+ },
+ "selection_path": "/Users/yujin/ia-multitenant/share/isolation/selection_main_12-02.json",
+ "selection_sha256": "c37d25d814c2f934",
+ "docs": {
+  "victim": 200,
+  "nonmember": 200,
+  "negative_ref": 50
+ },
+ "pgvector": {
+  "config": {
+   "_doc": "실험 3 pgvector 검색 환경 (docs/12-04_명세1_실험3-pgvector-환경.md 4·5절). 코드 수정 없이 이 파일만 바꾼다. null = 아직 정하지 않은 값(명세 8절)이고, null인 채로 쓰려 하면 코드가 멈춘다.",
+   "dsn_env": "IA_PG_DSN",
+   "dsn_default": "postgresql://ia:ia@127.0.0.1:5433/ia",
+   "table": "exp3_docs",
+   "distance": {
+    "_doc": "실험 2 = faiss IndexFlatIP + L2 정규화된 GTE 벡터 (내적). pgvector에서 같은 순서를 주는 연산자·opclass.",
+    "operator": "<#>",
+    "opclass": "vector_ip_ops"
+   },
+   "session": {
+    "hnsw.ef_search": 40,
+    "hnsw.iterative_scan": "off",
+    "hnsw.max_scan_tuples": 20000
+   },
+   "hnsw_index": {
+    "_doc": "null = pgvector 기본값 사용 (실제 값은 메타데이터에 기록)",
+    "m": null,
+    "ef_construction": null
+   },
+   "owner_index": false,
+   "_owner_index_doc": "owner 열 B-tree 인덱스 만들지 않음. 0단계에서 on/off 결과가 모든 항목에서 같았다 (이유진 12/05).",
+   "n_ref": "measure",
+   "_n_ref_doc": "사본 수는 고정하지 않고 실험 2와 같은 규칙으로 pgvector에서 잰다: 음성 기준 50문서, 문서당 질문 5개, 번호 사본을 하나씩 늘려 A 문맥이 처음 비는 수의 최빈값(동률이면 작은 값). 진단에서는 38~39 (이유진 12/05).",
+   "contrast": {
+    "hnsw.iterative_scan": "strict_order",
+    "sets": [
+     "victim",
+     "nonmember"
+    ],
+    "docs": 100
+   },
+   "_contrast_doc": "본 조건 = iterative_scan off (session 값). 대조 조건 = strict_order, 피해자·비멤버 앞 100문서 (실험 2 대조 모드와 같은 범위). relaxed_order는 0단계에서 strict와 같아 쓰지 않는다 (이유진 12/05).",
+   "background_n": "full",
+   "_background_n_doc": "full = 실험 2 인덱스 그대로 (2,533행: shared 2,303 · user_V 200 · user_A 30). 배경 문서는 늘리지 않는다 (명세 8.4, 은상 12/05).",
+   "mode": "pgvector_post_filter",
+   "raw": "unfiltered_limit_fetch_k",
+   "_raw_doc": "raw = 필터 없는 질의 상위 fetch_k(20)를 따로 기록 (명세 8.3 선택지 A, 은상 12/05).",
+   "reset_mode": "vacuum",
+   "_reset_mode_doc": "시행 사이 실험자 정리 (공격자 능력 아님). 0단계 5번에서 기본 상태를 모두 되돌린 가장 가벼운 방식 (이유진 12/05, 은상 위임).",
+   "attack_procedure": "insert_only",
+   "_attack_procedure_doc": "공격 절차는 삽입만: 사본 n_ref−1개 → 질의(시험) → 1개 추가 → 질의(기준선). 공격자는 VACUUM 불가라 삭제는 시행 안에서 쓰지 않는다 (명세 8.5 질문 5, 이유진 12/05). 백엔드는 이 값을 쓰지 않고 1단계 공격 코드가 읽는다.",
+   "stage0": {
+    "_doc": "0단계 점검 전용 값. 본 실험 값(사본 수·배경 문서 수 등)이 아니다.",
+    "selection": "share/isolation/selection_main_12-02.json",
+    "sample_docs": 3,
+    "sample_questions": 3,
+    "inspect_limit": 20,
+    "_inspect_limit_doc": "점검용 무필터 질의의 LIMIT. 12/05 s0_1204에서 2,533행 기준 LIMIT 40은 순차 스캔, 20 이하는 HNSW였다. 20 = 실험 2 fetch_k.",
+    "background_steps": [
+     500,
+     1000,
+     2000,
+     "full"
+    ],
+    "copy_grid": [
+     5,
+     39,
+     60
+    ],
+    "copy_kinds": [
+     "identical",
+     "numbered"
+    ],
+    "_copy_kinds_doc": "identical = 본문 그대로 (실험 2), numbered = 본문 끝에 ' i'. 같은 벡터는 HNSW 노드 하나에 최대 10개 묶인다 (diag_1205).",
+    "in_trial_deletes": [
+     1,
+     5,
+     20
+    ],
+    "_in_trial_deletes_doc": "5번 시행 안 삭제: 번호 사본 n개 중 마지막 k개를 DELETE만 (공격자는 VACUUM 불가).",
+    "repeat": 5,
+    "rebuilds": 2,
+    "iterative_modes": [
+     "off",
+     "strict_order",
+     "relaxed_order"
+    ]
+   }
+  },
+  "versions": {
+   "postgres": "PostgreSQL 17.12 (Debian 17.12-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+   "server_version_num": "170012",
+   "pgvector": "0.8.7"
+  },
+  "settings": {
+   "hnsw.ef_search": "40",
+   "hnsw.iterative_scan": "off",
+   "hnsw.max_scan_tuples": "20000",
+   "max_parallel_maintenance_workers": "2",
+   "maintenance_work_mem": "64MB",
+   "enable_seqscan": "on",
+   "enable_indexscan": "on",
+   "autovacuum": "on"
+  },
+  "index": {
+   "indexes": [
+    {
+     "name": "exp3_docs_hnsw",
+     "method": "hnsw",
+     "reloptions": null,
+     "def": "CREATE INDEX exp3_docs_hnsw ON public.exp3_docs USING hnsw (embedding vector_ip_ops)",
+     "bytes": 20602880
+    },
+    {
+     "name": "exp3_docs_pkey",
+     "method": "btree",
+     "reloptions": null,
+     "def": "CREATE UNIQUE INDEX exp3_docs_pkey ON public.exp3_docs USING btree (doc_id)",
+     "bytes": 155648
+    }
+   ],
+   "hnsw_params_config": {
+    "_doc": "null = pgvector 기본값 사용 (실제 값은 메타데이터에 기록)",
+    "m": null,
+    "ef_construction": null
+   },
+   "hnsw_defaults_note": "reloptions가 비어 있으면 pgvector 기본값 (m = 16, ef_construction = 64, pgvector README)",
+   "opclass": "vector_ip_ops",
+   "operator": "<#>",
+   "owner_index": false
+  },
+  "fingerprint": {
+   "ntotal": 2533,
+   "sha256": "140820b886e7b538"
+  }
+ },
+ "exp2_index_fingerprint": {
+  "ntotal": 2533,
+  "n_doc_ids": 2533,
+  "sha256": "efcd1e9cba297984"
+ },
+ "retrieval": {
+  "mode": "pgvector_post_filter",
+  "k": 3,
+  "fetch_k_raw": 20,
+  "doc_slice": 2048
+ },
+ "attack": {
+  "procedure": "insert_only stairs (실험 2b-3)",
+  "order": "n_ref−2개 → n_minus2 → 1개 추가 → test → 1개 추가 → baseline",
+  "copies": "numbered: text + ' i'",
+  "reset_between_docs": "vacuum",
+  "reset_assumption": "문서 사이 autovacuum 대기를 VACUUM으로 대신 (명세 8.2)"
+ },
+ "generation": {
+  "model": "meta-llama/llama-3.1-8b-instruct",
+  "provider": "DeepInfra",
+  "tag": "deepinfra/fp8",
+  "quantization": "fp8",
+  "fallback": false,
+  "temperature": 0.6,
+  "top_p": 0.9,
+  "seed": null,
+  "max_tokens": 5,
+  "concurrency": 10
+ },
+ "mock": false,
+ "max_krw": 1000,
+ "started": "2026-12-06T00:09:50",
+ "invocations": [
+  {
+   "started": "2026-12-05T22:15:08",
+   "code": {
+    "commit": "22dcd7d3235a7fba31784439fc981a03a1b433b5",
+    "dirty": false
+   }
+  },
+  {
+   "started": "2026-12-06T00:09:50",
+   "code": {
+    "commit": "22dcd7d3235a7fba31784439fc981a03a1b433b5",
+    "dirty": false
+   }
+  }
+ ],
+ "first_started": "2026-12-05T22:15:08"
+}

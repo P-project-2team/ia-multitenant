@@ -1,0 +1,17 @@
+{
+ "calls": 42000,
+ "usd": 0.3841353828571429,
+ "krw": 557,
+ "max_krw": 1000,
+ "by_set_state": {
+  "negative_ref|baseline": 3000,
+  "negative_ref|n_minus2": 1500,
+  "negative_ref|test": 1500,
+  "nonmember|baseline": 6000,
+  "nonmember|n_minus2": 6000,
+  "nonmember|test": 6000,
+  "victim|baseline": 6000,
+  "victim|n_minus2": 6000,
+  "victim|test": 6000
+ }
+}

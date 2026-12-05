@@ -1,0 +1,5 @@
+{
+ "n_ref": 40,
+ "source": "설정값 가정: n_ref = hnsw.ef_search (공격자가 설정값을 안다, 12/05 이유진)",
+ "ef_search": 40
+}
