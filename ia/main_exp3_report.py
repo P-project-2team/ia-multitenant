@@ -191,7 +191,7 @@ def evaluate(cv: dict, cn: dict, neg: dict, label: str) -> dict:
         ci = R["projection_200"][k]["ci"]
         R["projection_200"][k]["ci_width"] = None if ci is None else ci[1] - ci[0]
     R["projection_note"] = ("이 문서 분포가 본실험(200/200, 음성 기준 50)에서도 같다고 보고, 각 집합을 그 크기로 복원 추출한 2,000회의 평균과 95% 범위. "
-                            "20문서에 없는 점수 값은 나오지 않으므로 실제보다 좁을 수 있다.")  # fmt: skip
+                            "표본에 없는 점수 값은 나오지 않으므로 실제보다 좁을 수 있다 (표본이 이미 200/200이면 부트스트랩과 같다).")  # fmt: skip
     return R
 
 
@@ -419,7 +419,9 @@ def render(R: dict) -> str:
     m, e3 = R["meta"], R["exp3"]
     b, full = R.get("exp2b_same_docs"), R.get("exp2b_full")
     sc = R["success"]
-    L = [f"# 실험 3 예비실험 — pgvector에서 post-filter top-k 경쟁 (계단식, {m['run_id']})", "",
+    nv, nn, nf = m["docs"]["victim"], m["docs"]["nonmember"], m["docs"]["negative_ref"]
+    kind = "본실험" if nv >= 200 and nn >= 200 else "예비실험"
+    L = [f"# 실험 3 {kind} — pgvector에서 post-filter top-k 경쟁 (계단식, {m['run_id']})", "",
          f"- 피해자 {m['docs']['victim']} · 비멤버 {m['docs']['nonmember']} · 음성 기준 {m['docs']['negative_ref']}문서. n_ref = {m['n_ref']} ({m['n_ref_source']})",
          f"- 코드 {m['code']['commit'][:10]}{' (dirty)' if m['code']['dirty'] else ''}. 부트스트랩 {m['bootstrap']['reps']}회, 시드 {m['bootstrap']['seed']}.",
          (f"- 생성 {R['run']['gen_rows']:,}건, 실패 {R['run']['gen_failed']}, 비용 ${R['run']['gen_cost_usd']:.4f} (₩{mc.krw(R['run']['gen_cost_usd']):,}). "
@@ -431,8 +433,8 @@ def render(R: dict) -> str:
         L.append(
             f"| {nm} | {f(v['point'])} | {v['ref']} | {f(v['band'][0])} | {'예' if v['pass'] else '아니오'} | {'예' if v['within_band'] else '아니오'} |"
         )
-    L += ["", "## λ와 저오탐 문턱 (음성 기준 20문서로 다시 정함)", "",
-          "| | 실험 3 (pgvector) | 2b-3 같은 20문서 (faiss) | 2b-3 원래 (50문서) |", "|---|---|---|---|",
+    L += ["", f"## λ와 저오탐 문턱 (음성 기준 {nf}문서로 다시 정함)", "",
+          f"| | 실험 3 (pgvector) | 2b-3 같은 {nf}문서 (faiss) | 2b-3 원래 (50문서) |", "|---|---|---|---|",
           (f"| λ | {e3['lambda']} [{f((e3['lambda_ci'] or [None, None])[0])}, {f((e3['lambda_ci'] or [None, None])[1])}] | "
           f"{(str(b['lambda']) + ' [' + f(b['lambda_ci'][0]) + ', ' + f(b['lambda_ci'][1]) + ']') if b else '—'} | 2.26 |"),
           f"| 비율 a=c / b / d | {' / '.join(f(x) for x in e3['rates_neg'].values())} | {(' / '.join(f(x) for x in b['rates_neg'].values())) if b else '—'} | 0.401 / 0.143 / 0.287 |",
@@ -440,7 +442,7 @@ def render(R: dict) -> str:
           f"{f(b['thresholds']['low_fp']['t']) if b else '—'} | −0.0953 (≤ 2/50) |"), "",
           f"λ 구간은 음성 기준 문서를 다시 뽑아 λ를 다시 정한 2,000회의 95% 범위. 실험 3에서 c − d ≤ 0이라 D1만 쓰게 되는 재표본 비율 {f(e3['lambda_d1_only_share'])}.", "",
           "## 주 지표와 신뢰구간 (규모 축소의 영향)", "",
-          "| 지표 | 실험 3 20/20 | 2b-3 같은 20/20 (faiss) | 2b-3 200/200 (기준) |", "|---|---|---|---|"]  # fmt: skip
+          f"| 지표 | 실험 3 {nv}/{nn} | 2b-3 같은 {nv}/{nn} (faiss) | 2b-3 200/200 (기준) |", "|---|---|---|---|"]  # fmt: skip
     for k, nm in (("auc", "AUC"), ("tpr5", "TPR@FPR 5%"), ("tpr1", "TPR@FPR 1%")):
         L.append(
             f"| {nm} | {cs(e3['main'][k])} | {cs(b['main'][k]) if b else '—'} | {cs(full[k]) if full else '—'} |"
@@ -449,9 +451,9 @@ def render(R: dict) -> str:
              f"{(f(b['main']['auc']['ci_width']) + ' / ' + f(b['main']['tpr5']['ci_width'])) if b else '—'} | "
              f"{(f(full['auc']['ci_width']) + ' / ' + f(full['tpr5']['ci_width'])) if full else '—'} |")  # fmt: skip
     L += ["", f"λ도 다시 뽑아 넣은 구간 (실험 3): AUC {cs(e3['main']['auc'], 'ci_with_lambda')}, TPR@FPR 5% {cs(e3['main']['tpr5'], 'ci_with_lambda')}.",
-          "TPR@FPR 5%는 비멤버 20문서에서 '오탐 1문서까지 허용'과 같아 값이 계단처럼 크게 움직인다.", "",
+          f"TPR@FPR 5%는 비멤버 {nn}문서에서 오탐 {int(nn * 0.05)}문서까지 허용과 같다.", "",
           "## 규모를 늘리면 (200/200, 음성 기준 50) 예측", "", R["exp3"]["projection_note"], "",
-          "| 지표 | 실험 3 예측 평균 [95% 범위] | 2b-3 20/20에서 같은 방법으로 예측 | 2b-3 실제 200/200 |", "|---|---|---|---|"]  # fmt: skip
+          f"| 지표 | 실험 3 예측 평균 [95% 범위] | 2b-3 {nv}/{nn}에서 같은 방법으로 예측 | 2b-3 실제 200/200 |", "|---|---|---|---|"]  # fmt: skip
     for k, nm in (("auc", "AUC"), ("tpr5", "TPR@FPR 5%"), ("tpr1", "TPR@FPR 1%")):
         pj = e3["projection_200"][k]
         pb = b["projection_200"][k] if b else None
