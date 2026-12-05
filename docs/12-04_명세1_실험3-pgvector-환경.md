@@ -165,18 +165,19 @@
 - 브랜치에서 작업하고 PR로 올린다 (main 직접 푸시 금지)
 - 0단계에서 하나라도 실패하면 보고하고 멈춘다
 
-## 10. 진행 상태 (12/05, 은상 지시로 중단)
+## 10. 진행 상태: 완료 (12/06)
 
-- 작업은 브랜치에만 둔다 (PR·main 머지 없음). 환경·0단계: `feat/12-04-exp3-pgvector`, 결과: `results/12-05-exp3-stage0`. 예비실험 러너: `feat/12-05-exp3-pilot`.
-- 예비실험 러너 `ia/main_exp3.py` (커밋 3f7abd4, 테스트 통과): pgvector 검색, 번호 사본, 삽입만 쓰는 절차, n_ref 측정, 문서마다 vacuum 정리. 실험 2 러너는 고치지 않았다.
-- 예비실험 계획: 피해자·비멤버 각 20문서 + 음성 기준 50문서, 응답은 새로 생성(약 5,400건, 약 120원 예상, 상한 500원), 같은 문서의 실험 2 결과와 나란히 보고.
-- **실행은 아직 결과 없음.** n_ref 측정 중에 멈췄다 (`results/main_exp3/e3_pilot`에는 config.json만 있음). 다시 시작하면 처음부터 잰다.
-- 다시 시작할 때 (실행하는 컴퓨터 기준):
+- 실험 3 완료. 본실험(200/200, 음성 기준 50)에서 성공 (10.2). 작업은 브랜치에만 둔다 (PR·main 머지 없음).
+- 브랜치
+  - 환경·0단계 코드: `feat/12-04-exp3-pgvector` · 0단계 결과: `results/12-05-exp3-stage0`
+  - 러너·보고서 코드와 이 명세: `feat/12-05-exp3-pilot` (러너 `ia/main_exp3.py`, 보고서 `ia/main_exp3_report.py`. 실험 2 러너는 고치지 않았다)
+  - 예비실험 결과: `results/12-05-exp3-pilot` (10.1) · 본실험 결과: `results/12-06-exp3-main` (10.2)
+- 확정 절차: pgvector HNSW + SQL WHERE (`pgvector_post_filter`, ef_search 40, iterative_scan off), 번호 사본, 삽입만 쓰는 계단식 (사본 n_ref − 2 → n_ref − 1 → n_ref), n_ref = ef_search (설정값 가정, 재지 않음), 문서 사이 vacuum 정리 (autovacuum 대기 가정).
+- 다시 돌리는 방법 (실행하는 컴퓨터 기준, `.venv`의 파이썬):
   1. `docker compose -f docker/pgvector/compose.yml up -d`
-  2. `python -m ia.main_exp3 run --run-id e3_pilot --stage states` (n_ref + 상태 기록, 0원, 처음이면 GTE 임베딩 캐시 계산에 약 17분 추가)
-  3. 시험 상태 A 문맥 수가 멤버 ≈ 0 / 비멤버 ≈ 1로 갈리는지 확인. 안 갈리면 생성하지 않는다
-  4. `--stage preview` (견적, 0원) → `--stage gen` (생성. 실행하는 컴퓨터에 `OPENROUTER_API_KEY`가 환경 변수나 레포 루트 `.env`에 있어야 한다)
-  5. `python -m ia.main_exp3 report --run-id e3_pilot` (실험 2 결과 `results/main_exp2/e2_main/`이 필요: `results/main-12-02` 브랜치에서 꺼낸다)
+  2. `python -m ia.main_exp3 run --run-id <id> --docs 200 --neg-docs 50 --max-krw 1000 --stage preview` (상태 기록 + 견적, 0원. 450문서에 약 2시간)
+  3. 같은 명령에 `--stage gen` (생성. `OPENROUTER_API_KEY`가 환경 변수나 레포 루트 `.env`에 있어야 한다. 42,000건 약 35분, ₩443)
+  4. `python -m ia.main_exp3 report --run-id <id> --docs 200 --neg-docs 50` (실험 2 결과 `results/main_exp2/e2_main/`과 2b-3 결과 `results/exp2b/stairs/`가 필요: 각 결과 브랜치에서 꺼낸다)
 
 ### 10.1 예비실험 결과 (12/05, e3_pilot, 코드 0cbdc0f, 생성 6,000건 ₩65)
 
