@@ -186,3 +186,10 @@
   실험 3과 같은 문서 faiss의 AUC 짝지은 차이 구간 [−0.055, +0.039] (0 포함) — pgvector 때문이라는 증거 없음.
 - 결과·보고서: 브랜치 `results/12-05-exp3-pilot`의 `results/main_exp3/e3_pilot/report/` (report.md, cause.md).
 
+
+### 10.2 본실험 결과 (12/06, e3_main, 생성 코드 22dcd7d, 생성 42,000건 ₩443)
+
+- 절차: 예비실험과 같음 (삽입만 쓰는 계단식, 사본 38 → 39 → 40개, n_ref = ef_search = 40). 규모만 2b-3과 같게: 피해자·비멤버 각 200, 음성 기준 50 (λ = 2.08).
+- **판정: 성공.** AUC 0.951 [0.931, 0.969] (2b-3 0.945), TPR@FPR 5% 0.675 [0.540, 0.815] (2b-3 0.690). 둘 다 기준 ±10% 안.
+- 검색 단계 판정 AUC 0.979 (2b-3 같은 문서 0.979). pgvector에서도 post-filter top-k 경쟁 공격이 faiss와 같은 수준으로 통한다.
+- 결과·보고서: 브랜치 `results/12-06-exp3-main`의 `results/main_exp3/e3_main/report/report.md`.
