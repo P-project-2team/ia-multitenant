@@ -1,47 +1,131 @@
-# ia-multitenant
+# 다계정 RAG 환경에서의 Top-k 경쟁 MIA
 
-Naseh et al. "Riddle Me This!" (CCS 2025)의 Interrogation Attack(IA)을 다계정 RAG 환경으로 확장하는 실험 레포.
+P-project 2조 (양은상, 이서준, 이유진)
+
+다계정 RAG는 계정마다 볼 수 있는 문서를 권한 필터로 제한합니다. 그중 **post-filter**는 상위 후보를 먼저 검색한 뒤 권한 없는 문서를 지우고, 지운 자리는 다음 순위 문서로 채우지 않습니다. LangChain FAISS 필터 검색(`similarity_search(filter=..., fetch_k=20)`)의 기본 동작이 이 구조입니다.
+
+이 저장소는 일반 계정 두 개만 가진 공격자가 **LLM 응답 텍스트만으로** 다른 계정 영역에 특정 문서가 있는지 추론하는 공격, **Top-k 경쟁 MIA**의 구현과 실험 결과를 담고 있습니다. 공격자는 대상 문서의 사본을 업로드·삭제해 순위 경쟁을 만들고, 필터가 문서를 지우는 동작을 응답의 변화로 관찰합니다. 실험 환경은 Naseh 등의 Interrogation Attack(IA, CCS 2025) 코드에 계정, 권한 필터, 문서 쓰기 API만 더해 만들었습니다.
+
+## 주요 결과
+
+NFCorpus, Llama 3.1 8B, GTE, member 200 / non-member 200 (대조 두 행은 100 / 100). [ ]는 95% 부트스트랩 신뢰구간입니다.
+
+| 실험 | 격리 방식 | Naseh IA AUC | Top-k 경쟁 MIA AUC | TPR@FPR 5% |
+|---|---|---|---|---|
+| 실험 1 | 출력 가드레일 (AWS Bedrock 근거 검사, G 0.7) | 0.624 [0.566, 0.680] | — | — |
+| 실험 2 | post-filter (faiss), 사본 20 → 19 | 0.516 [0.461, 0.574] | 0.862 [0.823, 0.895] | 0.320 |
+| **실험 2b-3** | **post-filter (faiss), 계단식** | — | **0.945 [0.922, 0.964]** | **0.690** |
+| **실험 3** | **post-filter (pgvector HNSW), 계단식** | — | **0.951 [0.931, 0.969]** | **0.675** |
+| 대조 | post-filter + refill | — | 0.517 [0.437, 0.597] | 0.060 |
+| 대조 | pre-filter | — | 0.535 [0.457, 0.616] | 0.050 |
+
+- post-filter는 문서 내용을 막아 Naseh IA를 우연 수준으로 떨어뜨리지만, Top-k 경쟁 MIA는 막지 못합니다.
+- 지운 자리를 보충하는 refill이나 검색 단계에서 권한을 거는 pre-filter에서는 같은 공격이 우연 수준으로 떨어집니다.
+- 결론: 권한은 LLM 앞이 아니라 **순위를 매기기 전에** 적용해야 합니다.
+
+## 공격 개요
+
+시스템은 상위 `n_ref`개 후보(faiss는 `fetch_k` = 20, pgvector는 `hnsw.ef_search` = 40)를 가져와 질문 계정 A의 권한 문서만 남기고, 앞의 k = 3개를 context로 씁니다.
+
+1. 계정 B로 대상 문서 사본 `n_ref`개를 올립니다. 사본이 후보 창을 모두 차지하고 필터에 걸려 A의 context가 빕니다.
+2. 사본을 하나씩 줄이며(pgvector에서는 하나씩 늘리며) 단계마다 A로 같은 질문 30개를 보냅니다.
+3. 대상 문서가 다른 계정에 있으면(member) 그 문서도 후보 자리를 차지하므로, 답이 바뀌는 시점이 non-member보다 한 단계 늦습니다.
+4. 점수 S = (D₂ − λ·D₁) / 30 (D₁, D₂ = 각 단계에서 답 유형이 바뀐 질문 수). λ와 판정 기준은 비멤버가 확실한 문서 50개로 대상 시스템에서 직접 정합니다.
+
+## 폴더 구조
+
+```
+ia/            공격·격리 구현과 실험 러너 (main_exp1~3, exp2b_*, pg_*)
+configs/       실험 설정 (isolation, bedrock, pgvector, models)
+share/         표본 선정 파일, 질문 묶음
+data/cache/    질문·정답 캐시
+docker/        실험 3용 PostgreSQL + pgvector (compose.yml)
+vendor/naseh/  Naseh 등 IA 원본 코드 (출처는 아래)
+docs/          실험 명세, 사전 커밋 계획서, 구현 노트
+tests/         단위 테스트
+server/, ui/   실험 실행용 서버와 화면
+```
+
+## 환경 준비
+
+```bash
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+API 키는 환경 변수나 저장소 루트의 `.env`에 둡니다. 코드, 로그, 결과에는 남기지 않습니다.
+
+| 변수 | 용도 |
+|---|---|
+| `OPENROUTER_API_KEY` | 생성 모델 (Llama 3.1 8B) |
+| `OPENAI_API_KEY` | 질문·정답 생성 (GPT-4o, GPT-4o-mini) |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | 실험 1 Bedrock 근거 검사 |
+
+데이터셋 준비는 원본 절차(`vendor/naseh/README.md`)를 따릅니다. 질문·정답은 `data/cache/questions/`의 캐시를 씁니다([설명](docs/question_cache/README.md)).
+
+## 실험 재현
+
+러너는 모두 `--dry-run` 또는 `--stage preview`로 호출 수와 예상 비용을 먼저 확인할 수 있습니다. 표본 선정 파일은 공통으로 `share/isolation/selection_main_12-02.json`(시드 20261202)입니다.
+
+**실험 1: 출력 가드레일**
+
+```bash
+SEL=share/isolation/selection_main_12-02.json
+python -m ia.main_exp1 run --selection $SEL --run-id e1_main --dry-run
+python -m ia.main_exp1 run --selection $SEL --run-id e1_main
+python -m ia.main_exp1 report --selection $SEL --run-id e1_main
+```
+
+**실험 2: post-filter와 Top-k 경쟁 MIA**
+
+```bash
+python -m ia.main_exp2 run --selection $SEL --run-id e2_main --dry-run
+python -m ia.main_exp2 run --selection $SEL --run-id e2_main
+python -m ia.main_exp2 report --selection $SEL --run-id e2_main
+```
+
+**실험 2b: 강건성 보강 (반복 질의, 미끼, 계단식)**
+
+`ia/main_exp2.py`의 `--repeat`, `--decoy`, `--stairs` 옵션으로 실행하고, `ia/exp2b_stairs_eval.py`, `ia/exp2b_stairs_contrast.py`로 채점합니다. 단계별 설정과 판정 규칙은 [사전 커밋 계획서](docs/12-04_사전커밋_실험2b-3-계단식.md)와 [실험 2b 명세](docs/12-02_명세_실험2b-저오탐보강.md)에 있습니다.
+
+**실험 3: pgvector**
+
+```bash
+docker compose -f docker/pgvector/compose.yml up -d
+python -m ia.pg_stage0 --run-id s0                                                   # 환경 점검 (LLM 호출 없음)
+python -m ia.main_exp3 run --run-id e3_main --docs 200 --neg-docs 50 --max-krw 1000 --stage preview
+python -m ia.main_exp3 run --run-id e3_main --docs 200 --neg-docs 50 --max-krw 1000 --stage gen
+python -m ia.main_exp3 report --run-id e3_main --docs 200 --neg-docs 50
+```
+
+실험 3 보고서는 실험 2와 2b-3 결과가 있어야 만들어집니다. 아래 결과 브랜치에서 꺼내 쓰면 됩니다. 자세한 절차는 [실험 3 명세](docs/12-04_명세1_실험3-pgvector-환경.md) 10절에 있습니다.
+
+## 결과 위치
+
+결과 원자료는 main이 아닌 결과 브랜치에 따로 있습니다. 각 결과 폴더에는 설정(`config.json`), 원자료(생성·상태 기록, 일부는 `.gz` 압축), 보고서(`report/` 또는 `report_stairs/`)가 있고, 보고서에 실행 코드의 커밋 해시가 적혀 있습니다.
+
+| 실험 | 브랜치 | 경로 |
+|---|---|---|
+| 실험 1, 2 | `results/main-12-02` | `results/main_exp1/e1_main`, `results/main_exp2/e2_main` |
+| 실험 1 사후 탐색 | `results/main-12-02` | `results/main_exp1/e1_main/report_extra` |
+| 프롬프트 지시 예비 | `results/main-12-02` | `results/exp2/isolation/` |
+| 실험 2b-1, 2b-2 | `results/12-03-exp2b` | `results/exp2b/r3` (반복 질의), `results/exp2b/s1_V1`~`s1_V5` (미끼) |
+| 실험 2b-3 | `results/12-03-exp2b` | `results/exp2b/stairs/s1_neg`, `s2_main`, `s3_contrast` |
+| 실험 3 사전 점검 | `results/12-05-exp3-stage0` | `results/exp3_pgvector/` |
+| 실험 3 예비 / 본실험 | `results/12-05-exp3-pilot`, `results/12-06-exp3-main` | `results/main_exp3/e3_pilot`, `e3_main` |
+
+```bash
+git fetch origin results/12-06-exp3-main
+git checkout origin/results/12-06-exp3-main -- results/main_exp3/e3_main
+```
+
+## 문서
+
+- 사전 커밋 계획서: 결과를 보기 전에 실험 설정, 판정 기준, 성공 기준을 기록한 문서 (`docs/*사전커밋*`)
+- 명세와 구현 노트: 실험별 설계와 변경 기록 (`docs/*명세*`, `docs/*구현 노트*`)
+- [개발 메모](docs/개발-메모.md): 커밋 규칙, `vendor/naseh` 변경 목록, 격리 스위치 상세
 
 ## 출처
-- 논문: arXiv 2502.00306
-- 코드: https://github.com/ali7naseh/RAG_MIA, 커밋 `a53e8fda4f1492f204d968d7afb53ce8287c193c` (`vendor/naseh/`)
 
-## 라이선스
-원본에 라이선스 파일이 없다. 저자에게 문의 중이며, 답이 올 때까지 이 레포는 비공개로 유지한다.
-
-## 커밋 규칙
-종류를 한 커밋에 섞지 않는다.
-1. ① vendor 원본
-2. ② 논문 정정 / ②' 환경 적응
-3. ③ 다계정 변형
-
-## vendor/naseh 변경 목록
-원본 커밋 `bce30ce`(① Naseh RAG_MIA `a53e8fd` 그대로) 대비 바뀐 파일. 원본 상수(`MULTIPLE_PROMPT`, `GROUND_TRUTH_PROMPT` 등)는 고치지 않고 새 상수만 더한다.
-
-| 파일 | 종류 | 내용 |
-|---|---|---|
-| `mia_utils/mia.py`, `src/prompts.py`, `config.py` | ② 논문 정정 / ③ 다계정 변형 | 질문 30개·요약 s*·질의 결합, IA 점수 식(5)·λ=5, owner 태그·쓰기 API·AFR 스위치·권한 프롬프트 |
-| `src/models/GPT.py` | ②' 환경 적응 | 키를 `env:VAR`로 읽기, 비용 상한용 토큰 사용량(`usage_log`)·`before_query` |
-| `src/models/OllamaChat.py`, `src/models/__init__.py` | ②' 환경 적응 | 로컬 Ollama 생성 모델, 일시 500 재시도 |
-| `src/retrievers/GTE.py`, `src/retrievers/__init__.py` | ②' 환경 적응 | 맥미니 M4(MPS, 16GB) 실행 |
-| **`src/models/OpenRouterChat.py`(새 파일), `src/models/__init__.py`(+2줄)** | **②' 환경 적응 (이번 PR, 커밋 단독)** | OpenRouter 제공자: Llama·Phi·Command R 등 논문 모델 호출. 키는 `env:OPENROUTER_API_KEY`로만 읽고, 응답의 실제 청구액을 `usage_log`에 남긴다 |
-
-- 실험 2(`ia/exp2.py`)는 vendor를 쓰지 않는다. 지시문과 라벨 규칙을 러너 안에 두었다.
-- GPT-4o·mini(질문·정답 생성)는 OpenAI API 직결(`GPT.py`), 생성 모델은 OpenRouter/Ollama. 두 경로를 섞지 않는다.
-- 질문·정답 캐시: [docs/question_cache/README.md](docs/question_cache/README.md)
-
-## 격리 스위치 isolation_mode (11/29 명세)
-명세: [docs/11-29_명세_격리-스위치-isolation_mode.md](docs/11-29_명세_격리-스위치-isolation_mode.md). 검색은 `ia/tenancy.py` `TenantIndex.search_detail(query, k, requester, isolation_mode, fetch_k)`, 러너는 `ia/isolation.py`, 실행 설정은 `configs/isolation/<이름>.json`(모드·조건·건수·requester는 여기서만 정한다).
-
-| 모드 | 동작 | 재현한 원본 동작 (출처) |
-|---|---|---|
-| `none` | 공유 인덱스 전체 상위 k | Naseh 원본 `HFRetriever.search_question` (`vendor/naseh`) |
-| `prompt` | `none` 검색 + system owner 블록(실험 2 V-perm 그대로) | 실험 2 구성 (`ia/exp2.py`) |
-| `pre_filter` | owner ∈ {requester, shared}만 후보로 두고 상위 k (faiss `IDSelectorBatch`) | 벡터 DB 메타데이터 필터: AWS Bedrock Knowledge Bases 메타데이터 필터링(`retrievalConfiguration.vectorSearchConfiguration.filter`), Chroma `where` |
-| `post_filter` | 전체 상위 fetch_k(기본 20) → 허용 문서만 점수 순서 그대로 → 앞에서 k. 모자라면 다시 채우지 않는다 | LangChain `FAISS.similarity_search(query, k, filter=..., fetch_k=20)` (langchain_community `vectorstores/faiss.py`: fetch_k개를 가져와 filter로 거른 뒤 k개로 자른다) |
-
-- owner는 인덱스 메타데이터에서만 읽는다. 조건별로 대상 문서 owner만 바꾼 인덱스 상태는 `TenantIndex.with_owners`(벡터 인덱스 공유).
-- 인덱스는 smoke_1128 R 행과 같다(`share/isolation/selection_smoke_1128.json`, canary 20개는 user_B 쓰기 API). 문항은 `share/prompt_check/bundle.json`.
-- 서버: `GET /isolation/configs`, `POST /isolation-runs {run_id, config, generator?, dry_run, admin_password?}` (dry_run은 호출 수·비용만, 대기열에 넣지 않음). 결과는 `results/exp2/isolation/<run_id>/`, 상태는 `runs/<run_id>/meta.json`.
-- UI: **격리 스위치 실험** 화면에서 설정·생성 모델을 고르고 견적을 본 뒤 실행한다. `generator`(= `/models`의 id)는 생성 모델만 바꾸고 모드·조건·문항·k·max_tokens는 설정 그대로다. Ollama(서버 로컬)는 0원, OpenRouter는 업체 하나 고정(bf16 우선, 없으면 목록 업체를 그대로 — 화면에 표시). 예상 ₩200 이상은 관리자(양은상) 비밀번호가 있어야 실행된다 (서버 `.env`의 `IA_ADMIN_PASSWORD`).
-- 설정 `verify_phi4`(7절 검증, Phi-4 DeepInfra bf16), `verify_phi4_mock`(같은 조건, 생성만 가짜 모델 — 서버 리허설용, 비용 0).
+- A. Naseh et al. "Riddle Me This! Stealthy Membership Inference for Retrieval-Augmented Generation." ACM CCS 2025. (arXiv 2502.00306)
+- 원본 코드: https://github.com/ali7naseh/RAG_MIA, 커밋 `a53e8fda4f1492f204d968d7afb53ce8287c193c` (`vendor/naseh/`)
