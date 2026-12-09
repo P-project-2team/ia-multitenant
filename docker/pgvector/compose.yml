@@ -1,0 +1,20 @@
+# 실험 3 pgvector 검색 환경 (12/04 명세 1). 개발·디버깅은 로컬에서, 맥미니에서는 다른 무거운 구성요소와 동시에 띄우지 않는다.
+#   docker compose -f docker/pgvector/compose.yml up -d     # 시작
+#   docker compose -f docker/pgvector/compose.yml down -v   # 종료 + 데이터 삭제
+# 이미지는 다이제스트로 고정한다 (pgvector 0.8.7, PostgreSQL 17). 버전은 0단계 1번에서 DB에 직접 물어 기록한다.
+# PostgreSQL 설정은 이미지 기본값 그대로 둔다 (enable_seqscan 등 실행 계획을 강제하는 설정은 쓰지 않는다).
+name: ia-exp3
+services:
+  pgvector:
+    image: pgvector/pgvector:0.8.7-pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    environment:
+      POSTGRES_USER: ia
+      POSTGRES_PASSWORD: ia  # 로컬 전용 (127.0.0.1에만 연다)
+      POSTGRES_DB: ia
+    ports:
+      - "127.0.0.1:5433:5432"
+    shm_size: 512mb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
